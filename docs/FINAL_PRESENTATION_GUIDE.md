@@ -10,17 +10,20 @@ Open the PowerPoint in slideshow mode. Slide 21 contains a 60-second video with 
 
 | Slides | Main point |
 |---|---|
-| 1–3 | “If the parcel is inside but the door is still open, would you call that delivered?” Wait for an answer. Explain that delivery requires the parcel, a closed door and a locked bolt. |
-| 4–5 | Point out the overhead grid, then the side beams. On slide 5 all 25 overhead readings look empty, but three side beams detect the package. Open **Frozen grid** in the replay to compare the two views. |
-| 6–8 | Show how the owner selects a purpose and lifetime. Follow the photos through placement. On the receipt, compare 11.040 seconds with 12.704. That 1.664-second delay is the wait for the lock. A fresh collection code authorizes removal. |
-| 9–10 | Point to the closed door and locked bolt during lockdown. Sign-in is still required. Then explain what happens if the receiver saves a tamper alert but its acknowledgment never reaches the box. |
-| 11 | The controller reads 33 sensors, runs the motors and saves pending events. Only the separate test fixture knows the actual parcel coordinates. |
-| 12–13 | Contrast the two test setups. The managed run used 45 codes in 45 authorized cases. The other 15 cases tested tampering. The fixed-code benchmark separately measured occupancy, cycling and denied entry. |
-| 14 | “We stopped the process before the database committed the alert, and again just after it committed. The first retry had to create the record. The second only needed an acknowledgment.” |
+| 1–2 | “Imagine a courier arrives while you’re away. How do you know your package is safe? We built a delivery box in Webots, a robotics simulator. It checks that the parcel is inside, the door is shut and the bolt is locked before it records a delivery.” |
+| 3 | “Since our last report, we added five side beams to double-check the overhead sensors. The owner can now save a receipt that shows when the box first saw the parcel and when it locked.” |
+| 4–5 | Point out the two viewing angles. We deliberately froze the overhead readings to see if the side beams caught the problem. Use **Frozen grid** in the offline demo to repeat this example. |
+| 6–7 | “The owner chooses delivery or pickup and shares a one-use code. The courier might have five minutes to enter it. Once the box accepts it, a separate 20-second timer starts. A pickup needs a new code.” |
+| 8 | “Look at the two times on this receipt. The sensors saw the parcel at 11.040 seconds. The bolt locked at 12.704. That gap of 1.664 seconds is what we measured for this delivery.” |
+| 9–10 | “A hard hit ends access and cancels the codes. A separate program on the same computer saves the alert and sends a confirmation back. We deliberately dropped that reply and restarted both programs. The box tried again with the same ID, so the receiver could confirm the alert without saving it twice.” |
+| 11 | “The test program knows exactly where it put the parcel. The controller has to work that out from the sensors. It also checks the access code, operates the motors and saves any alerts still waiting for a reply.” |
+| 12 | “We ran 60 scenarios without resetting the box. It identified all 45 routine cases and all 15 tampering cases. Seven forced openings also caused impacts. That’s how 15 incidents produced 22 distinct events.” |
+| 13 | “This was a separate test. We reset the software between trials and used fixed codes so we could compare the results with our original targets. Both sets of parcel sensors correctly identified all 25 occupied and 25 empty cases.” |
+| 14 | “We stopped the software at two different points. If it stopped before saving the alert, the retry created the record. If it stopped after saving, the retry confirmed the record. Either way, we ended up with one saved alert.” |
 | 15–19 | Joe covers limits, next steps, team roles and the two flowcharts. The script below follows the slide order. |
 | 20 | Point to the PIN pad, then describe how the motors move the door and bolt. Explain what the sensors measure and how to read the status light. |
 | 21 | Let the film play. Watch the side beams when the overhead grid freezes, then follow alert #3 through both restarts. |
-| 22 | Invite questions. Ask what evidence the class would want before using a physical box. |
+| 22 | “The box checks that a delivery is secure, catches a sensor disagreement and remembers an alert after a restart. We’ve shown those behaviors in simulation. The next step is to test the physical hardware.” Invite questions. |
 
 ## Sensor explanation for slides 4 and 5
 
@@ -81,6 +84,16 @@ The film combines Webots recordings from separate runs with the owner interface,
 6. Verify the owner again and clear lockdown once feedback is healthy and the door and bolt are secure. The two-controller test on slide 21 uses an automated runner and isolated storage.
 
 ## Questions worth rehearsing
+
+**What did you build?** We built a working simulation of one parcel box, its Python controller and the owner’s interface. We have yet to build and test a physical enclosure.
+
+**What happens if the sensors disagree?** The box secures the door, withholds the receipt and blocks new access until the readings agree. A mismatch tells us something is wrong. It cannot tell us which sensor failed.
+
+**Why are there two timers?** The owner chooses how long an unused code stays valid. The access timer starts when the box accepts the code. Closing the door early can end access before the 20 seconds run out.
+
+**What does macro F1 mean?** It measures how well the system catches each type of event while avoiding incorrect labels. It gives equal weight to delivery, pickup, a harmless bump and tampering. A score of 1.00 means every case in that test was labeled correctly.
+
+**What is the difference between a receipt and an alert?** A delivery receipt records when the parcel arrived and the box locked. A tamper alert records suspicious activity. The receiver’s reply tells the box that it saved the event.
 
 **Why 22 tamper events in 15 scenarios?** Eight impact trials each produced one event. Seven forced openings each produced an impact event and an unauthorized door-opening event. The receiver stores each distinct event once under its session and ID. A repeated packet retains the same ID.
 
