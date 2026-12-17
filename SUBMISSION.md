@@ -10,12 +10,12 @@ Open [the project page](output/index.html) offline after extracting the ZIP. Kee
 
 | Purpose | File |
 |---|---|
-| Upload the ten-page paper | [Final report](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) |
+| Upload the nine-page paper | [Final report](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) |
 | Present the 21 slides | [PowerPoint with video on slide 20](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) |
 | Use a static backup | [Slide PDF with video still](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) |
 | Play the clip separately | [Tamper alert recovery](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) |
 | Rehearse and answer questions | [Presentation guide](docs/FINAL_PRESENTATION_GUIDE.md) |
-| Edit the paper | [Standalone LaTeX source](docs/parcel_guard_final.tex) |
+| Edit the paper | [LaTeX source](docs/parcel_guard_final.tex) and [figures](docs/assets/) |
 | Review tests | [Results](results/REPORT.md) and [coverage](REQUIREMENTS.md) |
 
 The PowerPoint has no speaker notes or voice recordings. Slides 15–19 retain the risks, next steps, team roles, delivery and recovery sequence. The short, silent Webots clip on slide 20 includes captions. A viewer that blocks embedded media can use the MP4. The PDF has no playback.
@@ -26,4 +26,8 @@ Run `python3 scripts/check_submission.py` from the extracted project root. It ch
 
 Run `python3 scripts/package_project.py` to rebuild the checked ZIP in `output/`. This packages the current simulation, evaluation source, evidence, written proposal, editable paper, final slides, clip and instructions. Personal recordings, credentials, caches, earlier exports, raw video captures and installed dependencies stay out.
 
-Run `python3 scripts/build_final_paper.py` to rebuild the paper from the standalone source with pdfLaTeX, TikZ and the TeX Live packages used by the preamble. A rebuild can change PDF metadata. Keep the released files for comparison, and review changed exports before replacing their checksums. Follow [the README](README.md) to repeat the simulator evaluation in a separate working copy.
+## Rebuild the report
+
+Run `python3 scripts/build_final_paper.py` with pdfLaTeX, IEEEtran, TikZ and the other packages listed in the preamble. The script compiles the paper three times to resolve the contents and references. For a LaTeX editor, open `docs/parcel_guard_final.tex` with `assets/final-lockdown.png` and `assets/parcel-guard-workflow.png` in the adjacent `assets` directory.
+
+A rebuild can change PDF metadata. Keep the released files for comparison and review changed exports before replacing their checksums. Follow [the README](README.md) to repeat the simulator evaluation in a separate working copy.

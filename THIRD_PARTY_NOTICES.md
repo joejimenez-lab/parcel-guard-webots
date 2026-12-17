@@ -12,7 +12,7 @@ The editable video project uses Remotion, React and related npm packages. Exact 
 
 The Python controller and evaluation scripts require the Python standard library plus Webots' bundled controller API.
 
-The dashboard test uses jsdom under the MIT license. The paper uses LaTeX and Latin Modern fonts, with TikZ vector diagrams. The final build uses pdfLaTeX. These packages are needed only to rebuild or check the accompanying materials.
+The dashboard test uses jsdom under the MIT license. The paper uses the IEEEtran document class and TikZ vector diagrams. The final build uses pdfLaTeX. These packages are needed only to rebuild or check the accompanying materials.
 
 ## Slides
 

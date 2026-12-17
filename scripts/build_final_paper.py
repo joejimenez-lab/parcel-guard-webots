@@ -1,4 +1,4 @@
-"""Build the standalone final paper. Requires pdfLaTeX with TikZ and Latin Modern."""
+"""Build the final paper with pdfLaTeX, IEEEtran and TikZ from docs/."""
 import os
 from pathlib import Path
 import shutil
@@ -24,8 +24,9 @@ def main():
             env['TEXINPUTS'] = dist + '/tex//' + os.pathsep + env.get('TEXINPUTS', '')
     BUILD.mkdir(exist_ok=True, parents=True)
     for _ in range(3):
-        result = subprocess.run([tex, '-halt-on-error', '-interaction=nonstopmode', str(SOURCE)],
-                                cwd=BUILD, env=env, text=True, capture_output=True)
+        result = subprocess.run([tex, '-halt-on-error', '-interaction=nonstopmode',
+                                 '-output-directory', str(BUILD), SOURCE.name],
+                                cwd=SOURCE.parent, env=env, text=True, capture_output=True)
         if result.returncode:
             raise SystemExit((result.stdout + result.stderr)[-4000:])
     log = (BUILD / SOURCE.with_suffix('.log').name).read_text(errors='replace')
