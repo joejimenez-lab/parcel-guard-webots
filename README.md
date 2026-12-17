@@ -6,7 +6,13 @@ Parcel Guard checks for a package from above and from the side. It confirms a de
 
 Joshua Guico, Joe Jimenez and Brandon Lopez
 
-[Download the complete project](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/Parcel%20Guard%20-%20Final%20Project.zip) · [Final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) · [PowerPoint](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) · [Slide PDF](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) · [18-second demo](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) · [Evaluation](results/REPORT.md)
+[Download the complete project](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/Parcel%20Guard%20-%20Final%20Project.zip) · [Final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) · [PowerPoint](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) · [Slide PDF](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) · [48-second video](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) · [Evaluation](results/REPORT.md)
+
+## Watch the demo
+
+[![Parcel Guard, a secure delivery box in Webots](docs/assets/recovery-preview.jpg)](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4)
+
+The 48-second film follows a delivery through the lock check. At 24 seconds the overhead grid freezes. At 29 seconds a separate tamper test begins. Follow alert #3 through a lost reply and two restarts. The [presentation guide](docs/FINAL_PRESENTATION_GUIDE.md#video-on-slide-20) explains the recordings and animations. An [18-second cut](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) covers the alert alone.
 
 ## Try it without Webots
 

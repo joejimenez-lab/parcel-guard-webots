@@ -4,7 +4,7 @@ Use the final 21-slide PowerPoint in `output/final/`. The paper and slides use t
 
 ## Before class
 
-Open the PowerPoint in slideshow mode. On slide 20, play the 18-second clip. If the viewer leaves a still image, open `Parcel Guard - Tamper Alert Recovery.mp4` in the same folder. The PDF is a static backup. Open the [offline demo](../output/final/Parcel%20Guard%20-%20Interactive%20Demo.html) in a separate browser tab. Use the arrow keys to step through the recorded states. The five side beams are gold and the overhead grid is teal.
+Open the PowerPoint in slideshow mode. Slide 20 contains a 48-second video with music and sound effects. All explanations appear on screen. If the video does not start, click it or open `Parcel Guard - Webots Demo.mp4` in the same folder. The PDF is a static backup. Open the [offline demo](../output/final/Parcel%20Guard%20-%20Interactive%20Demo.html) in a separate browser tab. Use the arrow keys to step through the recorded states. The five side beams are gold and the overhead grid is teal.
 
 ## Talk track
 
@@ -18,7 +18,7 @@ Open the PowerPoint in slideshow mode. On slide 20, play the 18-second clip. If 
 | 12–13 | Contrast the two test setups. The managed run used 45 codes in 45 authorized cases. The other 15 cases tested tampering. The fixed-code benchmark separately measured occupancy, cycling and denied entry. |
 | 14 | “We stopped the process before the database committed the alert, and again just after it committed. The first retry had to create the record. The second only needed an acknowledgment.” |
 | 15–19 | Joe covers limits, next steps, team roles and the two flowcharts. The script below follows the slide order. |
-| 20 | Play the clip. Follow event 3 from the impact through the dropped reply and both restarts. The retry leaves one record and nothing waiting in the queue. |
+| 20 | Let the film play. Watch the side beams when the overhead grid freezes, then follow alert #3 through both restarts. |
 | 21 | Invite questions. Ask what evidence the class would want before using a physical box. |
 
 ## Sensor explanation for slides 4 and 5
@@ -48,6 +48,21 @@ Open the PowerPoint in slideshow mode. On slide 20, play the 18-second clip. If 
 ### 19. Lockdown and recovery
 
 “Now imagine someone hits the box hard while it’s open. The controller keeps watching the sensors even during approved access. If it detects tampering, we move into the red box here. The current access ends, the owner is signed out and all existing codes are revoked. The owner has to sign back in and resolve any faults. That brings us to the decision at the bottom right. If the owner is signed in and the box is secure, they can clear lockdown and issue fresh codes. Otherwise it stays locked down. Restarting the controller won’t clear the incident or bring back an old code.”
+
+## Video on slide 20
+
+**Suggested handoff after slide 19.** “Watch the gold beams when the top sensors stop responding. Then keep an eye on alert number three.”
+
+| Time | What to watch |
+|---|---|
+| 0–10 s | The owner issues a one-use delivery code. The courier has five minutes to enter it. The eight digits shown are a sample. |
+| 10–19 s | An accepted code grants 20 seconds of access. Nine overhead sensors and three side beams detect the parcel. |
+| 19–24 s | The door shuts and the bolt locks. Sample receipt 24 shows detection at 11.040 s and locking at 12.704 s in simulation time. |
+| 24–29 s | A separate run freezes the overhead readings on “empty.” Three side beams still see the parcel. The box locks and withholds the receipt. |
+| 29–41 s | In the tamper run, a hard hit triggers lockdown. The local receiver records alert #3, but the reply gets lost. Both controllers restart. The box sends the same event ID again. |
+| 41–48 s | The receiver acknowledges the retry, leaving one saved alert and none pending. The owner still has to clear lockdown. |
+
+The film combines Webots recordings from separate runs with the owner interface, a 3D rendering of the simulated box and an animated replay of the alert exchange. The door sequence uses a scripted courier code. The cutaway uses the [recorded parcel readings](../results/webots_security.json) and [frozen grid trial](../results/webots_progress2.json). The [alert trace](../results/webots_alert_recovery.json) records the retry. The film compresses the timing for presentation.
 
 ## Live demonstration
 

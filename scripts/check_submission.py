@@ -16,8 +16,9 @@ HANDOFF = (
     'output/final/Parcel Guard - Final Report.pdf',
     'output/final/Parcel Guard - Final Presentation.pdf',
     'output/final/Parcel Guard - Final Presentation.pptx',
-    'output/final/Parcel Guard - Tamper Alert Recovery.mp4',
+    'output/final/Parcel Guard - Webots Demo.mp4',
     'output/final/Parcel Guard - Interactive Demo.html',
+    'output/final/Parcel Guard - Tamper Alert Recovery.mp4',
 )
 REPORTS = ('logic_trials robustness progress2_regressions security_layers alert_receiver '
            'webots_smoke dashboard_validation webots_development webots_sensor_trials '

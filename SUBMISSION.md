@@ -14,14 +14,15 @@ Open [the project page](output/index.html) offline after extracting the ZIP. Kee
 | Upload the nine-page paper | [Final report](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) |
 | Present the 21 slides | [PowerPoint with video on slide 20](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) |
 | Use a static backup | [Slide PDF with video still](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) |
-| Play the clip separately | [Tamper alert recovery](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) |
+| Play the slide 20 video separately | [48-second Webots demo](output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) |
+| Show only the alert retry | [Tamper alert recovery](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) |
 | Rehearse and answer questions | [Presentation guide](docs/FINAL_PRESENTATION_GUIDE.md) |
 | Edit the paper | [LaTeX source](docs/parcel_guard_final.tex) and [figures](docs/assets/) |
 | Review tests | [Results](results/REPORT.md) and [coverage](REQUIREMENTS.md) |
 
 The interactive demo works offline in a browser. Choose **Frozen grid** to see five side beams check the overhead readings. It replays recorded Webots states. Run the interactive world in Webots for live control.
 
-The PowerPoint has no speaker notes or voice recordings. Slides 15–19 retain the risks, next steps, team roles, delivery and recovery sequence. The short, silent Webots clip on slide 20 includes captions. A viewer that blocks embedded media can use the MP4. The PDF has no playback.
+The PowerPoint has no speaker notes or voice recordings. Slides 15–19 retain the risks, next steps, team roles, delivery and recovery sequence. Slide 20 plays the 48-second film full screen, with instrumental music and sound effects. On-screen text explains the action, so you can also play it muted. If a viewer blocks embedded video, open the standalone MP4. The PDF shows a still image.
 
 ## Verify and package
 
