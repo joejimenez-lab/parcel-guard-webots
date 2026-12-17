@@ -44,7 +44,7 @@
   },
   "runner_error": null,
   "final_status": {
-    "session": "a7339b69357e",
+    "session": "cdc293634bdd",
     "time": 31.104,
     "phase": "SECURED",
     "secured": true,
@@ -74,14 +74,14 @@
     },
     "events": [
       {
-        "session": "a7339b69357e",
+        "session": "cdc293634bdd",
         "id": 1,
         "time": 27.616,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "a7339b69357e",
+        "session": "cdc293634bdd",
         "id": 2,
         "time": 29.76,
         "kind": "tamper",
@@ -96,14 +96,14 @@
     ],
     "all_events": [
       {
-        "session": "a7339b69357e",
+        "session": "cdc293634bdd",
         "id": 1,
         "time": 27.616,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "a7339b69357e",
+        "session": "cdc293634bdd",
         "id": 2,
         "time": 29.76,
         "kind": "tamper",
@@ -160,7 +160,7 @@
       2
     ],
     "endpoint_duplicate_packets": 4,
-    "endpoint_instance": "93e0ae12ecac4976ad1dc4ab4205f6c2",
+    "endpoint_instance": "42236089e91e4ee2a42f4b4dbdda11d8",
     "endpoint_dropped_acks": 4,
     "endpoint_storage_fault": false
   },

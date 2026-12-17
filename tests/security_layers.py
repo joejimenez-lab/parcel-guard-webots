@@ -96,6 +96,21 @@ class SecurityTests(unittest.TestCase):
         self.assertFalse(self.box.request_access(result['code'],3,Sensors(),'wrong-role','owner'))
         self.assertTrue(self.box.request_access(result['code'],4,Sensors(),'right-role','courier'))
 
+    def test_managed_access_requires_an_explicit_role(self):
+        code = self.issue(self.login()['token'])['code']
+        self.assertFalse(self.box.request_access(code, 3, Sensors(), 'no-role'))
+        self.assertIsNone(self.box.grant)
+        self.assertTrue(self.box.request_access(code, 4, Sensors(), 'with-role', 'courier'))
+
+    def test_only_integer_ack_identifiers_can_retire_events(self):
+        self.login()
+        alert, = self.box.pending
+        self.assertEqual(alert['id'], 1)
+        for value in (True, 1.0, '1', None):
+            self.assertFalse(self.box.acknowledge(self.box.session, value))
+        self.assertEqual(self.box.pending, [alert])
+        self.assertTrue(self.box.acknowledge(self.box.session, alert['id']))
+
     def test_single_use_code_cannot_unlock_twice(self):
         result=self.issue(self.login()['token'])
         self.assertTrue(self.box.request_access(result['code'],3,Sensors(),'first','courier'))

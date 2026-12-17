@@ -80,4 +80,5 @@ for suffix,controller in [('tests','trial_runner'),('edge_cases','edge_runner'),
     (WORLDS/f'delivery_box_{suffix}.wbt').write_text(BASE+RUNNER.replace('__CONTROLLER__',controller))
 SECURITY_RUNNER = RUNNER.replace('__CONTROLLER__', 'security_runner').replace('Receiver {name "status_rx" channel 2}', 'Receiver {name "status_rx" channel 2} Receiver {name "security_rx" channel 5}')
 (WORLDS/'delivery_box_security.wbt').write_text(BASE + SECURITY_RUNNER)
-print('Generated 11 worlds from config/evaluation.json')
+(WORLDS/'delivery_box_managed.wbt').write_text(BASE + SECURITY_RUNNER.replace('security_runner', 'managed_runner'))
+print('Generated 12 worlds from config/evaluation.json')

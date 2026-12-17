@@ -2,12 +2,12 @@
 
 ## Current interactive workflow
 
-Open `worlds/delivery_box.wbt` in Webots R2025a, select real-time speed and open its Robot Window. The interactive controller enables layered security and local checkpoints by default. The owner security console appears above the door-entry controls.
+Open `worlds/delivery_box.wbt` in Webots R2025a, select real-time speed and open its Robot Window. The interactive controller enables layered security and local checkpoints by default. The Owner console and Request access controls serve different purposes. Sign in to manage codes, then use a code to open the box.
 
 1. Enter the local demo owner password **owner-5650** in the owner console and sign in. No authenticator, second device or timed code is needed.
-2. Create a courier code and choose its lifetime. Copy the generated eight-digit value; it is returned once and is absent from event exports. Select Courier under Request access, enter the code and unlock.
+2. Create a courier code and choose a lifetime of 1, 5 or 15 simulated minutes. Copy the generated eight-digit value; it is returned once and is absent from event exports. Select Courier delivery under Request access, enter the code and unlock.
 3. Wait for the door to open, then use Test controls to place the parcel. Close and secure. Delivery is recorded after measured door closure and bolt locking.
-4. Create an Owner collection code, select Owner under Request access and use it to retrieve the parcel. Create a new courier code for another delivery; a policy reset is unnecessary.
+4. Create an Owner collection code, select Owner collection under Request access and use it to retrieve the parcel. Create a new courier code for another delivery; a policy reset is unnecessary.
 5. Revoke an unused code from its credential row when access should be cancelled. Codes also stop working after one use or expiry.
 
 Owner sessions last five simulated minutes. You can sign in again immediately using the same password; a new sign-in invalidates the old session. Five incorrect passwords trigger a 60-simulated-second pause. `PARCEL_GUARD_OWNER_PASSWORD` can configure the password at first initialization; saved state retains its verifier. Existing checkpoints upgrade automatically without resetting issued codes or incidents.
@@ -16,7 +16,7 @@ Owner sessions last five simulated minutes. You can sign in again immediately us
 
 An unexplained impact, opening or parcel movement triggers lockdown. All issued codes are revoked, the current owner session ends, and active access is cancelled. The controller attempts closure and locks only after measured feedback permits it. A physically secured box can still be in administrative lockdown.
 
-To recover, sign in with the owner password again, then clear lockdown after physical security is confirmed. Old credentials remain revoked. Issue a fresh access code afterward. New session cannot clear a security incident, and controller/world restart retains lockdown.
+To recover, sign in with the owner password again, then clear lockdown after physical security is confirmed. Old credentials remain revoked. Issue a fresh access code afterward. The interactive panel hides the fixture reset. Restarting the controller or world retains lockdown.
 
 ## Recovery and fault controls
 
@@ -28,6 +28,15 @@ To recover, sign in with the owner password again, then clear lockdown after phy
 
 Local state is stored in `.runtime/lockbox-state.json` with private file permissions. It includes the private credential digest key and password verifier and is not encrypted or protected against malicious host access. Do not share runtime files. The project ZIP excludes them. A damaged/unwritable checkpoint disables access; preserve it when diagnosing the fault.
 
-## Legacy evaluations
+## When something looks wrong
 
-The original acceptance worlds use fixed fixture codes, 2468 and 1357, to retain a comparable numerical benchmark. They do not represent the current interactive access policy. The dedicated `delivery_box_security.wbt` uses isolated password-only owner sign-in and managed codes. `python3 scripts/run_all.py` executes both sets and records their separate evidence. Existing videos show the earlier workflow; use `PROGRESS_REPORT_2_DEMO.md` for the current class demonstration.
+| Symptom | Action |
+|---|---|
+| The box says it is locked but still refuses access | Review the incident banner. Sign in again and clear lockdown once the door and bolt are secure. |
+| A code no longer works | Check its purpose and expiry. Preserve leading zeros. A successful grant consumes the code even if the door is closed early. |
+| Sign-in or code entry is paused | Let the simulation run until the displayed cooldown ends. A paused simulation does not advance the timer. |
+| The parcel is present but delivery is missing | Wait for closure and measured bolt locking. Check for obstruction, invalid feedback or a restart during placement. |
+| Events stay pending | Restore the message link and inspect the receiver storage warning. The database is in `.runtime/alert-receipts.sqlite3`. Keep the files intact and correct storage permissions before retrying. |
+| The example needs a clean start | Open a fresh copy of the release. Keep the previous copy to preserve the audit and incident state. |
+
+The classroom console holds up to 128 issued credentials in a policy session. The original numerical benchmark uses fixed PINs in isolated fixture worlds. They cannot open the interactive box. The [class guide](FINAL_PRESENTATION_GUIDE.md) walks through the current workflow.

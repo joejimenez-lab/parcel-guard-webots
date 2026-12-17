@@ -35,7 +35,7 @@
   },
   "runner_error": null,
   "final_status": {
-    "session": "01ba0e760d42",
+    "session": "661b601555d3",
     "time": 42.336,
     "phase": "SECURED",
     "secured": true,
@@ -108,7 +108,7 @@
     "motion_peak_m_s2": 9.810000442005515,
     "endpoint_ids": [],
     "endpoint_duplicate_packets": 0,
-    "endpoint_instance": "e662619ce5214b5d9ccc09cafbce5fda",
+    "endpoint_instance": "35f96ba263c24b87a982f17bd7febe3e",
     "endpoint_dropped_acks": 0,
     "endpoint_storage_fault": false
   }

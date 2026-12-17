@@ -1,129 +1,137 @@
-"""Check a delivered project without Webots, Node.js, or document libraries."""
+"""Verify the final classroom files and saved evidence with Python alone."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+from zipfile import BadZipFile, ZipFile
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lockbox.provenance import source_hashes
 
-REPORTS = (
-    'logic_trials', 'robustness', 'webots_smoke', 'webots_development',
-    'webots_sensor_trials', 'webots_classification', 'webots_benchmark',
-    'webots_edge_cases', 'dashboard_validation', 'evaluation_manifest',
-    'submission_validation', 'video_validation', 'render_validation',
-    'workflow_recording', 'resilience_recording', 'portability_validation',
-    'workflow_interface_capture', 'resilience_interface_capture', 'video_visual_review',
+HANDOFF = (
+    'output/final/Parcel Guard - Final Report.pdf',
+    'output/final/Parcel Guard - Final Presentation.pdf',
+    'output/final/Parcel Guard - Final Presentation.pptx',
+    'output/final/Parcel Guard - Tamper Alert Recovery.mp4',
 )
-DOCUMENTS = (
-    'README.md', 'SUBMISSION.md', 'DESIGN.md', 'REQUIREMENTS.md',
-    'docs/FINAL_REPORT.md', 'docs/parcel_guard_report.tex', 'docs/SOFTWARE_REQUIREMENTS.md',
-    'docs/PRESENTATION_GUIDE.md', 'docs/USER_GUIDE.md',
-    'docs/proposal/Package Delivery Security Box - Written Proposal.pdf',
-    'output/pdf/Parcel Guard - Final Report.pdf',
-    'output/pdf/Parcel Guard - Final Presentation.pdf',
-    'output/submission/Parcel Guard - Final Presentation.pptx',
-)
-VIDEOS = (
-    'output/Parcel Guard - Final Demonstration.mp4',
-    'output/Parcel Guard - Delivery Workflow.mp4',
-    'output/Parcel Guard - Security Recovery.mp4',
-)
+REPORTS = ('logic_trials robustness progress2_regressions security_layers alert_receiver '
+           'webots_smoke dashboard_validation webots_development webots_sensor_trials '
+           'webots_classification webots_benchmark webots_edge_cases webots_progress2 '
+           'webots_security webots_alert_recovery webots_managed').split()
+NS = {'p': 'http://schemas.openxmlformats.org/presentationml/2006/main',
+      'a': 'http://schemas.openxmlformats.org/drawingml/2006/main',
+      'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
 
 
-def verify(root):
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_deck(deck, movie):
+    with ZipFile(deck) as z:
+        require(z.testzip() is None, 'Damaged PowerPoint archive')
+        root = ET.fromstring(z.read('ppt/presentation.xml'))
+        ids = root.findall('p:sldIdLst/p:sldId', NS)
+        require(len(ids) == 21, 'Expected 21 slides')
+        rels = ET.fromstring(z.read('ppt/_rels/presentation.xml.rels'))
+        targets = {r.get('Id'): r.get('Target').split('/')[-1] for r in rels}
+        names = [targets[e.get('{%s}id' % NS['r'])] for e in ids]
+        titles = ('REMAINING RISKS', 'NEXT STEPS', 'TEAM RESPONSIBILITIES',
+                  'ACCESS AND DELIVERY', 'LOCKDOWN AND RECOVERY', 'TAMPER ALERT RECOVERY')
+        for index, title in enumerate(titles, 14):
+            tree = ET.fromstring(z.read('ppt/slides/' + names[index]))
+            require(title in ''.join(tree.itertext()), f'Unexpected slide {index+1} title')
+        video = tree.find('.//a:videoFile', NS)
+        require(video is not None, 'No native video on slide 20')
+        rels = ET.fromstring(z.read(f'ppt/slides/_rels/{names[19]}.rels'))
+        link = video.get('{%s}link' % NS['r'])
+        targets = {r.get('Id'): r.get('Target') for r in rels if r.get('TargetMode') != 'External'}
+        require(targets.get(link) == '../media/recovery.mp4', 'Video must be embedded')
+        require(z.read('ppt/media/recovery.mp4') == movie.read_bytes(), 'Embedded movie mismatch')
+        for name in z.namelist():
+            if name.startswith('ppt/notesSlides/notesSlide') and name.endswith('.xml'):
+                notes = ET.fromstring(z.read(name))
+                require(not any((t.text or '').strip() for t in notes.findall('.//a:t', NS)),
+                        f'Speaker text found in {name}')
+
+
+def verify(root=ROOT):
     root = Path(root).resolve()
-    checks = []
+    def load(name):
+        return json.loads((root/'results'/f'{name}.json').read_text())
 
-    def file(relative):
-        path = (root / relative).resolve()
-        if not path.is_relative_to(root):
-            raise ValueError(f'Path leaves the project: {relative}')
-        if not path.is_file() or not path.stat().st_size:
-            raise ValueError(f'Missing or empty file: {relative}')
-        return path
+    def check_item(name, expected):
+        path = (root/name).resolve()
+        require(path.is_relative_to(root) and path.is_file(), f'Invalid or missing file {name}')
+        require(digest(path) == expected, f'Hash mismatch for {name}')
 
-    def digest(relative):
-        return hashlib.sha256(file(relative).read_bytes()).hexdigest()
-
-    def read(relative):
-        return json.loads(file(relative).read_text())
-
-    def hashes(entries):
-        for relative, expected in entries.items():
-            if digest(relative) != expected:
-                raise ValueError(f'Content changed since validation: {relative}')
-
-    reports = {}
+    evaluation = load('evaluation_manifest')
+    require(evaluation['passed'] and evaluation['configuration_unchanged_during_evaluation'],
+            'Source changed during testing')
+    # Compare against the current tree as well as individually hashed files.
+    if root == ROOT:
+        require(source_hashes() == evaluation['source_sha256'], 'Source set differs from evaluated files')
+    for name, sha in evaluation['source_sha256'].items():
+        check_item(name, sha)
+    required = {f'{name}.json' for name in REPORTS}
+    require(set(evaluation['reports']) == set(evaluation['report_sha256']) == required,
+            'Missing or unexpected report in the evaluation manifest')
     for name in REPORTS:
-        reports[name] = read(f'results/{name}.json')
-        if reports[name].get('passed') is not True:
-            raise ValueError(f'Failed evidence: results/{name}.json')
-    checks.append('All required saved reports passed')
+        check_item(f'results/{name}.json', evaluation['report_sha256'][f'{name}.json'])
+        require(load(name)['passed'] is True, f'{name} failed')
+    print(f"PASS  {len(evaluation['source_sha256'])} source files and {len(REPORTS)} evidence reports")
 
-    evaluation = reports['evaluation_manifest']
-    hashes(evaluation['source_sha256'])
-    hashes({f'results/{name}': value for name, value in evaluation['report_sha256'].items()})
-    if reports['portability_validation'].get('source_sha256') != evaluation['source_sha256']:
-        raise ValueError('Relocation test refers to a different runtime source')
-    checks.append('Source and evaluation reports match their saved hashes')
+    run = load('webots_managed')
+    trials = run['trial_details']
+    expected = dict(delivery=15, retrieval=15, benign_motion=15, tamper=15)
+    require(Counter(t['expected'] for t in trials) == expected and
+            all(t['expected'] == t['predicted'] and t['secured'] and not t['pending'] for t in trials)
+            and run['correct'] == 60 and run['false_alarms'] == 0 and run['issued_and_consumed'] == 45
+            and run['owner_recoveries'] == 15, 'Managed results differ from the final report')
+    require(sum(t['event_kinds'].count('tamper') for t in trials) == 22,
+            'Recorded tamper event count changed')
+    retry = load('webots_alert_recovery')['evidence']['after_retry']
+    require(retry['receiver_receipts'] == retry['sender_acknowledgments'] == 1 and
+            retry['receiver_duplicate_packets'] == 1 and retry['sender_queue'] == 0, 'Unexpected retry result')
+    stops = load('alert_receiver')['process_interruptions']
+    for stage, before in [('before_commit', 0), ('after_commit_before_ack', 1)]:
+        result = stops[stage]
+        require(result['receipts_before_retry'] == before and
+                result['receipts_after_retry'] == result['tamper_acknowledgments'] == 1 and
+                result['sender_queue'] == 0 and result['lockdown_restored'], f'Failed {stage}')
+    print('PASS  Managed run, lost acknowledgment and both interrupted writes')
 
-    submission = reports['submission_validation']
-    for name in DOCUMENTS:
-        file(name)
-        if name not in submission['artifact_sha256']:
-            raise ValueError(f'Document has no validation hash: {name}')
-    hashes(submission['artifact_sha256'])
-    if digest('results/evaluation_manifest.json') != submission['evaluation_manifest_sha256']:
-        raise ValueError('Submission documents refer to a different evaluation run')
-    checks.append('Paper, presentation, guides, and submission checklist match validation')
+    sums = (root/'output/final/SHA256SUMS').read_text().splitlines()
+    hashes = {line.split('  ', 1)[1]: line.split('  ', 1)[0] for line in sums}
+    require(set(HANDOFF).issubset(hashes), 'Classroom file checksums are missing')
+    for name, sha in hashes.items():
+        check_item(name, sha)
+    verify_deck(root/HANDOFF[2], root/HANDOFF[3])
+    print('PASS  Final files, slide order, no speaker text and matching slide 20 video')
 
-    for mode in ('workflow', 'resilience'):
-        if reports[f'{mode}_recording'].get('source_sha256') != evaluation['source_sha256']:
-            raise ValueError(f'{mode} recording does not match the evaluated source')
-        file(f'output/raw/{mode}.mp4')
-        capture=reports[f'{mode}_interface_capture']
-        hashes(capture['artifact_sha256'])
-        if reports[f'{mode}_recording'].get('interaction_source') != 'live browser form and button handlers':
-            raise ValueError(f'{mode} does not demonstrate the live interface')
-    hashes(reports['video_visual_review']['artifact_sha256'])
-    media = {item['path']: item for item in reports['render_validation']['videos']}
-    for name in VIDEOS:
-        item = media.get(name)
-        if not item or item.get('passed') is not True or not item.get('all_frames_decoded_without_errors'):
-            raise ValueError(f'Video has no successful full-frame validation: {name}')
-        hashes({name: item['sha256']})
-    checks.append('All three finished videos are validated; raw recordings are included')
-
-    file('output/Package Delivery Security Box - Final Proposal.pptx')
-    file('worlds/delivery_box.wbt')
-    file('output/index.html')
-    manifest_path = root / 'output/delivery_manifest.json'
-    if manifest_path.exists():
-        manifest = read('output/delivery_manifest.json')
-        for item in manifest['files']:
-            path = file(item['path'])
-            if path.stat().st_size != item['bytes']:
-                raise ValueError(f'Packaged file size changed: {item["path"]}')
-            hashes({item['path']: item['sha256']})
-        checks.append(f'All {len(manifest["files"])} packaged file hashes match')
-    else:
-        checks.append('No delivery manifest in this checkout; checked individual evidence hashes')
-    return {'passed': True, 'checks': checks}
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
-    args = parser.parse_args()
-    try:
-        result = verify(args.root)
-    except (ValueError, KeyError, TypeError, OSError) as error:
-        print(f'Submission check failed: {error}')
-        return 1
-    for check in result['checks']:
-        print(f'PASS {check}')
-    print('Submission files verified. This checks saved evidence; it does not rerun the simulator.')
-    return 0
+    archive = root/'MANIFEST.json'
+    if archive.exists():
+        files = json.loads(archive.read_text())['sha256']
+        require(set(hashes).issubset(files), 'Incomplete delivery manifest')
+        for name, sha in files.items():
+            check_item(name, sha)
+        print(f'PASS  All {len(files)} packaged files')
+    return True
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    try:
+        verify(parser.parse_args().root)
+    except (OSError, BadZipFile, ET.ParseError, IndexError, TypeError, KeyError, ValueError) as exc:
+        sys.exit(f'Submission check failed: {exc}')

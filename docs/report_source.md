@@ -1,3 +1,5 @@
+> October archive. Use the [December final version](parcel_guard_final.tex) for the current project.
+
 # Parcel Guard
 
 Repository copy of the report. The submission paper is [the standalone LaTeX source](parcel_guard_report.tex), exported as the [final report PDF](../output/pdf/Parcel%20Guard%20-%20Final%20Report.pdf).

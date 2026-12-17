@@ -16,16 +16,36 @@ p2=load('webots_progress2');p2logic=load('progress2_regressions');dashboard=load
 security=load('webots_security');security_logic=load('security_layers')
 receiver_tests=load('alert_receiver');receiver_recovery=load('webots_alert_recovery')['evidence']
 receiver_outcome=receiver_recovery['after_retry']
+managed=load('webots_managed')
+export('managed_trials', managed['trial_details'])
+stages=receiver_tests['process_interruptions']
+def stage_row(label, key):
+    row = stages[key]
+    return (f"| {label} | {row['receipts_before_retry']} | {row['receipts_after_retry']} "
+            f"| {row['tamper_acknowledgments']} | {row['sender_queue']} |")
 export('parcel_trials',s['trial_details']);export('classification_trials',c['trial_details'])
 export('motor_cycles',b['motor_cycles']['trials']);export('latency_trials',b['alert_latency']['details'])
 export('outage_trials',b['connection_recovery']['outages']);export('access_trials',b['access_security']['details'])
 text=f'''# Parcel Guard evaluation
 
-Generated from simulator outputs. Source/configuration hashes and report hashes are in `evaluation_manifest.json`.
+The [manifest](evaluation_manifest.json) identifies the tested source, configuration and JSON reports. All times refer to the Webots simulation unless stated otherwise.
 
-The original numerical acceptance suite uses legacy fixture credentials for comparison. The interactive world defaults to layered security; its password sign-in, managed codes, repeated deliveries and lockdown are evaluated separately in `webots_security.json`.
+## Owner-issued codes in one continuous session
 
-## Proposal acceptance criteria
+The box classified **{managed['correct']} of {managed['trials']} scenarios correctly**. It consumed {managed['issued_and_consumed']} separate codes and the owner cleared {managed['owner_recoveries']} lockdowns. The controller kept the same session throughout. See [individual trials](managed_trials.csv) and [confusion matrix](webots_managed.json).
+
+| Scenario | Correct | What the fixture did |
+|---|---:|---|
+| Delivery | {managed['confusion_matrix']['delivery']['delivery']}/15 | Placed a parcel during courier access and waited for the bolt to lock |
+| Collection | {managed['confusion_matrix']['retrieval']['retrieval']}/15 | Removed that same parcel with a fresh owner code |
+| Benign handling | {managed['confusion_matrix']['benign_motion']['benign_motion']}/15 | Applied a light bump during authorized access |
+| Tampering | {managed['confusion_matrix']['tamper']['tamper']}/15 | Applied eight impacts and forced the door open seven times |
+
+Each of 15 rounds shuffled three blocks using seed {managed['seed']}. Delivery and collection remained paired. After each incident the owner signed in again to clear lockdown. There were {managed['false_alarms']} false alarms across 45 non-tamper cases. A separate [security run](webots_security.json) checks denials, revocation, expiry and restart.
+
+## Proposal benchmark with fixed test codes
+
+The original benchmark uses fixed fixture PINs for comparison with earlier reports. The managed scenarios above use the interactive access policy. The two sets have different protocols and should be read separately.
 
 | Requirement | Target | Actual | Evidence |
 |---|---:|---:|---|
@@ -76,7 +96,7 @@ The local event queue is filled in the same Python iteration as the first sample
 - Expired-code cases include offline entry. All five attack categories have 6 independent attempts; cooldown cannot hide missing category coverage.
 - {len(r['checks'])} targeted logic regressions cover startup, interrupted debounce, non-finite feedback and JSON, exact token expiry, expired grants, door faults, early close, hysteresis, mid-stroke bolts, concurrent access, request IDs, role scope and ACK races.
 
-## Progress Report 2 improvements
+## Recovery and fault checks
 
 - {p2logic['tests_run']} additional Python regressions passed, including abrupt child-process exit, persisted code use/replay/cooldown state, clock epochs, corrupted storage and failed writes.
 - {len(p2['checks'])} Webots scenario groups passed: offline restart with ten impacts, reset protection, recovered ACK/retry delivery, restart during access, invalid sensor range, frozen bolt feedback and strong impact during owner access. Details: `webots_progress2.json`.
@@ -86,22 +106,32 @@ The local event queue is filled in the same Python iteration as the first sample
 - A separate 35 m/s² acceleration threshold reports strong impacts even during authorized access, closing or settling. A usable accelerometer remains effective when another device is invalid. This fixed simulation threshold needs hardware calibration.
 - Finite but impossible distance/joint readings now cause sensor faults. Frozen bolt feedback is detected during commanded motion by the existing timeout; plausible frozen parcel readings remain unresolved.
 
-## Follow-up after Progress Report 2: durable alert receiver
+## One tamper record after a lost acknowledgment
 
 - The simulated receiver commits each alert to SQLite under its (session, event ID) key before sending an ACK. The stored alert is the notification record.
 - Webots dropped the ACK after the tamper alert was stored, paused the link, and restarted both controller processes. Before the link resumed, the sender still had the alert pending and the receiver still had its original receipt.
 - After the link resumed, Webots observed **{receiver_outcome['receiver_duplicate_packets']} duplicate packet, {receiver_outcome['receiver_receipts']} durable tamper alert, {receiver_outcome['sender_acknowledgments']} sender acknowledgment, and {receiver_outcome['sender_queue']} alerts pending**. See `webots_alert_recovery.json`.
-- All {receiver_tests['tests_run']} receiver storage tests passed. They cover a restarted receiver, a shared store with distinct sessions, and a blocked database write that can be retried.
+
+### Interruptions during receipt storage
+
+The [receiver tests](alert_receiver.json) passed all {receiver_tests['tests_run']} cases. In two cases a child running both endpoints exited without cleanup. SQLite had inserted the row in the first case and had committed it in the second. After restarting from disk, the sender retried the same alert. Lockdown persisted in both cases.
+
+| Exit point | Receipts before retry | Receipts after retry | Sender acknowledgments for the alert | Events still queued |
+|---|---:|---:|---:|---:|
+{stage_row('Before commit', 'before_commit')}
+{stage_row('After commit, before acknowledgment', 'after_commit_before_ack')}
+
+A blocked commit and a conflicting payload with the same event identity both prevented acknowledgment. These checks exercise software interruptions with the local stores intact.
 
 ## Scope and limitations
 
 The interactive owner workflow adds {security_logic['tests_run']} Python security tests and {len(security['checks'])} Webots security groups: secure default, owner password, revocation, delivery/collection, another delivery without reset, expiry, lockdown, restart persistence, fresh owner recovery and redaction. Fixed 2468/1357 codes are disabled in the interactive world. Owner sessions require only the owner password, expire after 300 simulated seconds, and are invalidated by restart or tampering. A tamper event revokes every outstanding code. A new password sign-in and measured closure/locking are required to clear lockdown; reset cannot bypass it. New eight-digit code plaintext is returned privately once; shared status and audit exports contain metadata only. Owner password verifiers use PBKDF2-HMAC-SHA256; issued codes use a keyed digest. Digest keys remain in the local private checkpoint. Owner sessions and delivery-code lifetimes use simulation time. The local UI, fixture and test reply channel are not a secure production transport.
 
-The tests use one parcel and a simulated notification endpoint. Controller decisions use devices; only the separate Supervisor fixture knows scene coordinates. The baseline suite uses demo PINs; the default interactive workflow uses password sign-in and managed one-use codes. Cryptographic primitives do not establish production security: cloud identity, TLS and tamper-resistant local storage are outside this simulation. Local tests cover controller restarts with both stores intact. Physical power interruption, storage loss and any external notification service are outside the measured scenario. Pending delivery confirmation is cancelled on restart because uninterrupted custody cannot be inferred. Runtime JSONL is an audit export, not the recovery database. The door/bolt model demonstrates motion and feedback; it is not a forced-entry strength test. Fault detection covers non-finite/range feedback and target timeouts; plausible stuck-at parcel readings remain a limitation. No conclusions about real Wi-Fi, TLS, delivery services, outdoor weather or physical security are claimed. Existing videos and final-paper PDFs describe the earlier version; Progress Report 2 is the current change record.
+The tests use one parcel and a simulated notification endpoint. Controller decisions use devices; only the separate Supervisor fixture knows scene coordinates. The baseline suite uses demo PINs; the default interactive workflow uses password sign-in and managed one-use codes. Cryptographic primitives do not establish production security: cloud identity, TLS and tamper-resistant local storage are outside this simulation. Local tests cover controller restarts with both stores intact. Physical power interruption, storage loss and any external notification service are outside the measured scenario. Pending delivery confirmation is cancelled on restart because uninterrupted custody cannot be inferred. Runtime JSONL is an audit export, not the recovery database. The door/bolt model demonstrates motion and feedback; it is not a forced-entry strength test. Fault detection covers non-finite/range feedback and target timeouts; plausible stuck-at parcel readings remain a limitation. No conclusions about real Wi-Fi, TLS, delivery services, outdoor weather or physical security are claimed.
 
-## Videos
+## Demonstration
 
-`output/Parcel Guard - Delivery Workflow.mp4` and `output/Parcel Guard - Security Recovery.mp4` combine native Webots footage with the actual browser control page connected to the running controller. `output/raw/` holds the unedited footage. Each recording has scenario assertions and a complete telemetry sidecar in `results/`. The sidecars supply the measured feedback. Interface capture reports retain the button/form command sequence and hashes of both unedited recordings.
+[Slide 20 video](../output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) shows the lost acknowledgment and recovery in Webots. The console design has since changed. See the separate [class guide](../docs/FINAL_PRESENTATION_GUIDE.md) for the current controls.
 '''
 (RESULTS/'REPORT.md').write_text(text)
-print('Wrote evidence report and six CSV exports')
+print('Wrote evidence report and seven CSV exports')

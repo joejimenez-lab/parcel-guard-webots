@@ -33,6 +33,14 @@ animation = None
 def send(action, **data):
     tx.send(json.dumps({'action': action, **data}).encode())
 
+def acknowledge(session, event_id):
+    global drop_acks, dropped_acks
+    if drop_acks > 0:
+        drop_acks -= 1
+        dropped_acks += 1
+    else:
+        send('ack', session=session, id=event_id)
+
 frame = 0
 while robot.step(dt) != -1:
     frame += 1
@@ -94,13 +102,8 @@ while robot.step(dt) != -1:
         try:
             if endpoint is not None:
                 event = json.loads(event_rx.getString())
-                duplicates += not endpoint.record(event)
+                duplicates += not endpoint.receive(event, acknowledge)
                 storage_fault = False
-                if drop_acks > 0:
-                    drop_acks -= 1
-                    dropped_acks += 1
-                else:
-                    send('ack', session=event['session'], id=event['id'])
         except (ValueError, TypeError):
             pass
         except sqlite3.Error:

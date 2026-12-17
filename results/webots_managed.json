@@ -1,0 +1,1733 @@
+{
+  "passed": true,
+  "seed": 20261216,
+  "timestep_ms": 32,
+  "trials": 60,
+  "correct": 60,
+  "confusion_matrix": {
+    "benign_motion": {
+      "benign_motion": 15,
+      "delivery": 0,
+      "retrieval": 0,
+      "tamper": 0
+    },
+    "delivery": {
+      "benign_motion": 0,
+      "delivery": 15,
+      "retrieval": 0,
+      "tamper": 0
+    },
+    "retrieval": {
+      "benign_motion": 0,
+      "delivery": 0,
+      "retrieval": 15,
+      "tamper": 0
+    },
+    "tamper": {
+      "benign_motion": 0,
+      "delivery": 0,
+      "retrieval": 0,
+      "tamper": 15
+    }
+  },
+  "false_alarms": 0,
+  "issued_and_consumed": 45,
+  "owner_recoveries": 15,
+  "runner_error": null,
+  "trial_details": [
+    {
+      "trial": 1,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.13295439969522344,
+        0.14662793440826702,
+        0.17719443987199612
+      ],
+      "parcel_center_m": [
+        0.059987764250121284,
+        0.15510634633611892,
+        0.3085972199359981
+      ],
+      "event_ids": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 2,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.13295439969522344,
+        0.14662793440826702,
+        0.17719443987199612
+      ],
+      "parcel_center_m": [
+        0.059987764250121284,
+        0.15510634633611892,
+        0.3085972199359981
+      ],
+      "event_ids": [
+        8,
+        9,
+        10
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 3,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.13295439969522344,
+        0.14662793440826702,
+        0.17719443987199612
+      ],
+      "parcel_center_m": [
+        0.059987764250121284,
+        0.15510634633611892,
+        0.3085972199359981
+      ],
+      "event_ids": [
+        11,
+        12,
+        13
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 4,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.13295439969522344,
+        0.14662793440826702,
+        0.17719443987199612
+      ],
+      "parcel_center_m": [
+        0.059987764250121284,
+        0.15510634633611892,
+        0.3085972199359981
+      ],
+      "event_ids": [
+        14,
+        15
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 5,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.14691404398465074,
+        0.15257005324990605,
+        0.1846371037154055
+      ],
+      "parcel_center_m": [
+        0.07637050726425279,
+        -0.013321985141860893,
+        0.31231855185770274
+      ],
+      "event_ids": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 6,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.14691404398465074,
+        0.15257005324990605,
+        0.1846371037154055
+      ],
+      "parcel_center_m": [
+        0.07637050726425279,
+        -0.013321985141860893,
+        0.31231855185770274
+      ],
+      "event_ids": [
+        20,
+        21,
+        22
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 7,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.14691404398465074,
+        0.15257005324990605,
+        0.1846371037154055
+      ],
+      "parcel_center_m": [
+        0.07637050726425279,
+        -0.013321985141860893,
+        0.31231855185770274
+      ],
+      "event_ids": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 8,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.14691404398465074,
+        0.15257005324990605,
+        0.1846371037154055
+      ],
+      "parcel_center_m": [
+        0.07637050726425279,
+        -0.013321985141860893,
+        0.31231855185770274
+      ],
+      "event_ids": [
+        27,
+        28
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 9,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.24325291078080571,
+        0.16081622395102918,
+        0.18992422694019223
+      ],
+      "parcel_center_m": [
+        0.11579607015136334,
+        0.027651012737159253,
+        0.3149621134700961
+      ],
+      "event_ids": [
+        29,
+        30,
+        31
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 10,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.24325291078080571,
+        0.16081622395102918,
+        0.18992422694019223
+      ],
+      "parcel_center_m": [
+        0.11579607015136334,
+        0.027651012737159253,
+        0.3149621134700961
+      ],
+      "event_ids": [
+        32,
+        33
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 11,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.24325291078080571,
+        0.16081622395102918,
+        0.18992422694019223
+      ],
+      "parcel_center_m": [
+        0.11579607015136334,
+        0.027651012737159253,
+        0.3149621134700961
+      ],
+      "event_ids": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 12,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.24325291078080571,
+        0.16081622395102918,
+        0.18992422694019223
+      ],
+      "parcel_center_m": [
+        0.11579607015136334,
+        0.027651012737159253,
+        0.3149621134700961
+      ],
+      "event_ids": [
+        38,
+        39,
+        40
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 13,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.14240742821302443,
+        0.17694221282766362,
+        0.12705807355418897
+      ],
+      "parcel_center_m": [
+        0.08910340397415639,
+        0.1258492776083911,
+        0.2835290367770945
+      ],
+      "event_ids": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 14,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.14240742821302443,
+        0.17694221282766362,
+        0.12705807355418897
+      ],
+      "parcel_center_m": [
+        0.08910340397415639,
+        0.1258492776083911,
+        0.2835290367770945
+      ],
+      "event_ids": [
+        45,
+        46,
+        47
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 15,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.14240742821302443,
+        0.17694221282766362,
+        0.12705807355418897
+      ],
+      "parcel_center_m": [
+        0.08910340397415639,
+        0.1258492776083911,
+        0.2835290367770945
+      ],
+      "event_ids": [
+        48,
+        49
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 16,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.14240742821302443,
+        0.17694221282766362,
+        0.12705807355418897
+      ],
+      "parcel_center_m": [
+        0.08910340397415639,
+        0.1258492776083911,
+        0.2835290367770945
+      ],
+      "event_ids": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 17,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.12915208897439526,
+        0.13352170251795298,
+        0.1322642435480474
+      ],
+      "parcel_center_m": [
+        -0.13397511269347034,
+        0.007285195266471672,
+        0.2861321217740237
+      ],
+      "event_ids": [
+        54,
+        55,
+        56
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 18,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.12915208897439526,
+        0.13352170251795298,
+        0.1322642435480474
+      ],
+      "parcel_center_m": [
+        -0.13397511269347034,
+        0.007285195266471672,
+        0.2861321217740237
+      ],
+      "event_ids": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 19,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.12915208897439526,
+        0.13352170251795298,
+        0.1322642435480474
+      ],
+      "parcel_center_m": [
+        -0.13397511269347034,
+        0.007285195266471672,
+        0.2861321217740237
+      ],
+      "event_ids": [
+        61,
+        62,
+        63
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 20,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.12915208897439526,
+        0.13352170251795298,
+        0.1322642435480474
+      ],
+      "parcel_center_m": [
+        -0.13397511269347034,
+        0.007285195266471672,
+        0.2861321217740237
+      ],
+      "event_ids": [
+        64,
+        65
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 21,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.18171084046141855,
+        0.125348267524145,
+        0.17932252650807426
+      ],
+      "parcel_center_m": [
+        0.10984005954310141,
+        0.04366401699723252,
+        0.30966126325403714
+      ],
+      "event_ids": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 22,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.18171084046141855,
+        0.125348267524145,
+        0.17932252650807426
+      ],
+      "parcel_center_m": [
+        0.10984005954310141,
+        0.04366401699723252,
+        0.30966126325403714
+      ],
+      "event_ids": [
+        70,
+        71,
+        72
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 23,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.18171084046141855,
+        0.125348267524145,
+        0.17932252650807426
+      ],
+      "parcel_center_m": [
+        0.10984005954310141,
+        0.04366401699723252,
+        0.30966126325403714
+      ],
+      "event_ids": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 24,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.18171084046141855,
+        0.125348267524145,
+        0.17932252650807426
+      ],
+      "parcel_center_m": [
+        0.10984005954310141,
+        0.04366401699723252,
+        0.30966126325403714
+      ],
+      "event_ids": [
+        77,
+        78
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 25,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.1436037758030287,
+        0.12221320693006504,
+        0.12278506249814305
+      ],
+      "parcel_center_m": [
+        0.2103037089067146,
+        -0.021849219407523573,
+        0.28139253124907154
+      ],
+      "event_ids": [
+        79,
+        80,
+        81,
+        82
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 26,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.1436037758030287,
+        0.12221320693006504,
+        0.12278506249814305
+      ],
+      "parcel_center_m": [
+        0.2103037089067146,
+        -0.021849219407523573,
+        0.28139253124907154
+      ],
+      "event_ids": [
+        83,
+        84,
+        85
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 27,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.1436037758030287,
+        0.12221320693006504,
+        0.12278506249814305
+      ],
+      "parcel_center_m": [
+        0.2103037089067146,
+        -0.021849219407523573,
+        0.28139253124907154
+      ],
+      "event_ids": [
+        86,
+        87,
+        88
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 28,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.1436037758030287,
+        0.12221320693006504,
+        0.12278506249814305
+      ],
+      "parcel_center_m": [
+        0.2103037089067146,
+        -0.021849219407523573,
+        0.28139253124907154
+      ],
+      "event_ids": [
+        89,
+        90
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 29,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.19586156685565703,
+        0.18939023806251779,
+        0.23122230779191824
+      ],
+      "parcel_center_m": [
+        0.028546835495362494,
+        -0.144517277994564,
+        0.33561115389595914
+      ],
+      "event_ids": [
+        91,
+        92
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 30,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.19586156685565703,
+        0.18939023806251779,
+        0.23122230779191824
+      ],
+      "parcel_center_m": [
+        0.028546835495362494,
+        -0.144517277994564,
+        0.33561115389595914
+      ],
+      "event_ids": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 31,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.19586156685565703,
+        0.18939023806251779,
+        0.23122230779191824
+      ],
+      "parcel_center_m": [
+        0.028546835495362494,
+        -0.144517277994564,
+        0.33561115389595914
+      ],
+      "event_ids": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 32,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.19586156685565703,
+        0.18939023806251779,
+        0.23122230779191824
+      ],
+      "parcel_center_m": [
+        0.028546835495362494,
+        -0.144517277994564,
+        0.33561115389595914
+      ],
+      "event_ids": [
+        101,
+        102,
+        103
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 33,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.23971001675331893,
+        0.15807215800705168,
+        0.11987788878873137
+      ],
+      "parcel_center_m": [
+        -0.10810407509930765,
+        0.03997145932721269,
+        0.2799389443943657
+      ],
+      "event_ids": [
+        104,
+        105,
+        106,
+        107
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 34,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.23971001675331893,
+        0.15807215800705168,
+        0.11987788878873137
+      ],
+      "parcel_center_m": [
+        -0.10810407509930765,
+        0.03997145932721269,
+        0.2799389443943657
+      ],
+      "event_ids": [
+        108,
+        109,
+        110
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 35,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.23971001675331893,
+        0.15807215800705168,
+        0.11987788878873137
+      ],
+      "parcel_center_m": [
+        -0.10810407509930765,
+        0.03997145932721269,
+        0.2799389443943657
+      ],
+      "event_ids": [
+        111,
+        112
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 36,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.23971001675331893,
+        0.15807215800705168,
+        0.11987788878873137
+      ],
+      "parcel_center_m": [
+        -0.10810407509930765,
+        0.03997145932721269,
+        0.2799389443943657
+      ],
+      "event_ids": [
+        113,
+        114,
+        115
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 37,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.27753906298986997,
+        0.12126094263630806,
+        0.17224514761117965
+      ],
+      "parcel_center_m": [
+        -0.12539440658259948,
+        0.09733677131569096,
+        0.3061225738055898
+      ],
+      "event_ids": [
+        116,
+        117
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 38,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.27753906298986997,
+        0.12126094263630806,
+        0.17224514761117965
+      ],
+      "parcel_center_m": [
+        -0.12539440658259948,
+        0.09733677131569096,
+        0.3061225738055898
+      ],
+      "event_ids": [
+        118,
+        119,
+        120,
+        121
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 39,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.27753906298986997,
+        0.12126094263630806,
+        0.17224514761117965
+      ],
+      "parcel_center_m": [
+        -0.12539440658259948,
+        0.09733677131569096,
+        0.3061225738055898
+      ],
+      "event_ids": [
+        122,
+        123,
+        124,
+        125
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 40,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.27753906298986997,
+        0.12126094263630806,
+        0.17224514761117965
+      ],
+      "parcel_center_m": [
+        -0.12539440658259948,
+        0.09733677131569096,
+        0.3061225738055898
+      ],
+      "event_ids": [
+        126,
+        127,
+        128
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 41,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.2568185595508664,
+        0.14906102811661429,
+        0.18197292709802448
+      ],
+      "parcel_center_m": [
+        -0.0046154062525187445,
+        -0.011185773436732188,
+        0.31098646354901227
+      ],
+      "event_ids": [
+        129,
+        130,
+        131
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 42,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.2568185595508664,
+        0.14906102811661429,
+        0.18197292709802448
+      ],
+      "parcel_center_m": [
+        -0.0046154062525187445,
+        -0.011185773436732188,
+        0.31098646354901227
+      ],
+      "event_ids": [
+        132,
+        133,
+        134,
+        135
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 43,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.2568185595508664,
+        0.14906102811661429,
+        0.18197292709802448
+      ],
+      "parcel_center_m": [
+        -0.0046154062525187445,
+        -0.011185773436732188,
+        0.31098646354901227
+      ],
+      "event_ids": [
+        136,
+        137,
+        138
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 44,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.2568185595508664,
+        0.14906102811661429,
+        0.18197292709802448
+      ],
+      "parcel_center_m": [
+        -0.0046154062525187445,
+        -0.011185773436732188,
+        0.31098646354901227
+      ],
+      "event_ids": [
+        139,
+        140
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 45,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.27221777017655635,
+        0.23466713295008618,
+        0.17068449757375104
+      ],
+      "parcel_center_m": [
+        0.1529144197354212,
+        -0.010222266609751701,
+        0.30534224878687555
+      ],
+      "event_ids": [
+        141,
+        142
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 46,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.27221777017655635,
+        0.23466713295008618,
+        0.17068449757375104
+      ],
+      "parcel_center_m": [
+        0.1529144197354212,
+        -0.010222266609751701,
+        0.30534224878687555
+      ],
+      "event_ids": [
+        143,
+        144,
+        145,
+        146
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 47,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.27221777017655635,
+        0.23466713295008618,
+        0.17068449757375104
+      ],
+      "parcel_center_m": [
+        0.1529144197354212,
+        -0.010222266609751701,
+        0.30534224878687555
+      ],
+      "event_ids": [
+        147,
+        148,
+        149,
+        150
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 48,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.27221777017655635,
+        0.23466713295008618,
+        0.17068449757375104
+      ],
+      "parcel_center_m": [
+        0.1529144197354212,
+        -0.010222266609751701,
+        0.30534224878687555
+      ],
+      "event_ids": [
+        151,
+        152,
+        153
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 49,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.15853719971820932,
+        0.2332245634158388,
+        0.23332844597244254
+      ],
+      "parcel_center_m": [
+        -0.14119507182875146,
+        0.04539879188932941,
+        0.3366642229862213
+      ],
+      "event_ids": [
+        154,
+        155,
+        156
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 50,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.15853719971820932,
+        0.2332245634158388,
+        0.23332844597244254
+      ],
+      "parcel_center_m": [
+        -0.14119507182875146,
+        0.04539879188932941,
+        0.3366642229862213
+      ],
+      "event_ids": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 51,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.15853719971820932,
+        0.2332245634158388,
+        0.23332844597244254
+      ],
+      "parcel_center_m": [
+        -0.14119507182875146,
+        0.04539879188932941,
+        0.3366642229862213
+      ],
+      "event_ids": [
+        161,
+        162,
+        163
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 52,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.15853719971820932,
+        0.2332245634158388,
+        0.23332844597244254
+      ],
+      "parcel_center_m": [
+        -0.14119507182875146,
+        0.04539879188932941,
+        0.3366642229862213
+      ],
+      "event_ids": [
+        164,
+        165
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 53,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.19717828764572304,
+        0.24948350732746682,
+        0.1575116356858374
+      ],
+      "parcel_center_m": [
+        -0.1643083958550522,
+        -0.1154998717404512,
+        0.2987558178429187
+      ],
+      "event_ids": [
+        166,
+        167
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 54,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "forced_door",
+      "parcel_size_m": [
+        0.19717828764572304,
+        0.24948350732746682,
+        0.1575116356858374
+      ],
+      "parcel_center_m": [
+        -0.1643083958550522,
+        -0.1154998717404512,
+        0.2987558178429187
+      ],
+      "event_ids": [
+        168,
+        169,
+        170,
+        171
+      ],
+      "event_kinds": [
+        "tamper",
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 55,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.19717828764572304,
+        0.24948350732746682,
+        0.1575116356858374
+      ],
+      "parcel_center_m": [
+        -0.1643083958550522,
+        -0.1154998717404512,
+        0.2987558178429187
+      ],
+      "event_ids": [
+        172,
+        173,
+        174,
+        175
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 56,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.19717828764572304,
+        0.24948350732746682,
+        0.1575116356858374
+      ],
+      "parcel_center_m": [
+        -0.1643083958550522,
+        -0.1154998717404512,
+        0.2987558178429187
+      ],
+      "event_ids": [
+        176,
+        177,
+        178
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 57,
+      "expected": "tamper",
+      "predicted": "tamper",
+      "stimulus": "impact",
+      "parcel_size_m": [
+        0.23510965598433525,
+        0.214940584519594,
+        0.18383047711634598
+      ],
+      "parcel_center_m": [
+        -0.009253440291672826,
+        -0.08657630049753164,
+        0.311915238558173
+      ],
+      "event_ids": [
+        179,
+        180,
+        181
+      ],
+      "event_kinds": [
+        "tamper",
+        "owner_action",
+        "owner_action"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 58,
+      "expected": "delivery",
+      "predicted": "delivery",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.23510965598433525,
+        0.214940584519594,
+        0.18383047711634598
+      ],
+      "parcel_center_m": [
+        -0.009253440291672826,
+        -0.08657630049753164,
+        0.311915238558173
+      ],
+      "event_ids": [
+        182,
+        183,
+        184,
+        185
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 59,
+      "expected": "retrieval",
+      "predicted": "retrieval",
+      "stimulus": "authorized_transfer",
+      "parcel_size_m": [
+        0.23510965598433525,
+        0.214940584519594,
+        0.18383047711634598
+      ],
+      "parcel_center_m": [
+        -0.009253440291672826,
+        -0.08657630049753164,
+        0.311915238558173
+      ],
+      "event_ids": [
+        186,
+        187,
+        188
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted",
+        "retrieval"
+      ],
+      "secured": true,
+      "pending": 0
+    },
+    {
+      "trial": 60,
+      "expected": "benign_motion",
+      "predicted": "benign_motion",
+      "stimulus": "authorized_bump",
+      "parcel_size_m": [
+        0.23510965598433525,
+        0.214940584519594,
+        0.18383047711634598
+      ],
+      "parcel_center_m": [
+        -0.009253440291672826,
+        -0.08657630049753164,
+        0.311915238558173
+      ],
+      "event_ids": [
+        189,
+        190
+      ],
+      "event_kinds": [
+        "owner_action",
+        "access_granted"
+      ],
+      "secured": true,
+      "pending": 0
+    }
+  ]
+}

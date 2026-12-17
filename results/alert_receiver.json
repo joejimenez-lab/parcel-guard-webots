@@ -1,6 +1,22 @@
 {
   "passed": true,
-  "tests_run": 3,
+  "tests_run": 7,
   "failures": [],
-  "errors": []
+  "errors": [],
+  "process_interruptions": {
+    "after_commit_before_ack": {
+      "receipts_before_retry": 1,
+      "receipts_after_retry": 1,
+      "tamper_acknowledgments": 1,
+      "sender_queue": 0,
+      "lockdown_restored": true
+    },
+    "before_commit": {
+      "receipts_before_retry": 0,
+      "receipts_after_retry": 1,
+      "tamper_acknowledgments": 1,
+      "sender_queue": 0,
+      "lockdown_restored": true
+    }
+  }
 }

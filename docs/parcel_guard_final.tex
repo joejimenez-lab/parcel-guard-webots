@@ -1,0 +1,382 @@
+% Self-contained, including all figures. Run pdfLaTeX three times for cross-references.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,top=1.02in,bottom=.98in,headheight=23pt,headsep=15pt,footskip=33pt]{geometry}
+\usepackage{lmodern,microtype,amsmath,booktabs,array,tabularx,fancyhdr,tikz}
+\renewcommand{\rmdefault}{ptm}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{122D44}
+\definecolor{body}{HTML}{172A37}
+\definecolor{mute}{HTML}{475F70}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{aqua}{HTML}{1EAF9D}
+\definecolor{pale}{HTML}{E3F4F0}
+\definecolor{rule}{HTML}{B8CCD2}
+\definecolor{ice}{HTML}{EDF3F6}
+\definecolor{rust}{HTML}{AC4B2E}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Parcel Guard | Package Delivery Security Box in Webots},
+pdfauthor={Joshua Guico, Joe Jimenez, Brandon Lopez},pdfsubject={CS 5650 final project report, Fall 2026}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\linespread{1.065}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{ink}PARCEL GUARD}
+\fancyhead[R]{\sffamily\small\color{mute}CS 5650\quad /\quad Final project report}
+\fancyfoot[L]{\sffamily\small\color{mute}California State University, Los Angeles\hspace{1em}\textbar\hspace{1em}Fall 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height 1pt\hfill}}
+\newcommand{\kicker}[1]{{\color{teal}\sffamily\fontsize{9.5}{12}\selectfont\bfseries #1}}
+\newcommand{\titleline}[1]{{\sffamily\fontsize{24}{27}\selectfont\bfseries\color{ink}#1\par}}
+\newcommand{\chapterline}[3]{\clearpage\phantomsection\label{#1}\pdfbookmark[1]{#3}{#1}%
+\kicker{#2}\par\vspace{-2pt}\titleline{#3}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\fontsize{14}{16}\selectfont\bfseries\color{teal}#1\par}\nobreak\vspace{-3pt}}
+\newcommand{\why}[1]{{\raggedright\fontsize{14}{17}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tabhead}[1]{\leavevmode{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\captionline}[2]{\par\vspace{-2pt}{\small\color{mute}\textsf{\textbf{\color{teal}#1}}\quad#2\par}}
+\newcommand{\entry}[3]{\noindent\hyperref[#2]{\makebox[.65cm][l]{\sffamily\bfseries\color{teal}#1}#3\hfill\textsf{\textbf{\pageref*{#2}}}}\par}
+\newcommand{\src}[1]{{\small\texttt{#1}}}
+\newcommand{\citepg}[1]{\hyperref[refs]{{\color{teal}[#1]}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\drawcenter}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par}
+\newcommand{\lightline}{\par\nointerlineskip{\color{rule}\rule{\linewidth}{.55pt}}\par\nointerlineskip}
+\begin{document}
+\color{body}
+\thispagestyle{empty}
+\pdfbookmark[0]{Parcel Guard}{cover}
+{\sffamily\bfseries\color{teal}CS 5650\quad /\quad FINAL PROJECT REPORT\hfill FALL 2026}\par
+{\color{teal}\rule{\linewidth}{1.1pt}}\par
+\vspace{15pt}
+{\fontsize{50}{52}\selectfont\sffamily\bfseries\color{ink}Parcel Guard\par}
+{\fontsize{21}{25}\selectfont\color{mute}A package delivery security box in Webots\par}
+\vfill
+% Front, top and side of the simulated box. Dimensions are from the world generator.
+\drawcenter{\begin{tikzpicture}[line join=round,line cap=round,>=Latex,font=\sffamily\small]
+\begin{scope}[x={(.90cm,-.10cm)},y={(.55cm,.28cm)},z={(0cm,.92cm)}]
+\foreach \x/\y in {.55/.5,5.95/.5,5.95/5.5}{
+ \fill[ink] (\x,\y,0)--++(.52,0,0)--++(0,.52,0)--++(0,0,1.6)--++(-.52,0,0)--++(0,-.52,0)--cycle;
+ \fill[mute] (\x,\y,0)--++(.52,0,0)--++(0,0,1.6)--++(-.52,0,0)--cycle;
+}
+\fill[ink] (7,0,1.6)--(7,6.4,1.6)--(7,6.4,7.6)--(7,0,7.6)--cycle;
+\fill[ink!67!white] (0,0,7.6)--(7,0,7.6)--(7,6.4,7.6)--(0,6.4,7.6)--cycle;
+\fill[ink!92!white] (0,0,1.6)--(7,0,1.6)--(7,0,7.6)--(0,0,7.6)--cycle;
+\fill[ink!76!white] (.09,-.02,1.78)--(6.91,-.02,1.78)--(6.91,-.02,7.37)--(.09,-.02,7.37)--cycle;
+\fill[mute] (.60,-.04,2.35)--(6.4,-.04,2.35)--(6.4,-.04,6.0)--(.60,-.04,6.0)--cycle;
+\draw[ink,line width=6pt] (1.85,-.1,6.24)--(5.15,-.1,6.24);
+\draw[aqua!70!white,line width=2pt] (2.13,-.1,6.24)--(4.87,-.1,6.24);
+\fill[ink] (1.96,-.1,3.6)--(2.91,-.1,3.6)--(2.91,-.1,5.1)--(1.96,-.1,5.1)--cycle;
+\foreach \x in {2.1,2.35,2.6} \foreach \z in {3.81,4.10,4.39,4.68}
+ \fill[ice] (\x,-.12,\z)--++(.17,0,0)--++(0,0,.17)--++(-.17,0,0)--cycle;
+\fill[rule] (5.71,-.22,3.8)--++(.4,0,0)--++(0,0,1.5)--++(-.4,0,0)--cycle;
+\fill[orange!70!yellow] (5.32,-.25,4.33)--++(1.27,0,0)--++(0,0,.44)--++(-1.27,0,0)--cycle;
+\coordinate (bolt) at (6.45,-.25,4.55);
+\coordinate (hinge) at (.11,-.02,6.98);
+\coordinate (accel) at (3.5,-.12,4.55);
+\coordinate (array) at (4.6,3.2,7.6);
+\foreach \x in {1.3,2.4,3.5,4.6,5.7}\foreach \y in {1.0,2.1,3.2,4.3,5.4}
+ \fill[pale] (\x,\y,7.61) circle [radius=1.42pt];
+\end{scope}
+\foreach \point/\tx/\ty/\labeltext in
+ {array/10.3/7.6/{25 distance sensors},bolt/10.3/3.55/{Bolt position},accel/10.3/1.38/{Door accelerometer},hinge/10.3/9.14/{Hinge angle}} {
+ \node[anchor=west,ink,font=\sffamily\bfseries\small] at (\tx,\ty) {\labeltext};
+}
+\draw[teal,very thin] (hinge)--(-.36,7.04)--(-.36,9.14)--(10.24,9.14);
+\draw[teal,very thin,preaction={draw=white,thin}] (array)--(8.7,7.60)--(10.24,7.60);
+\draw[teal,very thin,preaction={draw=white,thin}] (bolt)--(7.7,3.55)--(10.24,3.55);
+\draw[teal,very thin,preaction={draw=white,thin}] (accel)--(3.06,1.38)--(10.24,1.38);
+\foreach \point in {hinge,bolt,accel,array} \fill[teal,draw=white,line width=.7pt] (\point) circle (2pt);
+\end{tikzpicture}}
+\vfill
+\lightline
+{\sffamily\bfseries\fontsize{14}{17}\selectfont\color{ink}Joshua Guico\hfill Joe Jimenez\hfill Brandon Lopez\par}
+\vspace{9pt}
+{\color{mute}Master of Science in Computer Science\hfill Instructor\quad Dr. Jung Soo Lim\\
+Department of Computer Science\hfill December 2026\\
+California State University, Los Angeles\par}
+
+\chapterline{summary}{OVERVIEW}{Abstract}
+\why{When can a delivery box say a parcel is secure, and how can it avoid duplicating an alert when the acknowledgment gets lost?}
+Parcel Guard uses 28 simulated sensors to distinguish a parcel entering the box from a completed delivery. It waits for the door to close and the bolt to engage. The owner can issue and revoke temporary codes for delivery or collection. Tampering cancels access and keeps the box in lockdown through a controller restart.
+
+In the original Webots benchmark, the controller recognized all 50 occupancy cases and all 60 labeled event sequences. With owner-issued codes, a separate continuous run correctly classified 60 more sequences using 45 new credentials and 15 owner recoveries. In the lost-acknowledgment experiment, both controllers restarted with local storage intact. The receiver recognized a retry and retained one record for that tamper event ID. Two additional tests terminated a process immediately before or after the receipt commit. Both ended with one stored alert and an empty sender queue.
+
+These results apply to a single simulated parcel box with a local receiver. Physical lock strength, hardware power loss and delivery to a phone remain untested.
+\vfill
+\sub{Contents}
+\entry{1}{intro}{Introduction and related work}
+\entry{2}{arch}{System architecture and data flow}
+\entry{3}{control}{Access and delivery algorithms}
+\entry{4}{recovery}{Lockdown and alert recovery}
+\entry{5}{bench}{Evaluation method and proposal targets}
+\entry{6}{managed}{Event recognition with owner-issued codes}
+\entry{7}{results}{Recovery experiments and results}
+\entry{8}{ending}{Conclusions and remaining risks}
+\entry{}{refs}{References}
+\vfill
+\lightline
+\kicker{PROJECT MATERIALS}\par
+The companion project includes the Webots worlds, Python controllers, local interface, test runners and exported trial data. The \href{https://github.com/joejimenez-lab/parcel-guard-webots}{project repository} contains the implementation and evaluation records.
+
+\chapterline{intro}{01\quad /\quad BACKGROUND}{Introduction and related work}
+\why{A courier puts a package in the box. The door swings shut, but the bolt jams. What should the recipient see?}
+A sensor can report a parcel inside even when the door is open. A motor can receive a lock command even when the bolt cannot move. Reporting delivery at either point would mislead the owner. Parcel Guard keeps the delivery pending until the controller can verify the parcel, door and bolt together.
+
+\sub{Scope and objectives}
+The September proposal specified one parcel, one simulated box and an independent set of delivery, retrieval and tamper scenarios \citepg{1}. Our objectives were to limit temporary access by role, recognize parcel movements, detect mechanical faults and retain alerts through connection loss. The controller runs locally so that losing the link to the simulated receiver leaves sensing and motor control available.
+
+The first implementation used fixed test credentials and held events in memory. The second introduced owner-issued codes, persistent lockdown and local recovery. We then gave the receiver a persistent record of each alert. The final experiments address two outstanding questions. Does event recognition hold up when each access needs a fresh code? What happens if the receiving process stops during a write?
+
+\sub{Related systems}
+Amazon Key checks the scanned package and the driver's location before granting one-time garage access \citepg{2}. Its workflow ties an opening to a particular delivery. Parcel Guard gives that decision to the owner, who issues a delivery code. Possession of the code provides no independent evidence of the courier's identity or location.
+
+Yale's Smart Security Box supports owner management of access codes and activity alerts \citepg{3}. We separate the authority to create codes from the authority to open the box. This lets the owner revoke a courier's credential while preserving the event history. Both commercial examples informed our choice of workflows. We did not test either product.
+
+\sub{An early design correction}
+An early version recorded delivery as soon as it detected a parcel. Testing a blocked bolt exposed the gap between placing and securing the parcel. We added a pending state and checked both possible outcomes. Locking with the parcel inside confirms delivery once. Removing the parcel before the bolt engages cancels the pending event.
+
+\vfill
+\sub{Team responsibilities}
+The written proposal assigns the following roles \citepg{1}.\par
+{\small\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\tabhead{Team member}&\tabhead{Assigned work}\\\midrule
+Joshua Guico & Project planning, integration, presentation and report coordination.\\
+Joe Jimenez & Webots enclosure, door, bolt, parcel model, sensors and test scenarios.\\
+Brandon Lopez & Python controller, local interface, automated tests and results.\\\bottomrule
+\end{tabularx}}
+
+\chapterline{arch}{02\quad /\quad DESIGN}{System architecture and data flow}
+The ordinary Webots Robot reads sensors, evaluates requests and sets motor targets. A separate Supervisor moves the parcel, applies forces and simulates the alert receiver. The test runner knows the intended outcome of each scenario. The Robot must infer the outcome from device feedback and access history.
+
+\drawcenter{\begin{tikzpicture}[>=Latex,font=\sffamily\small,
+unit/.style={draw=rule,fill=ice,inner sep=4pt,align=center,minimum height=1.26cm,minimum width=4.25cm},
+flow/.style={->,ink,line width=.7pt},tag/.style={font=\sffamily\footnotesize,inner sep=1pt,fill=white,text=mute}]
+\node[unit] (d) at (0,0) {\textbf{Webots devices}\\28 sensors, 2 motors};
+\node[unit,fill=pale,draw=teal] (p) at (5.81,0) {\textbf{Python controller}\\Filters and access rules};
+\node[unit] (u) at (11.62,0) {\textbf{Robot Window}\\Owner and courier};
+\node[unit] (s) at (0,-3.1) {\textbf{Scene fixture}\\Parcel, impacts, faults};
+\node[unit] (c) at (5.81,-3.1) {\textbf{JSON checkpoint}\\Policy and pending events};
+\node[unit] (r) at (11.62,-3.1) {\textbf{SQLite receiver}\\Unique event receipts};
+\draw[flow] (d.north)--++(0,.59)-|node[tag,pos=.25]{sensor readings}(p.north);
+\draw[flow] (p.west)--node[tag,above]{targets}(d.east);
+\draw[flow] (u.north)--++(0,.59)-|node[tag,pos=.25]{requests}(p.north);
+\draw[flow] (p.east)--node[tag,above]{status}(u.west);
+\draw[flow] (s.north)--node[tag,right]{stimuli}(d.south);
+\draw[flow,<->] ([xshift=-.78cm]p.south)--node[tag,left]{save / restore}([xshift=-.78cm]c.north);
+\draw[flow] ([xshift=1.40cm]p.south)--++(0,-.54)-|node[tag,pos=.25,above]{event}([xshift=.55cm]r.north);
+\draw[flow] ([xshift=-.55cm]r.north)--++(0,.54)-|node[tag,pos=.25,below]{acknowledgment}([xshift=.35cm]p.south);
+\end{tikzpicture}}
+\captionline{Figure 1}{Data flow in the simulation. The fixture and alert receiver share a Supervisor process. The controller saves pending events locally and transmits them to the receiver over a simulated link.}
+
+\sub{Sensors and mechanics}
+A $5\times5$ array of generic distance sensors faces down from the ceiling of the box. Adjacent rays sit 11~cm apart. Webots provides the ray intersections and a lookup table with 0.5\% relative noise \citepg{4}. One rotational sensor measures the door hinge and a linear sensor measures the sliding bolt. A three-axis accelerometer on the door captures impacts. The bolt slides in a joint attached to the door, so the assembly moves together.
+
+\sub{From readings to stable state}
+Every 32~ms, the adapter validates the readings. It rejects nonfinite values and measurements outside the modeled ranges. A bad sample clears the consecutive-sample counts and blocks access. The controller requires three valid samples before returning to service. It publishes status to the Robot Window every 96~ms.
+
+Let $d$ be the shortest of the 25 distances. The filter proposes an occupied state when $d<0.40$~m and an empty state when $d\geq0.43$~m. Between these thresholds it keeps the last confirmed state. Three successive matching candidates confirm a change. This combination reduces rapid switching near a threshold and rejects a one-frame spike.
+
+\sub{What the operator can see}
+The local Robot Window separates the physical lock state from access restrictions. It shows the sensor grid, remaining access time, pending alerts and fault details. If the receiver cannot save a receipt, the panel warns the operator that events are waiting. Test controls let the operator move a parcel or block the bolt independently of the access form.
+
+\vfill
+\lightline
+\kicker{MEASURED ENDPOINTS}\par
+The door counts as closed below 0.05~rad and open above 0.15~rad. The bolt counts as retracted at or below 6~mm and locked at or above 74~mm. Intermediate travel satisfies neither endpoint.
+
+\chapterline{control}{03\quad /\quad IMPLEMENTATION}{Access and delivery algorithms}
+\why{The owner signs in to manage credentials. Opening the box requires a separate, one-use code.}
+Signing in starts a 300-second management session. The console offers delivery or collection codes valid for 1, 5 or 15 minutes. The underlying policy accepts lifetimes from 30 to 3,600 seconds. All times are simulated. The owner sees the random eight-digit code once. Shared status shows its ID, role, expiration, use and revocation flags.
+
+A salted PBKDF2-HMAC-SHA256 verifier with 200,000 iterations protects the password. The controller compares keyed digests of issued codes. A fresh sign-in replaces the previous session. Five incorrect owner passwords pause sign-in for 60 seconds. The test host still has access to the unencrypted checkpoint and its digest key.
+
+\sub{Authorizing one opening}
+\textbf{1.\quad Check the request.} Reject a repeated or malformed request ID, a paused entry attempt, a storage fault or an active lockdown. Check the code, purpose, expiration, prior use and revocation. An occupied box rejects courier access. Five failed credential attempts in 300 seconds pause entry for 60 seconds.
+
+\textbf{2.\quad Verify the starting state.} Require valid feedback, a closed door and a locked bolt. An existing grant, closing motion or actuator fault blocks a new grant. Mark the code used and save the change. If saving fails, cancel the grant and report a storage fault.
+
+\textbf{3.\quad Move under feedback.} Retract the bolt and wait for measured retraction before opening. A close request or the 20-second deadline ends the grant. Close the door and wait for measured closure before extending the bolt. A bolt that misses its target for two seconds or a door that fails to close in three seconds raises a fault.
+
+\sub{Detecting a transfer}
+During approved open-door access, a new parcel under a courier grant starts a pending delivery. Removal under an owner grant records retrieval. A pending delivery completes only when the parcel remains present, the door is closed, the bolt is locked, and no grant, closing motion or actuator fault remains. Tampering or parcel removal cancels a pending delivery.
+
+\sub{A measured delivery}
+The trace below follows a courier's first deposit in the managed security test. The controller rejected a second attempt with the same code. After collection, the owner issued a new code and the box accepted another parcel in the same session.
+
+\vfill
+\drawcenter{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[rule,line width=1.5pt] (0,0)--(14.8,0);
+\draw[teal,line width=2pt] (6.87,0)--(14.8,0);
+\foreach \pos/\when/\what in {0.7/2.432/{Courier access},6.87/3.840/{Parcel detected},14.16/5.504/{Delivery confirmed}}{
+\fill[teal] (\pos,0) circle (2.8pt);
+\node[above=3pt,text=teal,font=\sffamily\bfseries\small] at (\pos,0) {\when\ s};
+\node[below=3pt,text=ink] at (\pos,0) {\what};
+}
+\end{tikzpicture}}
+\captionline{Figure 2}{In the owner workflow test, 1.664 simulated seconds elapsed from parcel detection to delivery confirmation. The box spent that time waiting for closure and locking. See \src{webots\_security.json}.}
+
+\chapterline{recovery}{04\quad /\quad IMPLEMENTATION}{Lockdown and alert recovery}
+\why{A box can be closed and locked while the owner still needs to review a tamper incident.}
+An unexpected door opening, unexplained parcel movement or an unapproved impact can trigger lockdown. The controller ends access, signs the owner out, revokes issued codes and starts securing the door. A reset cannot clear the incident. The owner must sign in again and resolve faults before clearing lockdown. Previously issued codes stay revoked.
+
+\sub{Interpreting an impact}
+The normal rule looks for an acceleration component above $13\,\mathrm{m/s^2}$ in magnitude outside authorized handling, expected closing motion and a 0.7-second settling interval. A severe impact above $35\,\mathrm{m/s^2}$ can interrupt approved handling. The controller spaces impact alerts by at least one second. Both thresholds require calibration on real devices.
+
+\sub{Saving the sender's state}
+The controller writes a temporary JSON checkpoint, synchronizes it, replaces the previous file and synchronizes the directory. It checks a checksum and validates the saved records on startup. A damaged checkpoint disables access. Pending alerts, credential use, replay IDs, cooldowns and lockdown survive a restart. Active access, management sessions and unconfirmed deliveries end because the controller cannot verify continuous custody across the gap.
+
+\sub{Saving the receiver's state}
+Every event has a session identifier and a sequence number. The sender retries up to 16 pending events per batch at intervals of at least 0.25 seconds while online. The receiver uses that pair as its SQLite primary key. A conflicting insert leaves the existing row in place \citepg{5}. The receiver checks the stored payload before acknowledging a retry. The sender accepts only a pending integer event ID from the matching session while the link is online.
+
+\vfill
+{\small\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\tabhead{Receiver outcome}&\tabhead{Action and consequence}\\\midrule
+New event commits & Return an acknowledgment (ACK). A matching ACK clears the event from the sender's pending queue.\\
+Same key and payload & Return the ACK again. Keep the original row.\\
+Same key, different payload & Reject the conflict. Keep the first record and withhold the ACK.\\
+Write or commit fails & Withhold the ACK so that the sender can retry.\\\bottomrule
+\end{tabularx}}
+\captionline{Table 1}{The receipt row represents the simulated notification. The transport can repeat a packet without creating a second receipt.}
+
+\chapterline{bench}{05\quad /\quad EVALUATION}{Evaluation method and proposal targets}
+The original benchmark uses fixed credentials to isolate device behavior and preserve the proposal's test conditions. The interactive world disables these credentials. Section~6 evaluates classification again with owner-issued codes and a continuous history.
+
+We used Webots R2025a, a 32~ms physics step and physics seed 42. The development and final classification runs used different seeds, 5650 and 20260930. The parcel test used seed 20260931. The fixture varied parcel dimensions and placement, including positions near the enclosure edges. It supplied each expected label independently of the detector.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\tabhead{Proposal measure}&\tabhead{Acceptance target}&\tabhead{Observed}\\\midrule
+Correct parcel presence decisions & At least 48/50 & 50/50\\
+Macro F1 across four event classes & At least 0.90 & 1.00\\
+False tamper alarms in ordinary sequences & At most 2/45 & 0/45\\
+Complete open and secure cycles & At least 99/100 & 100/100\\
+Alerts queued within one simulated second & At least 29/30 & 30/30\\
+Unique alerts recovered across ten outages & All 100 & 100/100\\
+Unauthorized openings & Zero in 30 & 0/30\\\bottomrule
+\end{tabularx}}
+\captionline{Table 2}{Original benchmark with fixed test credentials. The access trials used six attempts each with invalid, expired, reused and wrong-role codes or replayed request IDs.}
+
+\sub{How close were the parcel readings?}
+\drawcenter{\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[ice] (5.8,.04) rectangle (6.67,2.45);
+\draw[mute,dashed] (5.8,0)--(5.8,2.45) (6.67,0)--(6.67,2.45);
+\node[mute,anchor=east] at (5.73,2.28) {Enter at 0.40};
+\node[mute,anchor=west] at (6.74,2.28) {Exit at 0.43};
+\foreach \x in {0.20,0.30,0.40,0.50,0.60}{
+  \draw[rule] ({(\x-.20)*29},.01)--++(0,-.13) node[below,text=ink]{\x};
+}
+\draw[rule] (0,0)--(12.7,0);
+\node[anchor=west,text=mute] at (12,-.37) {m};
+\node[anchor=east,text=teal] at (-.15,1.54) {Occupied};
+\node[anchor=east,text=ink] at (-.15,.59) {Empty};
+\foreach \h in {1.54,.59}\draw[rule,line width=.35pt] (0,\h)--(12.7,\h);
+\foreach \d [count=\i] in {.2449,.2578,.2626,.269,.2819,.2826,.2897,.2932,.3025,.3031,.3088,.329,.3305,.3438,.3454,.3467,.3477,.3531,.3555,.3598,.3617,.3626,.3649,.3735,.3835}
+  \fill[teal] ({(\d-.20)*29},{1.54+0.10*(mod(\i,5)-2)}) circle [radius=1.55pt];
+\foreach \d [count=\i] in {.5916,.5922,.5924,.5933,.5933,.5935,.5939,.5939,.594,.594,.5947,.5947,.5948,.5949,.5949,.5952,.5953,.5953,.5955,.5955,.5955,.5957,.5959,.596,.5962}
+  \fill[ink] ({(\d-.20)*29},{.59+0.10*(mod(\i,5)-2)}) circle [radius=1.35pt];
+\end{tikzpicture}}
+\captionline{Figure 3}{Shortest distance in each of 25 occupied and 25 empty trials. Points are offset vertically for visibility. Empty readings cluster tightly and overlap. The shaded band retains the last state.}
+The largest occupied reading was 0.3835~m, only 16.5~mm below the entry threshold. The smallest empty reading was 0.5916~m. The gap explains the clean separation for these samples. A smaller parcel between sensor rays could produce a different result.
+
+\vfill
+\sub{What the latency test measures}
+All 30 impacts entered the local queue in the same simulation step as the first threshold crossing. The independent observer saw the resulting event within 0.224 simulated seconds of issuing each stimulus. Neither measurement estimates end-to-end notification time.
+
+\chapterline{managed}{06\quad /\quad FINAL EXPERIMENT}{Event recognition with owner-issued codes}
+\why{The box completed 60 scenarios in one continuous session. It consumed 45 one-use codes and recovered from 15 lockdowns.}
+
+The earlier benchmark reset policy state between trials. That setup could hide errors in the transition from one customer to the next. The final experiment kept the sender checkpoint, receiver receipts and credential history throughout the run. It used the same managed authorization policy as the interactive box.
+
+\sub{Fifteen rounds without a reset}
+For each round, the runner chose a new parcel size and location. It shuffled three blocks using seed 20261216. A delivery followed by collection stayed together, so the owner always removed a parcel the courier had actually placed. The second block was an authorized opening with a small bump and no parcel transfer. The third was an incident. Across 15 rounds, the fixture applied eight unauthorized impacts and forced the door open seven times.
+
+Each authorized opening required a new credential. The runner checked that the controller consumed it, that the bolt retracted and that the door opened. After each incident the runner required lockdown, measured security, a fresh owner sign-in and successful clearance. At the end of every trial, it checked parcel state, an empty queue and agreement between sender and receiver IDs.
+
+\sub{Expected and predicted events}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\tabhead{Actual event}&\tabhead{Benign}&\tabhead{Delivery}&\tabhead{Retrieval}&\tabhead{Tamper}\\\midrule
+Benign motion & \textcolor{teal}{\textbf{15}} & 0 & 0 & 0\\
+Delivery & 0 & \textcolor{teal}{\textbf{15}} & 0 & 0\\
+Retrieval & 0 & 0 & \textcolor{teal}{\textbf{15}} & 0\\
+Tamper & 0 & 0 & 0 & \textcolor{teal}{\textbf{15}}\\\bottomrule
+\end{tabularx}}
+\captionline{Table 3}{Managed workflow confusion matrix. Columns show predictions. All 60 labels matched, with zero false alarms in 45 non-tamper trials. The original fixed-code run produced the same counts separately.}
+
+\drawcenter{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a/\b/\c/\d [count=\i from 0] in
+{D/R/T/B,D/R/T/B,T/B/D/R,D/R/B/T,T/D/R/B,D/R/T/B,D/R/T/B,B/T/D/R,D/R/B/T,B/T/D/R,T/D/R/B,B/T/D/R,T/D/R/B,B/T/D/R,T/D/R/B}{
+\node[font=\sffamily\footnotesize,text=mute] at ({1.075*\i+.36},.36) {\the\numexpr\i+1\relax};
+\foreach \event [count=\j from 0] in {\a,\b,\c,\d}{
+\edef\letter{\event}
+\def\tamper{T}\def\benign{B}
+\def\shade{teal}\ifx\letter\tamper\def\shade{rust}\fi\ifx\letter\benign\def\shade{mute}\fi
+\node[text=\shade,font=\sffamily\bfseries\fontsize{8}{9}\selectfont] at ({1.075*\i+.24*\j},0) {\event};
+}}
+\end{tikzpicture}}
+\captionline{Figure 4}{Recorded order for each round in \src{webots\_managed.json}. D and R denote delivery and retrieval, T an incident and B benign handling. Each retrieval follows its delivery.}
+
+\vfill
+\sub{Why authorization matters}
+The scorer gives tamper priority and treats an uneventful handling sequence as benign. Macro F1 averages the four class scores, each calculated as $2TP/(2TP+FP+FN)$ from true positives, false positives and false negatives. Each class scored 1.00 in the managed run.
+
+For comparison, a simple motion alarm flagged every sequence in the \emph{original} benchmark. It triggered on a peak above $10.2\,\mathrm{m/s^2}$ or a hinge change above 0.05~rad. With no way to label a transfer, it scored 0.10 macro F1. This comparison explains why ordinary movement needs context. Both experiments use scripted scenarios from the same simulator.
+
+\chapterline{results}{07\quad /\quad FAILURE TESTS}{Recovery experiments and results}
+\why{After both controllers restarted and the sender retried, the receiver held exactly one receipt for the original event ID.}
+\sub{Losing a reply after the write}
+The Webots receiver committed the alert. The test dropped its ACK and paused the link. Both the box controller and the receiver restarted. Before restoring communication, the runner checked that the sender retained the original pending event and the receiver retained its receipt. Reconnecting the link produced one duplicate packet. The receiver acknowledged it and the sender cleared its queue.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\tabhead{Observed stage}&\tabhead{Alert pending}&\tabhead{Receipts}&\tabhead{ACKs accepted}\\\midrule
+First ACK dropped & Yes & 1 & 0\\
+Both restarted, link paused & Yes & 1 & 0\\
+Link restored and retry processed & No & 1 & 1\\\bottomrule
+\end{tabularx}}
+\captionline{Table 4}{The alert kept its original session and ID across all stages. See \src{webots\_alert\_recovery.json}.}
+
+\textbf{One incident can produce multiple events.} The 15 managed tamper scenarios generated 22 distinct event IDs. Each of eight impacts produced one alert. Each of seven forced openings produced two, one for the impact and another for the unauthorized opening. The receiver keeps both events and stores each one only once.
+
+\sub{Stopping the process during a receipt write}
+The Webots run restarted both controllers after a successful commit. To test the other side of that boundary, we ran the sender and receiver together in a child process and terminated it without cleanup. One test exited inside a SQLite trigger after insertion but before commit. A second exited after commit before the ACK reached the sender. The parent reopened both local stores and replayed the pending alert.
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\tabhead{Exit point}&\tabhead{Before retry}&\tabhead{After retry}&\tabhead{ACKs}&\tabhead{Pending}\\\midrule
+Before commit & 0 & 1 & 1 & 0\\
+After commit, before ACK & 1 & 1 & 1 & 0\\\bottomrule
+\end{tabularx}}
+\captionline{Table 5}{The first two numeric columns count saved tamper receipts. Both tests recovered lockdown, preserved the original payload and passed the SQLite integrity check.}
+
+In both cases, the sender still needs an acknowledgment. Before commit, the retry creates the missing receipt. After commit, the receiver finds the saved receipt and acknowledges the retry.
+
+\vfill
+\sub{When the receiver cannot confirm a write}
+A competing database reader blocked a commit. The receiver withheld the ACK until the write succeeded on retry. A different payload under an existing ID also received no ACK. All seven receiver tests passed. These trials cover process interruption with intact storage. The tests leave power failure, disk loss and external delivery unmeasured.
+
+\chapterline{ending}{08\quad /\quad DISCUSSION}{Conclusions and remaining risks}
+The simulated box satisfied each numerical proposal target. The strongest evidence for the final design is the continuous managed run. The box recognized every transfer and tamper scenario while carrying forward used credentials, pending events and lockdown decisions. Separate recovery experiments showed why the alert identity must survive a restart. A retry repairs an interrupted write or acknowledges an existing receipt, depending on when the process stopped.
+
+\sub{Additional verification}
+The dedicated security run passed 28 assertions in ten Webots groups, including revocation, code expiry, another delivery without resetting policy, lockdown across restart and secret redaction. Seven recovery groups included ten offline impacts surviving a restart and a frozen bolt timing out. Both locking and unlocking faults prevented a false secured status until measured recovery.
+
+The local suites passed 38 original policy checks, 26 recovery regressions and 31 security tests. The latter include missing-role denial and rejection of a noninteger acknowledgment ID. All 48 dashboard checks passed using recorded Webots status and injected faults. These checks cover specific behaviors and are separate from the scenario counts.
+
+\sub{What a physical prototype would need}
+\textbf{Sensing and motion.} A plausible frozen distance value may pass the range checks. An independent occupancy sensor would allow a disagreement test. Hardware trials should measure impacts during handling, calibrate both thresholds and test safe door motion, obstruction detection and resistance to forced entry.
+
+\textbf{Storage and communication.} The classroom model trusts the host and exposes test controls. Deployment would require protected secret storage, authenticated commands and a separate evaluation of interrupted power, link behavior and notification delivery. The retry test establishes one local receipt per event ID.
+
+\sub{Reproducing the evaluation}
+Use Webots R2025a, Python 3.10 or newer and the dashboard's Node dependencies. From the project root, run \src{python3 scripts/run\_all.py} in a working copy. This regenerates the worlds and replaces the evaluation outputs. Inspect \src{results/REPORT.md}, \src{webots\_managed.json}, \src{alert\_receiver.json} and the source and report hashes in \src{evaluation\_manifest.json} under \src{results/}.
+
+\vfill
+\phantomsection\label{refs}\pdfbookmark[1]{References}{refs}
+\sub{References}
+{\small\setlength{\parskip}{2pt}
+[1]\quad J. Guico, J. Jimenez and B. Lopez. \emph{Package Delivery Security Box}. CS 5650 proposal, California State University, Los Angeles, September 2026. Included in the project materials.\par
+[2]\quad S. Wolfson. \href{https://www.aboutamazon.com/news/amazon-prime/what-is-amazon-key-in-garage-delivery}{Amazon Key In-Garage Delivery}. Amazon, September 28, 2023.\par
+[3]\quad Yale. \href{https://www.yalehome.com/ae/en/products/safes/yale-smart-security-box/yale-smart-security-box}{Yale Smart Security Box}. Model YRSB-MD-BLE, product features.\par
+[4]\quad Cyberbotics. \href{https://github.com/cyberbotics/webots/blob/R2025a/docs/reference/distancesensor.md}{DistanceSensor}. Webots R2025a Reference Manual.\par
+[5]\quad SQLite. \href{https://sqlite.org/lang_upsert.html}{UPSERT}. SQLite language reference, section 2.\par}
+\end{document}

@@ -196,7 +196,7 @@ class Lockbox:
                 self.acknowledge(self.session, event["id"])
 
     def acknowledge(self, session, event_id):
-        if session != self.session or not self.link_online:
+        if type(event_id) is not int or session != self.session or not self.link_online:
             return False
         for event in self.pending:
             if event["id"] == event_id:
@@ -245,7 +245,7 @@ class Lockbox:
                 role = None
             elif self.courier_used:
                 role, reason = None, "courier code already used"
-        if role and intent is not None and intent != role:
+        if role and (self.security.enabled or intent is not None) and intent != role:
             role, reason = None, "code does not match requested role"
         if role == "courier" and sensors.parcel_present:
             role, reason = None, "box occupied"

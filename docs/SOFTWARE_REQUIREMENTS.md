@@ -1,6 +1,6 @@
 # Software requirements
 
-This specification consolidates the supplied proposal and final-assignment requirements for the delivered Webots project. R1–R14 use the same IDs as the final report. Additional review safeguards are identified separately from the original numerical targets.
+This specification consolidates the supplied proposal and final-assignment requirements for the delivered Webots project. R1–R14 map to the project coverage table. Additional review safeguards are identified separately from the original numerical targets.
 
 ## Actors and operating environment
 
@@ -21,11 +21,11 @@ The supported evaluation environment is Webots R2025a, Python 3.10+, a 32 ms tim
 | R7 | Enforce role, token expiry, single use for both role tokens, occupancy and replay rejection | Zero unauthorized unlocks across 30 independent invalid/expired/reused/wrong-role/replay attempts |
 | R8 | Detect a bolt that fails to reach its target and recover from measured feedback | Both locking and unlocking fault cases pass; no false secured state |
 | R9 | Pause code entry after five failed credential attempts within five simulated minutes | A valid code is blocked during a 60-second cooldown and works after it expires |
-| R10 | Provide local code entry, measured status, event history and fixture controls | Robot Window implementation; 14 DOM checks and recorded browser layout review |
+| R10 | Provide local code entry, measured status, event history and fixture controls | Robot Window implementation; 48 DOM checks and recorded browser layout review |
 | R11 | Support reproducible evaluation with separate development/final scenarios and failure exports | Fixed seeds/configuration; source and report hashes; saved JSON/CSV trials; nonzero exit on failed gates |
-| R12 | Deliver the complete simulation, design, paper, presentation and demos | Public source/release, final PDF, editable PPTX with notes, guides, videos and portable ZIP |
+| R12 | Deliver the complete simulation, design, paper, presentation and demos | Public source/release, final PDF, editable PPTX, separate talk track, captioned demo and portable ZIP |
 | R13 | Record delivery only after approved placement and measured closure/locking | No delivery while open or blocked; exactly one after lock feedback; removal cancels pending delivery |
-| R14 | Reset safely and resume local operation | New session revokes access, reissues temporary tokens, and holds the bolt retracted until the open door closes |
+| R14 | Reset safely and resume local operation | Legacy fixtures reissue tokens only after draining the queue. The managed box rejects policy reset and reloads persisted incidents on restart. The bolt stays retracted until closure. |
 
 ## Review safeguards
 
@@ -42,9 +42,15 @@ The UI must distinguish parcel detection from completed delivery, show the curre
 The project makes no requirement claim for physical attack resistance, weatherproofing, real radio/network delay, production credential storage, cloud identity or reliable diagnosis of plausible stuck-at readings. The parcel is positioned by a scenario fixture. Hardware handling, motor pinch protection and collision-free courier placement require a separate physical design and evaluation.
 
 
-Progress Report 2 adds local sender checkpoints and tests real controller restarts, consumed credentials, replay and cooldown retention, storage faults, sensor range faults, frozen-bolt timeouts and strong impacts during access. The receiver follow-up verifies one persisted tamper alert after a lost ACK and both controllers restarting with their local stores intact. See `PROGRESS_REPORT_2.md`, `results/webots_progress2.json`, and `results/webots_alert_recovery.json`. Physical power interruption remains outside the verified requirements.
+Progress Report 2 adds local sender checkpoints and tests real controller restarts, consumed credentials, replay and cooldown retention, storage faults, sensor range faults, frozen-bolt timeouts and strong impacts during access. The receiver follow-up verifies one persisted tamper alert after a lost ACK and both controllers restarting with their local stores intact. See the [recovery trials](../results/webots_progress2.json) and [receiver recovery](../results/webots_alert_recovery.json). Physical power interruption remains outside the verified requirements.
 
 
 ## Layered security update
 
 The current interactive world requires only the owner password for credential management. The owner can issue eight-digit purpose-scoped one-use codes with 30 to 3600 simulated seconds of validity and revoke them before use. A tamper event revokes outstanding codes, ends owner sessions and enters persistent lockdown. A new owner password sign-in and measured physical security are required for clearance. Reset cannot bypass the incident, and previously revoked codes stay revoked. The dedicated security suite evaluates this workflow separately from the legacy numerical benchmark. Local host/fixture trust, unencrypted secret storage and simulated transport remain limitations.
+
+## Final continuous evaluation
+
+The owner-managed run must complete 15 rounds, each with a delivery and collection pair, an authorized bump and an incident. The same policy session must survive every round. Each authorized opening consumes a separate credential. Every tamper trial requires the owner to sign in again and clear lockdown. At the end of each trial the box must be secure, with no queued events and consistent sender and receiver IDs.
+
+For interrupted receipt writes, the receiver must withhold acknowledgment until the alert has committed. A matching retry may receive a new acknowledgment. A different payload for the same identity must leave the original record intact and receive no acknowledgment.

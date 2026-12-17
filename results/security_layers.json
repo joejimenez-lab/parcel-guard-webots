@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "tests_run": 29,
+  "tests_run": 31,
   "failures": [],
   "errors": [],
   "method": "Password-only owner sessions, adversarial access cases and old-checkpoint migration"

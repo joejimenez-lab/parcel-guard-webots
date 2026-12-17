@@ -1,184 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Parcel Guard demonstration</title>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #fff;
-        color: #222;
-        font:
-          16px/1.6 Arial,
-          Helvetica,
-          sans-serif;
-      }
-      main {
-        max-width: 1120px;
-        margin: auto;
-        padding: 36px 24px;
-      }
-      header {
-        border-bottom: 2px solid #333;
-        padding-bottom: 20px;
-        margin-bottom: 28px;
-      }
-      .eyebrow {
-        font-size: 14px;
-        color: #555;
-      }
-      h1 {
-        font-size: 34px;
-        line-height: 1.2;
-        margin: 16px 0;
-      }
-      h2 {
-        font-size: 23px;
-        line-height: 1.3;
-        margin: 0 0 10px;
-      }
-      p {
-        max-width: 900px;
-        color: #444;
-      }
-      a {
-        color: #245f91;
-        text-underline-offset: 3px;
-      }
-      a:focus-visible,
-      video:focus-visible {
-        outline: 3px solid #245f91;
-        outline-offset: 4px;
-      }
-      video {
-        display: block;
-        width: 100%;
-        background: #222;
-      }
-      section {
-        margin: 30px 0;
-      }
-      .clips {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-      .clips h2 {
-        font-size: 21px;
-      }
-      .links {
-        display: flex;
-        gap: 20px;
-        flex-wrap: wrap;
-        border-top: 1px solid #aaa;
-        padding-top: 22px;
-      }
-      footer {
-        border-top: 1px solid #ccc;
-        padding-top: 18px;
-        margin-top: 30px;
-        color: #555;
-        font-size: 14px;
-      }
-      @media (max-width: 720px) {
-        main {
-          padding: 24px 16px;
-        }
-        h1 {
-          font-size: 29px;
-        }
-        .clips {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <div class="eyebrow">CS 5650 · Fall 2026 · Webots R2025a</div>
-        <h1>Package Delivery Security Box</h1>
-        <p>
-          A Webots simulation of courier delivery, owner retrieval, and failure
-          handling. The controller reads the sensors and checks the door and
-          bolt before reporting the box secured.
-        </p>
-        <div>Joshua Guico · Joe Jimenez · Brandon Lopez</div>
-      </header>
-      <section>
-        <h2 id="final-title">Final demonstration</h2>
-        <p>
-          84 seconds, captioned without narration. Recorded Webots runs show the
-          normal workflow, access failures, offline alerts, and a blocked bolt.
-          The live control page shows code entry, test inputs, and the controller’s responses.
-        </p>
-        <video
-          aria-labelledby="final-title"
-          controls
-          playsinline
-          preload="metadata"
-          poster="Parcel Guard Final Poster.jpg"
-          src="Parcel Guard - Final Demonstration.mp4"
-        >
-          <a href="Parcel Guard - Final Demonstration.mp4">Open the final demonstration MP4</a>.
-        </video>
-      </section>
-      <div class="clips">
-        <section>
-          <h2 id="workflow-title">Delivery and retrieval</h2>
-          <p>
-            40-second class clip: courier access, parcel detection, locking,
-            used-code rejection, and owner retrieval.
-          </p>
-          <video
-            aria-labelledby="workflow-title"
-            controls
-            playsinline
-            preload="metadata"
-            poster="Parcel Guard Workflow Poster.jpg"
-            src="Parcel Guard - Delivery Workflow.mp4"
-          >
-            <a href="Parcel Guard - Delivery Workflow.mp4">Open the delivery and retrieval MP4</a>.
-          </video>
-        </section>
-        <section>
-          <h2 id="recovery-title">Security and recovery</h2>
-          <p>
-            51-second class clip: access denials, offline alerts, lost
-            acknowledgments, and a blocked bolt.
-          </p>
-          <video
-            aria-labelledby="recovery-title"
-            controls
-            playsinline
-            preload="metadata"
-            poster="Parcel Guard Recovery Poster.jpg"
-            src="Parcel Guard - Security Recovery.mp4"
-          >
-            <a href="Parcel Guard - Security Recovery.mp4">Open the security and recovery MP4</a>.
-          </video>
-        </section>
-      </div>
-      <nav class="links" aria-label="Project files">
-        <a href="pdf/Parcel Guard - Final Report.pdf">Final paper</a
-        ><a href="../docs/parcel_guard_report.tex">LaTeX source</a
-        ><a href="submission/Parcel Guard - Final Presentation.pptx"
-          >Presentation with notes</a
-        ><a href="pdf/Parcel Guard - Final Presentation.pdf">PDF slides</a
-        ><a
-          href="https://github.com/joejimenez-lab/parcel-guard-webots/releases/latest"
-          >Complete project ZIP</a
-        ><a href="../results/REPORT.md">Test results</a
-        ><a href="../README.md">Run the simulation</a>
-      </nav>
-      <footer>
-        The tests use one parcel and a simulated message endpoint. The report
-        describes the hardware, networking, and restart behavior still to test.
-      </footer>
-    </main>
-  </body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel Guard | CS 5650 final project</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f8f9;margin:0;color:#102c40;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,footer,header>div{max-width:1160px;margin:auto;padding:36px clamp(22px,4vw,56px)}
+header{background:#092438;color:#fff}header>div{padding-top:50px;padding-bottom:48px}small{font-size:.79rem;letter-spacing:.12em;color:#8ce5d7;font-weight:700}
+h1,h2{letter-spacing:-.035em;line-height:1.1;margin:0 0 18px}h1{font-size:clamp(46px,7vw,82px);margin-top:17px}
+h2{font-size:clamp(26px,3vw,34px)}p{margin:0 0 16px}
+header p{color:#d9e7ee;font-size:clamp(18px,2.1vw,23px);max-width:730px}
+a{color:#00685e;font-weight:650;text-underline-offset:.23em}a:hover{color:#1643a2}a:focus-visible{outline:3px solid #eea329;outline-offset:4px}
+nav{display:flex;gap:12px 25px;flex-wrap:wrap;margin-top:26px}header nav a{color:#8ce5d7}header nav a:hover{color:#fff}
+article{display:grid;grid-template-columns:1.6fr 1fr;gap:35px;align-items:center;padding:12px 0 42px}video{display:block;width:100%;background:#0b1720;border-radius:8px}
+section{border-top:1px solid #c8d7dc;padding:32px 0 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #d7e0e4}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{text-align:right}td:last-child{font-weight:700;color:#00685e}
+footer{color:#455f71;padding-top:8px;font-size:.94rem}
+@media(max-width:800px){article{grid-template-columns:1fr;gap:24px}table{font-size:15px}tr>*:nth-child(2){display:none}}
+</style>
+<header><div>
+<small>CS 5650 &nbsp; / &nbsp; FALL 2026 &nbsp; / &nbsp; CAL STATE LA</small>
+<h1>Parcel Guard</h1>
+<p>A Webots delivery box that checks for a parcel, a closed door and a locked bolt before it confirms a delivery.</p>
+<nav aria-label="Classroom files"><a href="final/Parcel Guard - Final Report.pdf">Read the paper</a><a href="final/Parcel Guard - Final Presentation.pptx">Open PowerPoint</a><a href="final/Parcel Guard - Final Presentation.pdf">View slide PDF</a></nav>
+</div></header>
+<main>
+<article>
+<video controls playsinline preload="metadata" poster="../docs/assets/recovery-preview.jpg" aria-label="Tamper alert recovery in Webots, silent with on-screen captions" src="final/Parcel Guard - Tamper Alert Recovery.mp4"></video>
+<div><h2>One alert after two restarts</h2>
+<p>The receiver saved the alert, but the box never got its reply. Both controllers restarted. When the box tried again, the receiver recognized the same event ID and the queue cleared.</p>
+<a href="../results/webots_alert_recovery.json">Inspect the recorded test</a></div>
+</article>
+<section><h2>60 scenarios in one session</h2>
+<p>The box used 45 one-use codes and recovered from 15 lockdowns. Each round covered all four types of event. The policy stayed active across all 15 rounds.</p>
+<table><thead><tr><th>Scenario</th><th>What the simulator checked</th><th>Correct</th></tr></thead>
+<tbody><tr><td>Delivery</td><td>Confirmation after the door closed and the bolt locked</td><td>15 / 15</td></tr>
+<tr><td>Collection</td><td>Removal during access with a fresh owner code</td><td>15 / 15</td></tr>
+<tr><td>Routine handling</td><td>A light bump during authorized access</td><td>15 / 15</td></tr>
+<tr><td>Tampering</td><td>Eight impacts and seven forced openings</td><td>15 / 15</td></tr></tbody></table>
+<nav aria-label="Project resources"><a href="../results/managed_trials.csv">Trial data</a><a href="../results/REPORT.md">Evaluation</a><a href="../docs/USER_GUIDE.md">User guide</a><a href="../docs/FINAL_PRESENTATION_GUIDE.md">Presentation guide</a></nav></section>
+</main>
+<footer>Joshua Guico, Joe Jimenez and Brandon Lopez<br>One simulated parcel box with a local receiver. Physical power loss and hardware security remain untested.</footer>
 </html>

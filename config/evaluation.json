@@ -4,6 +4,7 @@
   "basic_time_step_ms": 32,
   "development_seed": 5650,
   "final_seed": 20260930,
+  "managed_seed": 20261216,
   "physics_seed": 42,
   "sensor_grid": 5,
   "sensor_coordinates_m": [

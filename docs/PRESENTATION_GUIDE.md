@@ -1,3 +1,5 @@
+> October archive. Use the [December final version](FINAL_PRESENTATION_GUIDE.md) for the current project.
+
 # Presentation guide
 
 The deck follows the final-report order and retains the proposal's suggested 13-minute talk plus two minutes for questions. The time limit is a proposal plan, not a newly confirmed course requirement. Speaker notes in the PPTX contain the explanations and source references.

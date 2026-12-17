@@ -1,50 +1,53 @@
-"""Create the portable submission only from passing reports and existing demos."""
-import hashlib
+"""Produce the offline submission from an explicit list of verified project files."""
 import json
-import zipfile
 from pathlib import Path
-from check_submission import verify
-ROOT=Path(__file__).resolve().parents[1]
-OUTPUT=ROOT/'output'
-VIDEO_NAMES=('Parcel Guard - Final Demonstration.mp4','Parcel Guard - Delivery Workflow.mp4','Parcel Guard - Security Recovery.mp4')
+import subprocess
+import sys
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from check_submission import ROOT, digest, verify
+
+TARGET = ROOT/'output/Parcel Guard - Final Project.zip'
+BASE = 'Parcel Guard'
+EXTRAS = (
+    'README.md', 'SUBMISSION.md', 'DESIGN.md', 'REQUIREMENTS.md', 'THIRD_PARTY_NOTICES.md',
+    '.gitignore', '.gitattributes', 'scripts/check_submission.py', 'scripts/package_project.py',
+    'scripts/build_final_paper.py', 'docs/USER_GUIDE.md', 'docs/FINAL_PRESENTATION_GUIDE.md',
+    'docs/SOFTWARE_REQUIREMENTS.md', 'docs/parcel_guard_final.tex',
+    'docs/proposal/Package Delivery Security Box - Written Proposal.pdf',
+    'docs/assets/final-lockdown.png', 'docs/assets/recovery-preview.jpg',
+    'demo-studio/package.json', 'demo-studio/package-lock.json',
+    'output/final/SHA256SUMS', 'output/index.html', 'results/evaluation_manifest.json',
+    'results/REPORT.md',
+)
+TRIALS = 'access_trials classification_trials latency_trials managed_trials motor_cycles outage_trials parcel_trials'.split()
+
+
 def main():
-    reports=('evaluation_manifest','webots_sensor_trials','webots_classification','webots_benchmark','webots_edge_cases','robustness','dashboard_validation','submission_validation','video_validation','render_validation','workflow_recording','resilience_recording')
-    for name in reports:
-        p=ROOT/'results'/f'{name}.json'
-        if not p.exists() or not json.loads(p.read_text()).get('passed'):raise SystemExit(f'Missing/failed {name}; run evaluation and video steps first')
-    manifest=json.loads((ROOT/'results/evaluation_manifest.json').read_text())
-    for name,sha in manifest['source_sha256'].items():
-        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha:raise SystemExit(f'{name} changed after evaluation; rerun scripts/run_all.py')
-    for name,sha in manifest['report_sha256'].items():
-        if hashlib.sha256((ROOT/'results'/name).read_bytes()).hexdigest()!=sha:raise SystemExit(f'Evaluated report changed: {name}')
-    for mode in ('workflow','resilience'):
-        recording=json.loads((ROOT/'results'/f'{mode}_recording.json').read_text())
-        if recording.get('source_sha256')!=manifest['source_sha256']:raise SystemExit(f'{mode} recording is stale; re-record it')
-    media=json.loads((ROOT/'results/render_validation.json').read_text())
-    for item in media['videos']:
-        if hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest()!=item['sha256']:raise SystemExit(f"Video changed after validation: {item['path']}")
-    submission=json.loads((ROOT/'results/submission_validation.json').read_text())
-    for name,sha in submission['artifact_sha256'].items():
-        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=sha:raise SystemExit(f'Document changed after validation: {name}')
-    paths=[]
-    for directory in ('lockbox','controllers','config','worlds','plugins','scripts','tests','results','demo-studio','docs'):
-        paths.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and not any(part in ('node_modules','.git','__pycache__','.remotion','.cache','build') for part in p.parts) and p.name not in ('.DS_Store','demo_video_validation.json','demo_video_status.json') and p.suffix != '.wbproj' and not (p.parent == ROOT/'demo-studio/public' and p.suffix == '.mp4'))
-    paths.extend(ROOT/p for p in ('README.md','SUBMISSION.md','DESIGN.md','REQUIREMENTS.md','.gitignore','.gitattributes','THIRD_PARTY_NOTICES.md'))
-    paths.extend(OUTPUT/p for p in (*VIDEO_NAMES,'Parcel Guard Preview.gif','index.html','Parcel Guard Workflow Poster.jpg','Parcel Guard Recovery Poster.jpg','Parcel Guard Final Poster.jpg','Package Delivery Security Box - Final Proposal.pptx'))
-    paths.extend(OUTPUT/'raw'/name for name in ('workflow.mp4','resilience.mp4','workflow-interface.mp4','resilience-interface.mp4'))
-    paths.extend(OUTPUT/p for p in ('pdf/Parcel Guard - Final Report.pdf','pdf/Parcel Guard - Final Presentation.pdf','submission/Parcel Guard - Final Presentation.pptx'))
-    paths=sorted(set(paths))
-    for p in paths:
-        if not p.is_file():raise SystemExit(f'Missing artifact {p}')
-    delivery={'project':'Parcel Guard','version':'2.4.0','files':[{'path':str(p.relative_to(ROOT)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths]}
-    (OUTPUT/'delivery_manifest.json').write_text(json.dumps(delivery,indent=2))
-    verify(ROOT)
-    archive=OUTPUT/'Parcel Guard - Complete Project.zip'
-    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
-        for p in paths:z.write(p,'Parcel Guard/'+str(p.relative_to(ROOT)))
-        z.write(OUTPUT/'delivery_manifest.json','Parcel Guard/output/delivery_manifest.json')
-    with zipfile.ZipFile(archive) as z:
-        failure=z.testzip()
-        if failure:raise SystemExit(f'ZIP integrity failure: {failure}')
-    print(f'Created {archive.name}: {archive.stat().st_size/1e6:.1f} MB, {len(paths)+1} files, ZIP integrity checked')
-if __name__=='__main__':main()
+    verify()
+    evidence = json.loads((ROOT/'results/evaluation_manifest.json').read_text())
+    files = set(EXTRAS) | set(evidence['source_sha256'])
+    files.update('results/' + name for name in evidence['reports'])
+    files.update('results/' + name + '.csv' for name in TRIALS)
+    files.update(line.split('  ', 1)[1] for line in (ROOT/'output/final/SHA256SUMS').read_text().splitlines())
+    hashes = {name: digest(ROOT/name) for name in sorted(files)}
+    index = (json.dumps({'sha256': hashes}, indent=2) + '\n').encode()
+    with tempfile.TemporaryDirectory(dir=TARGET.parent) as work:
+        temp = Path(work)
+        candidate = temp/TARGET.name
+        with ZipFile(candidate, 'w') as bundle:
+            for name in [*hashes, 'MANIFEST.json']:
+                data = index if name == 'MANIFEST.json' else (ROOT/name).read_bytes()
+                info = ZipInfo(f'{BASE}/{name}', (2026, 12, 17, 0, 0, 0))
+                info.external_attr = 0o100644 << 16
+                bundle.writestr(info, data, compress_type=ZIP_DEFLATED)
+        with ZipFile(candidate) as bundle:
+            bundle.extractall(temp)
+        subprocess.run([sys.executable, 'scripts/check_submission.py'], cwd=temp/BASE, check=True)
+        candidate.replace(TARGET)
+    TARGET.with_suffix('.zip.sha256').write_text(f'{digest(TARGET)}  {TARGET.name}\n')
+    print(f'Checked {len(files)} files and wrote {TARGET}')
+
+
+if __name__ == '__main__':
+    main()

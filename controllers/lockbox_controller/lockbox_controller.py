@@ -34,7 +34,7 @@ root = Path(__file__).resolve().parents[2]
 # use isolated stores explicitly, so one trial cannot inherit another's codes.
 default_state = str(root / '.runtime/lockbox-state.json') if Path(robot.getWorldPath()).name == 'delivery_box.wbt' else ''
 state_path = os.environ.get('PARCEL_GUARD_STATE_PATH', default_state) or None
-secure_mode = os.environ.get('PARCEL_GUARD_SECURE_MODE', '1' if Path(robot.getWorldPath()).name in ('delivery_box.wbt', 'delivery_box_security.wbt') else '0') == '1'
+secure_mode = os.environ.get('PARCEL_GUARD_SECURE_MODE', '1' if Path(robot.getWorldPath()).name in ('delivery_box.wbt', 'delivery_box_security.wbt', 'delivery_box_managed.wbt', 'delivery_box_alert_recovery.wbt') else '0') == '1'
 clock_epoch = robot.getCustomData() or uuid.uuid4().hex
 robot.setCustomData(clock_epoch)
 logic = Lockbox(auto_ack=False, start_time=robot.getTime(), state_path=state_path, clock_epoch=clock_epoch,
