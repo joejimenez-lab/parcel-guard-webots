@@ -49,6 +49,27 @@
     "logout_clears_sensitive_fields_immediately": true,
     "delayed_code_after_logout_ignored": true,
     "empty_history_visible": true,
-    "sensor_array_does_not_count_invalid_or_hysteresis_band_as_entry": true
+    "sensor_array_does_not_count_invalid_or_hysteresis_band_as_entry": true,
+    "independent_view_counts": true,
+    "front_row_has_matching_beam_index": true,
+    "measured_joint_movement_changes_cutaway": true,
+    "motion_plot_tracks_recent_readings": true,
+    "motion_plot_discards_old_readings": true,
+    "overhead_freeze_requests_fixture": true,
+    "conflict_reports_unknown_parcel_with_measured_bolt": true,
+    "conflict_keeps_side_evidence_without_inventing_floor_extent": true,
+    "frozen_sensor_recovery_instructions": true,
+    "restore_sensor_releases_freeze": true,
+    "new_entry_waits_for_stable_confirmation": true,
+    "invalid_beam_not_reported_as_clear": true,
+    "agreement_restores_parcel_and_entry": true,
+    "signed_out_history_unavailable": true,
+    "receipts_requested_once_per_change": true,
+    "unrelated_receipt_response_ignored": true,
+    "newest_delivery_first": true,
+    "previous_delivery_has_own_collection": true,
+    "offline_receipt_prepared": true,
+    "interruption_breaks_association": true,
+    "logout_discards_inflight_receipts": true
   }
 }

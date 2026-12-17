@@ -1,4 +1,4 @@
-% Compile with pdfLaTeX three times from this directory. Keep both PNGs in assets/.
+% Compile with pdfLaTeX three times from this directory. Keep the PNG files in assets/.
 
 \documentclass[conference,letterpaper]{IEEEtran}
 \usepackage[T1]{fontenc}
@@ -21,8 +21,6 @@
 \colorlet{mute}{black!80}
 \colorlet{rule}{black!55}
 \colorlet{ice}{black!10}
-\colorlet{aqua}{black!30}
-\colorlet{pale}{white}
 \begin{document}
 \onecolumn\thispagestyle{empty}
 \vspace*{0.85in}
@@ -49,7 +47,7 @@
 \maketitle
 
 \begin{abstract}
-A parcel can be inside a delivery box while the door is still open or the bolt is jammed. Parcel Guard uses 28 simulated sensors in Webots to verify that the parcel remains inside after the door closes and the bolt locks. The owner issues one-use access codes for delivery or collection. Tampering cancels access and places the box in lockdown until the owner signs in again and the controller verifies the lock. In a continuous run without policy resets, the box correctly classified all 60 scenarios, consumed 45 owner-issued codes and recovered from 15 lockdowns. We also tested what happens when the receiver saves an alert but its acknowledgment never reaches the sender. After both controllers restarted, the sender retried and the receiver retained one receipt for the event. Separate process interruptions before and after the database commit produced the same final result. These tests cover a simulated box and a local receiver with intact storage.
+An overhead sensor can report an empty delivery box even after a courier has placed a parcel inside. Parcel Guard checks that reading from a second angle. Of its 33 simulated sensors, 25 look down, five look across the box, two measure the door and bolt, and one detects impacts. A disagreement blocks access and prevents delivery confirmation. In Webots we froze the overhead readings at their empty values. Three side beams detected the parcel and the controller secured the door without issuing a delivery receipt. During normal operation the owner can issue one-use codes and download a record of each confirmed delivery. In a continuous session the box correctly classified 60 scenarios, consumed 45 codes and recovered from 15 lockdowns. In a separate experiment, a lost acknowledgment and two controller restarts left one local receipt for the original tamper event. We evaluated one simulated box with intact storage.
 \end{abstract}
 \begin{IEEEkeywords}Webots, access control, package delivery, incident response, persistent state, simulation.\end{IEEEkeywords}
 
@@ -60,16 +58,16 @@ A courier places a parcel inside the box. The door swings shut, but the bolt jam
 The September proposal specified one parcel, one simulated box and an independent set of delivery, retrieval and tamper scenarios \cite{proposal}. Our objectives were to limit temporary access by role, recognize parcel movements, detect mechanical faults and retain alerts through connection loss. The controller runs locally so that losing the link to the simulated receiver leaves sensing and motor control available.
 
 \subsection{Progress Since November}
-The first prototype used fixed test codes and kept pending events in memory. By Progress Report~2, owners could issue and revoke codes, lockdown survived a restart and the receiver could recognize a retried alert after both controllers restarted \cite{progress}. Two questions remained. Would event recognition hold up over repeated deliveries with fresh codes? Could the receiver recover if a process stopped in the middle of saving a receipt? Table~\ref{tab:changes} summarizes the final experiments.
+By Progress Report~2, owners could issue and revoke one-use codes. Lockdown and pending alerts survived restarts \cite{progress}. One problem remained visible only to the test operator. If the overhead sensors froze at plausible values, the controller could mistake an occupied box for an empty one. Table~\ref{tab:changes} summarizes the changes that let the controller detect this conflict and show the owner what happened.
 
 \begin{table*}[!t]\centering\small
 \caption{Progress from the November report to the final evaluation.}\label{tab:changes}
 \begin{tabularx}{\textwidth}{@{}p{.17\textwidth}YY@{}}\toprule
 Area & Progress Report 2 (November) & Final report (December)\\\midrule
-Event recognition & The classification benchmark used fixed test codes. A separate test verified a second managed delivery. & One continuous run correctly classified 60 of 60 scenarios using 45 fresh codes and 15 owner recoveries.\\
-Alert recovery & After a lost acknowledgment and two controller restarts, the receiver retained one receipt. & We also stopped the process before and after the database commit. Each retry left one receipt and an empty queue.\\
-Access and replies & 29 security tests covered sign-in, one-use codes, revocation and persistence. & 31 tests passed, including rejection of a missing access role and acknowledgment IDs of the wrong type.\\
-Owner interface & 33 checks covered the owner console, incident display and recovery controls. & 48 checks passed on the revised panel, including warnings for pending alerts and receipt storage failures.\\\bottomrule
+Parcel sensing & All 25 distance sensors looked down. A frozen grid could give a plausible empty reading. & Five new beams look across the box. The controller blocks access and confirmation when the two views disagree.\\
+Operator view & The panel listed sensor readings and events. & A live cutaway shows which beams detect a parcel, the door angle, bolt travel and impact history.\\
+Delivery records & Owners could read individual events in the log. & Owners can download a receipt with detection, locking and pickup times plus notification status.\\
+Operation & A second managed delivery worked in the same session. & The box handled 60 scenarios without a reset. The receiver also recovered from exits on both sides of a database commit.\\\bottomrule
 \end{tabularx}\end{table*}
 
 \subsection{Related Work}
@@ -90,7 +88,7 @@ Figure~\ref{fig:architecture} shows how the controller, devices and receiver exc
 \begin{tikzpicture}[>=Latex,font=\small,
 unit/.style={draw=black,fill=black!4,inner sep=4pt,align=center,minimum height=1.26cm,minimum width=4.25cm},
 flow/.style={->,ink,line width=.7pt},tag/.style={font=\footnotesize,inner sep=1pt,fill=white,text=mute}]
-\node[unit] (d) at (0,0) {\textbf{Webots devices}\\28 sensors, 2 motors};
+\node[unit] (d) at (0,0) {\textbf{Webots devices}\\33 sensors, 2 motors};
 \node[unit,fill=black!4,draw=black] (p) at (5.81,0) {\textbf{Python controller}\\Filters and access rules};
 \node[unit] (u) at (11.62,0) {\textbf{Robot Window}\\Owner and courier};
 \node[unit] (s) at (0,-3.1) {\textbf{Scene fixture}\\Parcel, impacts, faults};
@@ -110,57 +108,24 @@ flow/.style={->,ink,line width=.7pt},tag/.style={font=\footnotesize,inner sep=1p
 
 \subsection{Sensors and Mechanics}
 
-Figure~\ref{fig:sensors} locates the 28 sensors. A $5\times5$ array of generic distance sensors faces down from the ceiling of the box. Adjacent rays sit 11~cm apart. Webots provides the ray intersections and a lookup table with 0.5\% relative noise \cite{webots}. One rotational sensor measures the door hinge and a linear sensor measures the sliding bolt. A three-axis accelerometer on the door captures impacts. The bolt slides in a joint attached to the door, so the assembly moves together.
+The box has 33 simulated sensors. A $5\times5$ grid looks down from the ceiling, with 11~cm between adjacent rays. Five more distance sensors look across the box, 8~cm above its floor (Fig.~\ref{fig:sensors}). Webots supplies the ray intersections with 0.5\% relative noise \cite{webots}. One position sensor measures the hinge angle, another measures bolt travel and a three-axis accelerometer on the door detects impacts.
 
 \begin{figure}[!t]\centering
-\resizebox{.97\linewidth}{!}{%
-\begin{tikzpicture}[line join=round,line cap=round,>=Latex,font=\small]
-\begin{scope}[x={(.90cm,-.10cm)},y={(.55cm,.28cm)},z={(0cm,.92cm)}]
-\foreach \x/\y in {.55/.5,5.95/.5,5.95/5.5}{
- \fill[ink] (\x,\y,0)--++(.52,0,0)--++(0,.52,0)--++(0,0,1.6)--++(-.52,0,0)--++(0,-.52,0)--cycle;
- \fill[black!55] (\x,\y,0)--++(.52,0,0)--++(0,0,1.6)--++(-.52,0,0)--cycle;
-}
-\fill[ink] (7,0,1.6)--(7,6.4,1.6)--(7,6.4,7.6)--(7,0,7.6)--cycle;
-\fill[black!52] (0,0,7.6)--(7,0,7.6)--(7,6.4,7.6)--(0,6.4,7.6)--cycle;
-\fill[ink!92!white] (0,0,1.6)--(7,0,1.6)--(7,0,7.6)--(0,0,7.6)--cycle;
-\fill[black!65] (.09,-.02,1.78)--(6.91,-.02,1.78)--(6.91,-.02,7.37)--(.09,-.02,7.37)--cycle;
-\fill[black!55] (.60,-.04,2.35)--(6.4,-.04,2.35)--(6.4,-.04,6.0)--(.60,-.04,6.0)--cycle;
-\draw[ink,line width=6pt] (1.85,-.1,6.24)--(5.15,-.1,6.24);
-\draw[aqua!70!white,line width=2pt] (2.13,-.1,6.24)--(4.87,-.1,6.24);
-\fill[ink] (1.96,-.1,3.6)--(2.91,-.1,3.6)--(2.91,-.1,5.1)--(1.96,-.1,5.1)--cycle;
-\foreach \x in {2.1,2.35,2.6} \foreach \z in {3.81,4.10,4.39,4.68}
- \fill[ice] (\x,-.12,\z)--++(.17,0,0)--++(0,0,.17)--++(-.17,0,0)--cycle;
-\fill[black!45] (5.71,-.22,3.8)--++(.4,0,0)--++(0,0,1.5)--++(-.4,0,0)--cycle;
-\fill[black!15] (5.32,-.25,4.33)--++(1.27,0,0)--++(0,0,.44)--++(-1.27,0,0)--cycle;
-\coordinate (bolt) at (6.45,-.25,4.55);
-\coordinate (hinge) at (.11,-.02,6.98);
-\coordinate (accel) at (3.5,-.12,4.55);
-\coordinate (array) at (4.6,3.2,7.6);
-\foreach \x in {1.3,2.4,3.5,4.6,5.7}\foreach \y in {1.0,2.1,3.2,4.3,5.4}
- \fill[pale] (\x,\y,7.61) circle [radius=1.42pt];
-\end{scope}
-\foreach \point/\tx/\ty/\labeltext in
- {array/10.3/7.6/{25 distance sensors},bolt/10.3/3.55/{Bolt position},accel/10.3/1.38/{Door accelerometer},hinge/10.3/9.14/{Hinge angle}} {
- \node[anchor=west,ink,font=\Large] at (\tx,\ty) {\labeltext};
-}
-\draw[black!60,thin] (hinge)--(-.36,7.04)--(-.36,9.14)--(10.24,9.14);
-\draw[black!60,thin,preaction={draw=white,thin}] (array)--(8.7,7.60)--(10.24,7.60);
-\draw[black!60,thin,preaction={draw=white,thin}] (bolt)--(7.7,3.55)--(10.24,3.55);
-\draw[black!60,thin,preaction={draw=white,thin}] (accel)--(3.06,1.38)--(10.24,1.38);
-\foreach \point in {hinge,bolt,accel,array} \fill[black,draw=white,line width=.7pt] (\point) circle (2pt);
-\end{tikzpicture}}
-\caption{Door, bolt and parcel sensors in the Webots model. The 25 points on top mark the positions of the downward-facing distance sensors inside the enclosure.}\label{fig:sensors}
+\includegraphics[width=.94\linewidth]{assets/final-sensors.png}
+\caption{The Robot Window draws a cutaway from the measured distances. Nine overhead rays and three side beams detect the parcel. The drawing illustrates the readings, without estimating the exact shape of the package.}\label{fig:sensors}
 \end{figure}
 
 \subsection{From Readings to Stable State}
 Every 32~ms, the adapter validates the readings. It rejects nonfinite values and measurements outside the modeled ranges. A bad sample clears the consecutive-sample counts and blocks access. The controller requires three valid samples before returning to service. It publishes status to the Robot Window every 96~ms.
 
-Let $d$ be the shortest of the 25 distances. The filter proposes an occupied state when $d<0.40$~m and an empty state when $d\geq0.43$~m. Between these thresholds it keeps the last confirmed state. Three successive matching candidates confirm a change. This combination reduces rapid switching near a threshold and rejects a one-frame spike.
+The shortest overhead distance must fall below 0.40~m for entry. The side threshold is 0.52~m. Once occupied, the exit thresholds rise to 0.43~m and 0.55~m, respectively. Three matching samples confirm occupancy or vacancy.
+
+A mismatch immediately blocks new grants and confirmation. Eight consecutive conflicting samples trigger a fault, cancel access and discard any pending delivery. Valid hinge and bolt readings still guide closure and locking. Three consistent samples restore agreement.
 
 The door counts as closed below 0.05~rad and open above 0.15~rad. The bolt counts as retracted at or below 6~mm and locked at or above 74~mm. Intermediate travel satisfies neither endpoint.
 
 \subsection{Physical Security and Lockdown}
-The controller evaluates physical security $S$ using valid sensor feedback $V$, a closed door $D_c$, a locked bolt $B_l$, a fault $F$, an active grant $G$ and closing motion $C$.
+The controller evaluates physical security $S$ using valid feedback and parcel agreement $V$, a closed door $D_c$, a locked bolt $B_l$, a fault $F$, an active grant $G$ and closing motion $C$.
 \begin{equation}
 S=V\land D_c\land B_l\land\neg F\land\neg G\land\neg C.
 \end{equation}
@@ -184,9 +149,12 @@ A salted PBKDF2-HMAC-SHA256 verifier with 200,000 iterations protects the passwo
 
 \subsection{Delivery and Collection}
 
-During approved open-door access, a new parcel under a courier grant starts a pending delivery. Removal under an owner grant records retrieval. A pending delivery completes only when the parcel remains present, the door is closed, the bolt is locked, and no grant, closing motion or actuator fault remains. Tampering or parcel removal cancels a pending delivery.
+During approved open-door access, a new parcel under a courier grant starts a pending delivery. Removal under an owner grant records retrieval. A pending delivery completes only when the parcel remains present, the door is closed, the bolt is locked, and both parcel views agree and no grant, closing motion or fault remains. Tampering or parcel removal cancels a pending delivery.
 
-An early version recorded delivery as soon as it detected a parcel. A blocked bolt exposed the gap between placing the parcel and securing it. As Fig.~\ref{fig:timing} shows, the first courier grant in the security test began at 2.432~s. The sensors detected the parcel at 3.840~s. Delivery remained pending for another 1.664~s until the door and bolt reached their secure positions at 5.504~s. The controller rejected a second attempt with the same code. After collection, the owner issued a fresh code and the box accepted another parcel in the same session.
+The first courier grant began at 2.432~s in the security run (Fig.~\ref{fig:timing}). The parcel arrived at 3.840~s, but delivery remained pending for another 1.664~s until the bolt engaged at 5.504~s. Collection followed at 7.584~s.
+
+\subsection{Downloadable Delivery Receipts}
+A signed-in owner can save a printable record of a delivery. The controller reconstructs it from the checkpoint and lists the receiver acknowledgment separately. After tampering, a restart or a sensor fault, the original delivery remains on file. The controller stops linking later pickups to that delivery because it cannot verify uninterrupted custody.
 
 \begin{figure}[!t]\centering
 \begin{tikzpicture}[font=\footnotesize,x=1cm]
@@ -209,11 +177,11 @@ An unexpected door opening, unexplained parcel movement or an unapproved impact 
 The normal rule looks for an acceleration component above $13\,\mathrm{m/s^2}$ in magnitude outside authorized handling, expected closing motion and a 0.7-second settling interval. A severe impact above $35\,\mathrm{m/s^2}$ can interrupt approved handling. The controller spaces impact alerts by at least one second. Both thresholds require calibration on real devices.
 
 \begin{figure*}[!t]\centering
-\includegraphics[width=.78\textwidth,trim=0 20 0 0,clip]{assets/final-lockdown.png}
+\includegraphics[width=.84\textwidth]{assets/final-lockdown.png}
 \caption{The owner panel after an impact. The door is closed, the bolt is locked and the parcel is present. Access remains blocked because the owner has yet to sign in and clear the incident.}\label{fig:lockdown}
 \end{figure*}
 
-The local Robot Window separates the physical lock state from access restrictions. It shows the sensor grid, remaining access time, pending alerts and fault details. If the receiver cannot save a receipt, the panel warns the operator that events are waiting. Test controls let the operator move a parcel or block the bolt independently of the access form.
+The live panel shows which readings conflict, how far the bolt has moved and whether the door is closed. It also shows whether an alert is waiting for acknowledgment. The operator can reproduce a stuck grid by freezing the current overhead readings before placing the parcel.
 
 \subsection{Sender Checkpoint}
 
@@ -269,7 +237,7 @@ Each authorized opening required a new credential. The runner checked that the c
 We first dropped an ACK after a successful write and restarted both controllers in Webots. We then varied the point at which a process stopped relative to the database commit. For each test, we checked the event identity, the number of saved receipts, the number of ACKs accepted and the remaining queue. Both local stores remained available after restart.
 
 \section{Results and Discussion}\label{sec:results}
-\subsection{Parcel Detection and Timing}
+\subsection{Two Views of the Parcel}
 The simulated box met every numerical proposal target in Table~\ref{tab:baseline}. It identified all 25 occupied and 25 empty cases. Figure~\ref{fig:distances} shows how close the occupied cases came to the detection threshold.
 
 \begin{figure*}[!t]\centering
@@ -287,15 +255,17 @@ The simulated box met every numerical proposal target in Table~\ref{tab:baseline
 \node[anchor=east,text=black] at (-.15,1.54) {Occupied};
 \node[anchor=east,text=ink] at (-.15,.59) {Empty};
 \foreach \h in {1.54,.59}\draw[rule,line width=.35pt] (0,\h)--(12.7,\h);
-\foreach \d [count=\i] in {.2449,.2578,.2626,.269,.2819,.2826,.2897,.2932,.3025,.3031,.3088,.329,.3305,.3438,.3454,.3467,.3477,.3531,.3555,.3598,.3617,.3626,.3649,.3735,.3835}
+\foreach \d [count=\i] in {0.243,0.2585,0.2618,0.2686,0.2815,0.2848,0.2901,0.2936,0.3035,0.3035,0.311,0.3275,0.3323,0.3424,0.3427,0.3429,0.3432,0.3532,0.3549,0.3597,0.3625,0.3637,0.3666,0.3785,0.3833}
   \fill[black] ({(\d-.20)*29},{1.54+0.10*(mod(\i,5)-2)}) circle [radius=1.55pt];
-\foreach \d [count=\i] in {.5916,.5922,.5924,.5933,.5933,.5935,.5939,.5939,.594,.594,.5947,.5947,.5948,.5949,.5949,.5952,.5953,.5953,.5955,.5955,.5955,.5957,.5959,.596,.5962}
+\foreach \d [count=\i] in {0.591,0.592,0.5924,0.593,0.5932,0.5932,0.5934,0.5935,0.5935,0.5937,0.5939,0.594,0.5943,0.5943,0.5943,0.5946,0.5946,0.595,0.595,0.5954,0.5956,0.5957,0.5963,0.5966,0.597}
   \fill[ink] ({(\d-.20)*29},{.59+0.10*(mod(\i,5)-2)}) circle [radius=1.35pt];
 \end{tikzpicture}}
-\caption{Shortest measured distance for each parcel trial. Vertical offsets separate overlapping readings. The shaded band preserves the previous occupancy state.}\label{fig:distances}
+\caption{Shortest overhead distance in each parcel trial. Vertical offsets separate overlapping readings. The shaded band preserves the previous occupancy state.}\label{fig:distances}
 \end{figure*}
 
-The largest occupied reading was 0.3835~m, only 16.5~mm below the entry threshold. The smallest empty reading was 0.5916~m. The gap explains the clean separation for these samples. A smaller parcel between sensor rays could produce a different result.
+Both views agreed in all 50 placements. The largest overhead distance with a parcel present was 0.3833~m. The smallest empty reading was 0.5910~m.
+
+We next froze the grid with the box empty. After placement the shortest overhead reading remained at 0.5944~m, while three side beams detected the parcel. The shortest side reading was 0.1641~m. The controller closed the door, locked the bolt, refused access and issued no receipt. Restoring the grid exposed the unverified transfer and triggered a tamper alert.
 
 All 30 impacts entered the local queue in the same simulation step as the first threshold crossing. The independent observer saw the resulting event within 0.224 simulated seconds of issuing each stimulus. Neither measurement estimates end-to-end notification time.
 
@@ -365,28 +335,28 @@ A competing database reader blocked a commit. The receiver withheld the ACK unti
 
 \subsection{Security, Fault and Interface Checks}
 
-The dedicated security run passed 28 assertions in ten Webots groups, including revocation, code expiry, another delivery without resetting policy, lockdown across restart and secret redaction. Seven recovery groups included ten offline impacts surviving a restart and a frozen bolt timing out. Both locking and unlocking faults prevented a false secured status until measured recovery.
+The dedicated security run passed 35 assertions in eleven Webots groups, including revocation, code expiry, another delivery without resetting policy, lockdown across restart and secret redaction. Eight recovery groups included ten offline impacts surviving a restart and a frozen bolt timing out. Both locking and unlocking faults prevented a false secured status until measured recovery.
 
-The local suites passed 38 original policy checks, 26 recovery regressions and 31 security tests. The latter include missing-role denial and rejection of a noninteger acknowledgment ID. All 48 dashboard checks passed using recorded Webots status and injected faults. These checks cover specific behaviors and are separate from the scenario counts.
+The local suites passed 38 original policy checks, 31 recovery regressions and 34 security tests. The latter include missing-role denial and rejection of a noninteger acknowledgment ID. All 69 dashboard checks passed using recorded Webots status and injected faults. These checks cover specific behaviors and are separate from the scenario counts.
 
 \balance
 \section{Limitations and Conclusion}
 
-\emph{Sensing and motion.} A plausible frozen distance value may pass the range checks. An independent occupancy sensor would allow a disagreement test. Hardware trials should measure impacts during handling, calibrate both thresholds and test safe door motion, obstruction detection and resistance to forced entry.
+\emph{Sensing and motion.} Both views could miss a small parcel or freeze at the same value. Hardware testing should include low, narrow packages and simultaneous faults. Hardware trials should measure impacts during handling, calibrate both thresholds and test safe door motion, obstruction detection and resistance to forced entry.
 
 \emph{Storage and communication.} The classroom model trusts the host and exposes test controls. Deployment would require protected secret storage, authenticated commands and a separate evaluation of interrupted power, link behavior and notification delivery. The retry test establishes one local receipt per event ID.
 
-Parcel Guard confirmed delivery only after measuring closure and locking. It correctly recognized all four types of events while retaining credential history across 15 rounds. The recovery trials show why each alert needs a stable identity. A retry recreated a missing receipt or acknowledged the existing one, depending on when the process stopped. In both cases the sender cleared its queue and the local receiver retained one record per event ID.
+A single frozen grid once looked like a valid empty box. The new side beams exposed that error. The owner now sees why the controller stopped a delivery and can save a receipt when both views agree and the lock engages. In the separate alert experiment, a retry either created the missing record or acknowledged the existing one. Each event ID retained a single receipt at the simulated receiver.
 
 \appendices
 \section{Reproduction and Class Demonstration}
-The evaluation manifest covers 52 source and configuration files and 16 reports \cite{evidence}. To verify these files without starting Webots, run the following command from the project root.
+The evaluation manifest covers 55 source and configuration files and 16 reports \cite{evidence}. To verify these files without starting Webots, run the following command from the project root.
 \begin{center}\code{python3 scripts/check\_submission.py}\end{center}
 The results directory includes three records for the final experiments. The file \code{webots\_managed.json} lists all 60 trials. The restart sequence appears in \code{webots\_alert\_recovery.json}. See \code{alert\_receiver.json} for the interrupted writes.
 
 To repeat the evaluation, use Webots R2025a, Python 3.10 or newer and the dashboard's Node dependencies. Run \code{python3 scripts/run\_all.py} from a working copy. This regenerates the worlds and replaces the evaluation outputs.
 
-For the demonstration, open \code{delivery\_box.wbt} in the worlds directory. Sign in through the Robot Window. Issue a courier code, place the parcel during authorized access and close the door. Watch the delivery remain pending until the bolt locks. Trigger an impact, restart the controller and verify that lockdown persists. Sign in again and clear the incident once the box is secure.
+For the demonstration, open \code{delivery\_box.wbt} in the worlds directory. Sign in through the Robot Window. Issue a courier code, place the parcel during authorized access and close the door. After the bolt locks, choose \emph{Save receipt}. To demonstrate the sensor fault, start a new delivery with the box empty. Freeze the overhead readings, then place a parcel. Compare the two views and restore the sensors.
 
 \begin{thebibliography}{9}
 
@@ -414,7 +384,7 @@ For the demonstration, open \code{delivery\_box.wbt} in the worlds directory. Si
 \begin{figure}[h!]
 \centering
 \includegraphics[width=\linewidth,trim=100 305 0 205,clip]{assets/parcel-guard-workflow.png}
-\caption{Parcel Guard security workflow. Connector A carries the issued code to the access request. All times are simulated. Lockdown revokes issued codes, ends the owner session, and cancels active access. The \emph{Stay locked} branch keeps access blocked even if a fault prevents physical locking.}\label{fig:workflow}
+\caption{Parcel Guard security workflow. Connector A carries the issued code to the access request. All times are simulated. Lockdown revokes issued codes, ends the owner session, and cancels active access. Both views must agree before access or delivery confirmation. The \emph{Stay locked} branch keeps access blocked even if a fault prevents physical locking.}\label{fig:workflow}
 \end{figure}
 \end{landscape}
 \end{document}

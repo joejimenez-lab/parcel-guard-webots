@@ -8,17 +8,17 @@ from lockbox.core import Lockbox, Sensors
 from lockbox.sensing import SensorFilter
 checks={}
 f=SensorFilter()
-for _ in range(4): f.read(0,.08,[.60]*25,[0,0,9.81])
-one=f.read(0,.08,[.20]*25,[0,0,9.81])
-f.read(0,.08,[.60]*25,[0,0,9.81])
+for _ in range(4): f.read(0,.08,[.60]*25,[0,0,9.81],[.6]*5)
+one=f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
+f.read(0,.08,[.60]*25,[0,0,9.81],[.6]*5)
 checks['single_frame_parcel_spike_rejected']=not one.parcel_present
-for _ in range(3): s=f.read(0,.08,[.30]*25,[0,0,9.81])
+for _ in range(3): s=f.read(0,.08,[.30]*25,[0,0,9.81],[.2]*5)
 checks['stable_parcel_detected']=s.parcel_present
-for _ in range(8): s=f.read(0,.08,[.41]*25,[0,0,9.81])
+for _ in range(8): s=f.read(0,.08,[.41]*25,[0,0,9.81],[.2]*5)
 checks['threshold_hysteresis']=s.parcel_present
-for _ in range(3): s=f.read(0,.08,[.60]*25,[0,0,9.81])
+for _ in range(3): s=f.read(0,.08,[.60]*25,[0,0,9.81],[.6]*5)
 checks['stable_empty_detected']=not s.parcel_present
-s=f.read(0,float('nan'),[.60]*25,[0,0,9.81])
+s=f.read(0,float('nan'),[.60]*25,[0,0,9.81],[.6]*5)
 b=Lockbox();b.tick(0,s)
 checks['nonfinite_feedback_fails_closed']=not b.status(0,s)['secured'] and not b.request_access('1357',0,s,'nan')
 b=Lockbox();b.request_access('1357',0,Sensors(),'midstroke')
@@ -39,19 +39,19 @@ b=Lockbox(start_time=100,courier_valid_until=2)
 checks['ttl_relative_to_issue_time']=b.request_access('2468',101,Sensors(),'valid') and not Lockbox(start_time=100,courier_valid_until=2).request_access('2468',103,Sensors(),'expired')
 # Startup and recovery require three consecutive usable samples.
 f=SensorFilter()
-a=f.read(0,.08,[.20]*25,[0,0,9.81])
+a=f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
 b=Lockbox()
 checks['startup_access_denied']=not a.valid and not b.request_access('2468',0,a,'startup')
-f.read(0,.08,[.20]*25,[0,0,9.81])
-a=f.read(0,.08,[.20]*25,[0,0,9.81])
+f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
+a=f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
 checks['startup_occupied_resolved']=a.valid and a.parcel_present and not b.request_access('2468',.1,a,'occupied')
 f=SensorFilter()
-for _ in range(3): f.read(0,.08,[.60]*25,[0,0,9.81])
-f.read(0,.08,[.20]*25,[0,0,9.81]); f.read(0,.08,[.20]*25,[0,0,9.81])
-f.read(0,float('nan'),[.20]*25,[0,0,9.81])
-a=f.read(0,.08,[.20]*25,[0,0,9.81])
+for _ in range(3): f.read(0,.08,[.60]*25,[0,0,9.81],[.6]*5)
+f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5); f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
+f.read(0,float('nan'),[.20]*25,[0,0,9.81],[.2]*5)
+a=f.read(0,.08,[.20]*25,[0,0,9.81],[.2]*5)
 checks['invalid_gap_breaks_debounce']=not a.valid and not a.parcel_present
-checks['missing_sensor_array_invalid']=not SensorFilter().read(0,.08,[],[0,0,9.81]).valid
+checks['missing_sensor_array_invalid']=not SensorFilter().read(0,.08,[],[0,0,9.81],[.6]*5).valid
 checks['exact_expiry_rejected']=not Lockbox(courier_valid_until=2).request_access('2468',2,Sensors(),'boundary')
 for ttl in (float('nan'),float('inf'),-1):
  try: Lockbox(courier_valid_until=ttl)

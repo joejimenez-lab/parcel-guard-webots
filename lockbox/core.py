@@ -5,6 +5,7 @@ import uuid
 from .config import CONFIG
 from .storage import StateStore, StateError
 from .security import SecurityPolicy
+from .receipts import delivery_receipts
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,11 @@ class Sensors:
     valid: bool = True
     severe_impact: bool = False
     fault_detail: str = ""
+    parcel_check: str = "agree"
+
+    @property
+    def sensor_fault(self):
+        return not self.valid or self.parcel_check == 'disagree'
 
     @property
     def unlocked(self):
@@ -247,6 +253,9 @@ class Lockbox:
                 role, reason = None, "courier code already used"
         if role and (self.security.enabled or intent is not None) and intent != role:
             role, reason = None, "code does not match requested role"
+        if role and sensors.parcel_check != 'agree':
+            self._event('access_denied', now, 'waiting for consistent parcel readings')
+            return False
         if role == "courier" and sensors.parcel_present:
             role, reason = None, "box occupied"
         if role is None:
@@ -282,6 +291,16 @@ class Lockbox:
         if self.storage_fault or not self.security.enabled:
             return {'ok': False, 'message': 'Owner security is unavailable.'}
         token = command.get('token')
+        if action == 'delivery_receipts':
+            # A read must never append to the log it observes. Return the
+            # result only to the requesting window, like a newly issued code.
+            request = command.get('request_id')
+            if not isinstance(request, str) or not 0 < len(request) <= 64:
+                return {'ok': False, 'message': 'Missing receipt request ID.'}
+            if not self.security.authorized(token, now):
+                return {'ok': False, 'request_id': request, 'message': 'Sign in again to view deliveries.'}
+            return {'ok': True, 'request_id': request,
+                    'receipts': delivery_receipts(self.history, self.delivered)}
         if action == 'owner_login':
             result = self.security.login(command.get('password'), now)
         elif action == 'owner_logout':
@@ -323,13 +342,16 @@ class Lockbox:
         if self.grant and now >= self.grant_until:
             self._event("access_expired", now, "access window ended; closing door")
             self.request_close(now)
-        if not sensors.valid and not self.sensor_fault:
+        if sensors.sensor_fault and not self.sensor_fault:
+            # Custody is uncertain across a sustained disagreement. Do not
+            # convert a previously pending transfer into a delivery later.
+            self.delivery_pending = False
             self._event("sensor_fault", now, sensors.fault_detail or "device feedback unavailable or not yet stable")
             if self.grant:
                 self.request_close(now)
-        elif sensors.valid and self.sensor_fault:
+        elif not sensors.sensor_fault and self.sensor_fault:
             self._event("sensor_recovered", now, "stable device feedback restored")
-        self.sensor_fault = not sensors.valid
+        self.sensor_fault = sensors.sensor_fault
         if not sensors.valid:
             # Preserve the last valid sample across a gap. Invalid feedback must
             # neither invent a door edge nor silently renew authorization.
@@ -373,7 +395,7 @@ class Lockbox:
         elif self.fault_reported and reached:
             self._event("latch_recovered", now, "measured bolt reached target")
             self.fault_reported = False
-        if (self.delivery_pending and sensors.parcel_present and sensors.closed
+        if (self.delivery_pending and sensors.parcel_check == 'agree' and sensors.parcel_present and sensors.closed
                 and sensors.latch_locked and not self.grant and self.closing_since is None
                 and not self.fault_reported and not self.door_fault):
             self._event("delivery", now, "parcel inside; door closed and bolt confirmed locked", now)
@@ -383,8 +405,9 @@ class Lockbox:
         self._checkpoint(now)
 
     def status(self, now, sensors):
-        fault = self.fault_reported or self.door_fault or not sensors.valid or self.storage_fault
-        secure = sensors.valid and sensors.closed and sensors.latch_locked and not fault and not self.grant and self.closing_since is None
+        fault = self.fault_reported or self.door_fault or sensors.sensor_fault or self.storage_fault
+        secure = (sensors.parcel_check == 'agree' and sensors.closed and sensors.latch_locked
+                  and not fault and not self.grant and self.closing_since is None)
         if fault:
             phase = "FAULT"
         elif self.security.enabled and self.security.lockdown:
@@ -401,10 +424,11 @@ class Lockbox:
             phase = "SECURED" if secure else "LOCKING"
         return {"session": self.session, "time": round(now, 3), "phase": phase,
                 "secured": secure, "fault": fault,
-                "fault_reason": "storage" if self.storage_fault else ("sensor" if not sensors.valid else ("door" if self.door_fault else ("bolt" if self.fault_reported else None))),
+                "fault_reason": "storage" if self.storage_fault else ("sensor" if sensors.sensor_fault else ("door" if self.door_fault else ("bolt" if self.fault_reported else None))),
                 "door": "open" if sensors.door_open else ("closed" if sensors.closed else "moving"),
                 "latch": "locked" if sensors.latch_locked else ("unlocked" if sensors.unlocked else "moving"),
-                "parcel": "present" if sensors.parcel_present else "empty",
+                "parcel": ("present" if sensors.parcel_present else "empty") if sensors.parcel_check == 'agree' else "unknown",
+                "parcel_check": sensors.parcel_check,
                 "link": "online" if self.link_online else "offline", "grant": self.grant or "none",
                 "entry_paused_s": max(0, round(self.locked_until - now, 1)),
                 "access_remaining_s": max(0, round(self.grant_until - now, 1)) if self.grant else 0,

@@ -27,13 +27,18 @@ try:
         collision.setSFVec3f(size); visual.setSFVec3f(size); position.setSFVec3f(center)
         h.advance(15)
         trials.append({'trial':i,'expected':present,'detected':h.latest['parcel']=='present',
-                       'size_m':size,'center_m':center,'distances_m':h.latest['parcel_distances_m']})
+                       'size_m':size,'center_m':center,'distances_m':h.latest['parcel_distances_m'],
+                       'side_distances_m':h.latest['side_distances_m'], 'parcel_check':h.latest['parcel_check'],
+                       'overhead_present':h.latest['overhead_present'], 'side_present':h.latest['side_present']})
 except Exception as e:
     error = str(e)
-correct = sum(t['expected']==t['detected'] for t in trials)
+agreed = sum(t['parcel_check']=='agree' for t in trials)
+correct = sum(t['parcel_check']=='agree' and t['expected']==t['detected'] for t in trials)
 fp = sum(not t['expected'] and t['detected'] for t in trials)
 fn = sum(t['expected'] and not t['detected'] for t in trials)
-h.finish({'passed':len(trials)==50 and correct>=48 and error is None, 'correct':correct,'trials':len(trials),
+h.finish({'passed':agreed==50 and correct>=48 and error is None, 'correct':correct,'trials':len(trials),
+          'agreed':agreed, 'side_correct':sum(t['side_present']==t['expected'] for t in trials),
+          'overhead_correct':sum(t['overhead_present']==t['expected'] for t in trials),
           'target':48,'occupied_trials':25,'empty_trials':25,'false_positives':fp,'false_negatives':fn,
           'sensitivity':(25-fn)/25,'specificity':(25-fp)/25,'seed':CONFIG['final_seed']+1,
           'sensor_noise_relative_std':.005,'timestep_ms':h.dt,'trial_details':trials,'runner_error':error},'webots_sensor_trials.json')

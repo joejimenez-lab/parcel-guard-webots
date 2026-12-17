@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lockbox.core import Lockbox, Sensors
-from lockbox.sensing import SensorFilter
+from lockbox.sensing import CONFIG, SensorFilter
 
 
 class RecoveryTests(unittest.TestCase):
@@ -148,7 +148,7 @@ os._exit(0)
 
 class SensorAndImpactTests(unittest.TestCase):
     def stable(self, **changed):
-        values = dict(door=0, bolt=.08, distances=[.6]*25, acceleration=[0, 0, 9.81])
+        values = dict(door=0, bolt=.08, distances=[.6]*25, acceleration=[0, 0, 9.81], side_distances=[.6]*5)
         values.update(changed)
         filtering = SensorFilter()
         for _ in range(3): sample = filtering.read(**values)
@@ -160,15 +160,79 @@ class SensorAndImpactTests(unittest.TestCase):
     def test_out_of_range_distance_is_invalid(self):
         self.assertFalse(self.stable(distances=[.9]*25).valid)
 
+    def test_side_readings_require_five_finite_ranges(self):
+        for readings in ([], [.6]*4, [.6]*6, [float('nan')]*5, [-1]*5, [.7]*5):
+            with self.subTest(readings=readings):
+                sample = self.stable(side_distances=readings)
+                self.assertTrue(sample.sensor_fault)
+                self.assertEqual(sample.parcel_check, 'unavailable')
+
+    def test_transient_mismatch_blocks_access_without_reporting_a_fault(self):
+        f = SensorFilter()
+        box = Lockbox()
+        for _ in range(3):
+            f.read(0, .08, [.6]*25, [0,0,9.81], [.6]*5)
+        for _ in range(CONFIG['parcel_disagreement_samples'] - 1):
+            sample = f.read(0, .08, [.6]*25, [0,0,9.81], [.2]+[.6]*4)
+            self.assertEqual(sample.parcel_check, 'checking')
+            self.assertFalse(sample.sensor_fault)
+        self.assertFalse(box.request_access('2468', 1, sample, 'during'))
+        for _ in range(3):
+            sample = f.read(0, .08, [.6]*25, [0,0,9.81], [.6]*5)
+        self.assertTrue(box.request_access('2468', 2, sample, 'after'))
+
+    def test_frozen_occupied_view_needs_uninterrupted_agreement_to_recover(self):
+        f = SensorFilter()
+        for _ in range(3):
+            sample = f.read(0, .08, [.3]*25, [0,0,9.81], [.3]*5)
+        self.assertTrue(sample.parcel_present)
+        for _ in range(CONFIG['parcel_disagreement_samples']):
+            sample = f.read(0, .08, [.3]*25, [0,0,9.81], [.6]*5)
+        self.assertTrue(sample.sensor_fault)
+        self.assertTrue(sample.latch_locked)
+        for d in [.6, .6, .3, .6, .6]:
+            sample = f.read(0, .08, [d]*25, [0,0,9.81], [.6]*5)
+            self.assertEqual(sample.parcel_check, 'disagree')
+        sample = f.read(0, .08, [.6]*25, [0,0,9.81], [.6]*5)
+        self.assertEqual(sample.parcel_check, 'agree')
+        self.assertFalse(sample.parcel_present)
+
+    def test_disagreement_prevents_pending_delivery_even_after_locking(self):
+        box = Lockbox()
+        self.assertTrue(box.request_access('2468', 0, Sensors(), 'delivery'))
+        box.tick(1, Sensors(door_open=True, latch_locked=False, parcel_present=True))
+        self.assertTrue(box.delivery_pending)
+        box.request_close(2)
+        box.tick(3, Sensors(parcel_present=True, parcel_check='checking'))
+        self.assertTrue(box.delivery_pending)
+        box.tick(4, Sensors(parcel_present=True, parcel_check='disagree'))
+        box.tick(5, Sensors(parcel_present=True))
+        self.assertFalse(box.delivery_pending)
+        self.assertNotIn('delivery', [e['kind'] for e in box.history])
+
+    def test_managed_freeze_recovery_requires_owner_review(self):
+        box = Lockbox(secure_mode=True)
+        box.tick(0, Sensors())
+        token = box.security.login('owner-5650', 1)['token']
+        code = box.security.issue(token, 'courier', 300, 1)['code']
+        fault = Sensors(parcel_check='disagree')
+        box.tick(2, fault)
+        self.assertFalse(box.request_access(code, 3, fault, 'conflict', 'courier'))
+        self.assertTrue(box.latch_target)
+        box.tick(4, Sensors(parcel_present=True))
+        self.assertTrue(box.security.lockdown)
+        self.assertFalse(box.security.authorized(token, 4))
+        self.assertTrue(box.security.credentials[0]['revoked'])
+
     def test_impossible_joint_positions_are_invalid(self):
         self.assertFalse(self.stable(door=2).valid)
         self.assertFalse(self.stable(bolt=.2).valid)
 
     def test_range_fault_needs_three_good_samples_to_recover(self):
         f = SensorFilter()
-        f.read(0, .08, [-1]*25, [0,0,9.81])
-        for _ in range(2): self.assertFalse(f.read(0,.08,[.6]*25,[0,0,9.81]).valid)
-        self.assertTrue(f.read(0,.08,[.6]*25,[0,0,9.81]).valid)
+        f.read(0, .08, [-1]*25, [0,0,9.81],[.6]*5)
+        for _ in range(2): self.assertFalse(f.read(0,.08,[.6]*25,[0,0,9.81],[.6]*5).valid)
+        self.assertTrue(f.read(0,.08,[.6]*25,[0,0,9.81],[.6]*5).valid)
 
     def test_normal_access_motion_stays_approved(self):
         b = Lockbox(); b.request_access('1357', 0, Sensors(), 'normal')

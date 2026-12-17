@@ -17,6 +17,7 @@ HANDOFF = (
     'output/final/Parcel Guard - Final Presentation.pdf',
     'output/final/Parcel Guard - Final Presentation.pptx',
     'output/final/Parcel Guard - Tamper Alert Recovery.mp4',
+    'output/final/Parcel Guard - Interactive Demo.html',
 )
 REPORTS = ('logic_trials robustness progress2_regressions security_layers alert_receiver '
            'webots_smoke dashboard_validation webots_development webots_sensor_trials '
@@ -45,6 +46,10 @@ def verify_deck(deck, movie):
         rels = ET.fromstring(z.read('ppt/_rels/presentation.xml.rels'))
         targets = {r.get('Id'): r.get('Target').split('/')[-1] for r in rels}
         names = [targets[e.get('{%s}id' % NS['r'])] for e in ids]
+        sensors = ET.fromstring(z.read('ppt/slides/' + names[3]))
+        text = ' '.join(sensors.itertext()).lower()
+        for phrase in ('33 sensors', '25 overhead', '5 side', '2 position', '1 accelerometer'):
+            require(phrase in text, f'Missing sensor group on slide 4: {phrase}')
         titles = ('REMAINING RISKS', 'NEXT STEPS', 'TEAM RESPONSIBILITIES',
                   'ACCESS AND DELIVERY', 'LOCKDOWN AND RECOVERY', 'TAMPER ALERT RECOVERY')
         for index, title in enumerate(titles, 14):
@@ -89,6 +94,25 @@ def verify(root=ROOT):
         check_item(f'results/{name}.json', evaluation['report_sha256'][f'{name}.json'])
         require(load(name)['passed'] is True, f'{name} failed')
     print(f"PASS  {len(evaluation['source_sha256'])} source files and {len(REPORTS)} evidence reports")
+
+    readings = load('webots_sensor_trials')
+    require(readings['agreed'] == readings['overhead_correct'] == readings['side_correct'] == 50,
+            'The two views no longer match the reported 50 placements')
+    fault = load('webots_progress2')
+    hidden = fault['parcel_evidence']['hidden_parcel']
+    require(all(fault['checks']['frozen_overhead'].values()) and hidden['parcel'] == 'unknown'
+            and hidden['latch'] == 'locked' and hidden['last_access_result'] is False
+            and not hidden['overhead_present'] and hidden['side_present']
+            and hidden['parcel_check'] == 'disagree', 'Frozen overhead grid check failed')
+    security = load('webots_security')
+    require(all(security['checks']['owner_receipts'].values())
+            and len(security['owner_receipts']) == 2, 'Delivery record checks failed')
+    from scripts.build_walkthrough import build
+    replay = build(root/'results/webots_security.json', root/'results/webots_progress2.json',
+                   root/'plugins/robot_windows/lockbox_window')
+    require(replay == (root/HANDOFF[4]).read_text(encoding='utf-8'),
+            'Offline replay differs from evaluated states. Run scripts/build_walkthrough.py.')
+    print('PASS  Parcel views, hidden parcel, owner receipts and offline replay')
 
     run = load('webots_managed')
     trials = run['trial_details']

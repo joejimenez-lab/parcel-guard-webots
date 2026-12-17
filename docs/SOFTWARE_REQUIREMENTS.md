@@ -1,56 +1,58 @@
 # Software requirements
 
-This specification consolidates the supplied proposal and final-assignment requirements for the delivered Webots project. R1–R14 map to the project coverage table. Additional review safeguards are identified separately from the original numerical targets.
+The [written proposal](proposal/Package%20Delivery%20Security%20Box%20-%20Written%20Proposal.pdf) defines the original targets. [Acceptance evidence](../REQUIREMENTS.md) links each target to a test. The additional requirements below cover the owner-managed workflow and recovery.
 
-## Actors and operating environment
+## Operating environment
 
-The courier deposits a parcel using a temporary credential. The owner collects it using an owner credential. The classroom operator controls a separate scenario fixture. The local endpoint receives events and acknowledges their IDs. Test runners set scenes and hold ground-truth labels; the detector reads virtual sensors only.
+One courier deposits one parcel at a time. The owner creates delivery or collection codes and reviews the resulting records. A separate Webots Supervisor controls the test scene and a local receiver acknowledges event IDs. Only the test fixtures know scene coordinates and expected labels.
 
-The supported evaluation environment is Webots R2025a, Python 3.10+, a 32 ms timestep and one parcel at a time. The controller and test suite use Python's standard library plus the Webots API. Internet access, a physical keypad, a purchased lock and cloud services are not required to run the simulation.
+The simulator uses Webots R2025a, Python 3.10 or newer and a 32 ms physics step. Its controller uses the Python standard library and Webots API. Running the dashboard tests also requires Node.js and the dependencies in `demo-studio`.
 
-## Required behavior and acceptance
+## Original acceptance criteria
 
-| ID | Requirement | Acceptance evidence |
+| ID | Requirement | Acceptance condition |
 |---|---|---|
-| R1 | Detect empty/occupied state from device readings over varied parcel dimensions and positions | At least 48 correct of 50 balanced Webots presence trials |
-| R2 | Distinguish delivery, retrieval, benign motion and suspected tamper using access and sensor context | 15 final sequences per class; macro F1 at least 0.90; confusion matrix and measured motion reference |
-| R3 | Limit false tamper alarms in non-tamper sequences | At most 2 false alarms among all 45 non-tamper final sequences |
-| R4 | Open only after measured bolt retraction; close before locking; report secured from feedback | At least 99 successful complete cycles of 100 |
-| R5 | Insert sensor-derived alerts into a local queue promptly | At least 29 of 30 within one simulated second from the first sampled threshold crossing |
-| R6 | Keep local control running offline, retain events, retry, and deduplicate endpoint processing | All 100 expected alert IDs processed once after 10 outages of 10 events each; complete offline delivery/retrieval also passes |
-| R7 | Enforce role, token expiry, single use for both role tokens, occupancy and replay rejection | Zero unauthorized unlocks across 30 independent invalid/expired/reused/wrong-role/replay attempts |
-| R8 | Detect a bolt that fails to reach its target and recover from measured feedback | Both locking and unlocking fault cases pass; no false secured state |
-| R9 | Pause code entry after five failed credential attempts within five simulated minutes | A valid code is blocked during a 60-second cooldown and works after it expires |
-| R10 | Provide local code entry, measured status, event history and fixture controls | Robot Window implementation; 48 DOM checks and recorded browser layout review |
-| R11 | Support reproducible evaluation with separate development/final scenarios and failure exports | Fixed seeds/configuration; source and report hashes; saved JSON/CSV trials; nonzero exit on failed gates |
-| R12 | Deliver the complete simulation, design, paper, presentation and demos | Public source/release, final PDF, editable PPTX, separate talk track, captioned demo and portable ZIP |
-| R13 | Record delivery only after approved placement and measured closure/locking | No delivery while open or blocked; exactly one after lock feedback; removal cancels pending delivery |
-| R14 | Reset safely and resume local operation | Legacy fixtures reissue tokens only after draining the queue. The managed box rejects policy reset and reloads persisted incidents on restart. The bolt stays retracted until closure. |
+| R1 | Detect occupied and empty states across varied dimensions and positions | At least 48 correct of 50 balanced Webots trials |
+| R2 | Distinguish delivery, retrieval, benign motion and suspected tamper | 15 final sequences per class, macro F1 at least 0.90, confusion matrix and measured motion reference |
+| R3 | Limit false tamper alarms | At most two false alarms among all 45 non-tamper final sequences |
+| R4 | Wait for bolt retraction before opening and door closure before locking | At least 99 successful cycles of 100 |
+| R5 | Queue sensor alerts promptly | At least 29 of 30 within one simulated second of the first sampled threshold crossing |
+| R6 | Continue offline, retain events and deduplicate retries | All 100 expected IDs processed once across ten outages, plus offline delivery and retrieval |
+| R7 | Enforce role, expiry, single use, occupancy and replay rejection | Zero unauthorized unlocks in 30 invalid, expired, reused, wrong-role and replay attempts |
+| R8 | Detect blocked bolt motion and require measured recovery | Both lock and unlock timeout cases pass without false secured status |
+| R9 | Pause code entry after five failed credential attempts in five simulated minutes | A valid code fails during the 60-second pause and works after expiry |
+| R10 | Provide local code entry, measurements, history and fixture controls | [Dashboard checks](../results/dashboard_validation.json) cover controller status and injected faults |
+| R11 | Make evaluation repeatable | Separate seeds, fixed parameters, source and report hashes, JSON and CSV trials, nonzero exit on failed gates |
+| R12 | Deliver the simulation, design, paper and presentation | [Classroom files and project archive](../SUBMISSION.md) |
+| R13 | Confirm delivery after authorized placement, closure and locking | No delivery while open or obstructed. Removal cancels the pending transaction. |
+| R14 | Reset and recover safely | Legacy resets normally require a drained queue. Managed mode rejects reset and restores incidents on restart. Locking requires measured closure. |
 
-## Review safeguards
+## Additional acceptance criteria
 
-Access grants end immediately on close, expiry or invalid sensor feedback. A door held open after a close request faults after three seconds while the bolt stays retracted. Sensor startup and gaps require consecutive usable readings. Non-finite values encode as JSON null. Malformed commands do not stop the adapter. Physical hinge stops bound unpowered travel. Tests in `tests/robustness.py` and `controllers/edge_runner/edge_runner.py` exercise these additions.
+### Independent occupancy checks
 
-## Data and interface constraints
+The controller must compare 25 overhead distances with five independent horizontal distances on every sample. A new occupation state requires three consecutive matching proposals. While readings settle, the controller must hold new access requests and delivery confirmation. Eight conflicting samples in succession must cause a sensor fault, cancel current access and pending delivery, and leave working door and bolt feedback available for closure.
 
-Events use a session namespace and monotonic ID. ACK acceptance requires the current session and a pending event ID. Duplicate packets may occur; duplicate endpoint processing must not. PIN values are omitted from event exports. The fixture and its exposed lab controls are part of the trusted simulation environment.
+The [placement suite](../results/webots_sensor_trials.json) records both views. The [recovery suite](../results/webots_progress2.json) must demonstrate that a parcel behind a frozen empty overhead reading still interrupts access. It must report unknown occupancy, deny entry, reach measured locking and avoid a false delivery. Restored readings must agree for three samples. A newly visible parcel outside a valid grant must trigger tamper. The [policy checks](../results/progress2_regressions.json) cover the opposite conflict, brief disagreement, malformed side readings and managed recovery.
 
-The UI must distinguish parcel detection from completed delivery, show the current secured state, and identify door, bolt and sensor faults separately. Measurements include units and unavailable values remain visible. Keyboard focus and a single-column narrow layout support use at different window sizes.
+### Owner-managed access
 
-## Exclusions and limits
+A password-authenticated owner can issue or revoke eight-digit, single-use credentials. The controller accepts lifetimes of 30–3,600 simulated seconds. Each entry request must include a matching purpose and fresh request ID. Tampering ends active access, signs out the owner, revokes codes and persists lockdown. Clearance requires a new owner sign-in and measured security. Older codes remain revoked.
 
-The project makes no requirement claim for physical attack resistance, weatherproofing, real radio/network delay, production credential storage, cloud identity or reliable diagnosis of plausible stuck-at readings. The parcel is positioned by a scenario fixture. Hardware handling, motor pinch protection and collision-free courier placement require a separate physical design and evaluation.
+The [continuous evaluation](../results/webots_managed.json) must complete 15 rounds with one policy session. Each round includes delivery, collection, benign handling and a tamper event. Each authorized opening requires a fresh credential. Each incident requires owner recovery. Every trial must finish secure with an empty queue and matching sender and receiver IDs.
 
+### Owner receipts
 
-Progress Report 2 adds local sender checkpoints and tests real controller restarts, consumed credentials, replay and cooldown retention, storage faults, sensor range faults, frozen-bolt timeouts and strong impacts during access. The receiver follow-up verifies one persisted tamper alert after a lost ACK and both controllers restarting with their local stores intact. See the [recovery trials](../results/webots_progress2.json) and [receiver recovery](../results/webots_alert_recovery.json). Physical power interruption remains outside the verified requirements.
+The receipt list must require an active owner session. Each confirmed delivery must retain the delivery event identity, detection and locking times, and acknowledgment state. Only a continuous sequence permits associating a later collection. Tampering, restart, sensor failure or another placement must end tracking while preserving completed records. The owner can save a printable HTML copy offline.
 
+The [security run](../results/webots_security.json) must show two distinct deliveries, a collection linked to the first, a denied signed-out request, no credentials in the records and recovery after tamper and restart.
 
-## Layered security update
+### Recovery and fault behavior
 
-The current interactive world requires only the owner password for credential management. The owner can issue eight-digit purpose-scoped one-use codes with 30 to 3600 simulated seconds of validity and revoke them before use. A tamper event revokes outstanding codes, ends owner sessions and enters persistent lockdown. A new owner password sign-in and measured physical security are required for clearance. Reset cannot bypass the incident, and previously revoked codes stay revoked. The dedicated security suite evaluates this workflow separately from the legacy numerical benchmark. Local host/fixture trust, unencrypted secret storage and simulated transport remain limitations.
+A close command, grant deadline or sensor fault ends authorization. A bolt that cannot reach its target faults after two seconds. A closing door that remains open faults after three seconds. Feedback recovery requires measured position. Severe impacts remain detectable during authorized motion and during other sensor faults when the accelerometer is usable.
 
-## Final continuous evaluation
+A restart must retain pending event IDs, consumed codes, replay protection, cooldowns and lockdown. Recovery discards active grants and unconfirmed deliveries. Storage errors block access. The receiver may acknowledge only committed events or matching retries. A different payload with the same identity leaves the original receipt intact and receives no acknowledgment. [Restart](../results/webots_alert_recovery.json) and [interruption](../results/alert_receiver.json) trials must finish with one record for the target ID, one accepted acknowledgment and an empty sender queue.
 
-The owner-managed run must complete 15 rounds, each with a delivery and collection pair, an authorized bump and an incident. The same policy session must survive every round. Each authorized opening consumes a separate credential. Every tamper trial requires the owner to sign in again and clear lockdown. At the end of each trial the box must be secure, with no queued events and consistent sender and receiver IDs.
+## Scope
 
-For interrupted receipt writes, the receiver must withhold acknowledgment until the alert has committed. A matching retry may receive a new acknowledgment. A different payload for the same identity must leave the original record intact and receive no acknowledgment.
+The model trusts the host, unencrypted checkpoint and fixture commands. The two parcel views can share a blind spot or agree on a wrong value. A conflict alone cannot identify a failed sensor. Physical tamper resistance, safe motor forces, weatherproofing, power failure, storage loss, authenticated communication and delivery to an external service remain outside the tested scope.

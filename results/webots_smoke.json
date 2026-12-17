@@ -16,7 +16,7 @@
   "open_door_samples": 66,
   "max_bolt_orientation_error": 1.3004963769341842e-07,
   "final_status": {
-    "session": "dc2f62d9984f",
+    "session": "9bbc2966077c",
     "time": 9.888,
     "phase": "SECURED",
     "secured": true,
@@ -25,6 +25,7 @@
     "door": "closed",
     "latch": "locked",
     "parcel": "empty",
+    "parcel_check": "agree",
     "link": "online",
     "grant": "none",
     "entry_paused_s": 0,
@@ -46,28 +47,28 @@
     },
     "events": [
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 1,
         "time": 0.032,
         "kind": "sensor_fault",
         "detail": "device feedback unavailable or not yet stable"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 2,
         "time": 0.096,
         "kind": "sensor_recovered",
         "detail": "stable device feedback restored"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 3,
         "time": 0.384,
         "kind": "access_granted",
         "detail": "courier"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 4,
         "time": 1.856,
         "kind": "parcel_detected",
@@ -76,7 +77,7 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 5,
         "time": 3.808,
         "kind": "delivery",
@@ -85,14 +86,14 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 6,
         "time": 3.84,
         "kind": "link_lost",
         "detail": ""
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 7,
         "time": 4.256,
         "kind": "tamper",
@@ -101,21 +102,21 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 8,
         "time": 4.64,
         "kind": "link_restored",
         "detail": ""
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 9,
         "time": 5.568,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 10,
         "time": 7.04,
         "kind": "retrieval",
@@ -138,28 +139,28 @@
     ],
     "all_events": [
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 1,
         "time": 0.032,
         "kind": "sensor_fault",
         "detail": "device feedback unavailable or not yet stable"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 2,
         "time": 0.096,
         "kind": "sensor_recovered",
         "detail": "stable device feedback restored"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 3,
         "time": 0.384,
         "kind": "access_granted",
         "detail": "courier"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 4,
         "time": 1.856,
         "kind": "parcel_detected",
@@ -168,7 +169,7 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 5,
         "time": 3.808,
         "kind": "delivery",
@@ -177,14 +178,14 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 6,
         "time": 3.84,
         "kind": "link_lost",
         "detail": ""
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 7,
         "time": 4.256,
         "kind": "tamper",
@@ -193,21 +194,21 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 8,
         "time": 4.64,
         "kind": "link_restored",
         "detail": ""
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 9,
         "time": 5.568,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "dc2f62d9984f",
+        "session": "9bbc2966077c",
         "id": 10,
         "time": 7.04,
         "kind": "retrieval",
@@ -233,32 +234,42 @@
     "door_angle_rad": -0.0,
     "latch_position_m": 0.08,
     "parcel_distances_m": [
-      0.596,
-      0.5978,
-      0.6049,
+      0.599,
+      0.5986,
+      0.604,
+      0.593,
+      0.5995,
+      0.6004,
+      0.6039,
+      0.5986,
       0.6012,
-      0.5977,
-      0.603,
-      0.5993,
-      0.6039,
-      0.6019,
-      0.6,
-      0.6027,
-      0.6039,
-      0.5999,
-      0.5996,
-      0.6031,
+      0.5981,
+      0.6013,
+      0.6004,
+      0.6002,
+      0.601,
       0.5998,
-      0.6006,
-      0.6015,
-      0.6054,
-      0.6057,
-      0.5998,
-      0.5976,
-      0.5983,
-      0.6023,
-      0.5962
+      0.6013,
+      0.5967,
+      0.5948,
+      0.5988,
+      0.6041,
+      0.5954,
+      0.6009,
+      0.5982,
+      0.5956,
+      0.5964
     ],
+    "side_distances_m": [
+      0.6011,
+      0.604,
+      0.5996,
+      0.6005,
+      0.6026
+    ],
+    "overhead_present": false,
+    "side_present": false,
+    "overhead_frozen": false,
     "door_accel_m_s2": [
       -0.0,
       0.001,
@@ -280,7 +291,7 @@
       10
     ],
     "endpoint_duplicate_packets": 1,
-    "endpoint_instance": "763d67da1be64c07b31d914882c93dd9",
+    "endpoint_instance": "26f359ef1c2b48f4b75ca4ef797f8b4d",
     "endpoint_dropped_acks": 0,
     "endpoint_storage_fault": false
   }

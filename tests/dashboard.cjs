@@ -262,6 +262,92 @@ w.renderStatus({
 checks.empty_history_visible = d.querySelector("#events .empty")?.textContent === "No events yet.";
 checks.sensor_array_does_not_count_invalid_or_hysteresis_band_as_entry =
   d.querySelectorAll(".sensor.hit").length === 1 && d.querySelectorAll(".sensor.invalid").length === 1;
+// Feed the two channels independently. The same box can be mechanically
+// locked while the controller cannot yet confirm its contents.
+const element = (id) => d.getElementById(id);
+const dualView = {
+  ...protectedStatus,
+  parcel: "present",
+  parcel_check: "agree",
+  parcel_distances_m: Array.from({ length: 25 }, (_, i) => (i === 0 || i === 12 ? 0.29 : 0.6)),
+  side_distances_m: [0.16, 0.6, 0.17, 0.6, 0.6],
+  overhead_present: true,
+  side_present: true,
+  overhead_frozen: false,
+  door_angle_rad: 0,
+  latch_position_m: 0.08,
+  motion_peak_m_s2: 9.81,
+};
+w.renderStatus(dualView);
+checks.independent_view_counts =
+  element("overhead-count").textContent === "2/25" &&
+  element("beam-count").textContent === "2/5" &&
+  d.querySelectorAll("#beams .hit").length === 2 &&
+  d.querySelectorAll("#measurements polyline").length === 30;
+checks.front_row_has_matching_beam_index =
+  d.querySelector(".sensor").style.gridRow === "5" && d.querySelector(".beam").style.gridRow === "5";
+const closedDoor = element("moving-door").innerHTML;
+w.renderStatus({
+  ...dualView,
+  time: s.time + 0.096,
+  door_angle_rad: 1.2,
+  latch_position_m: 0,
+  motion_peak_m_s2: 14.3,
+});
+checks.measured_joint_movement_changes_cutaway =
+  element("moving-door").innerHTML !== closedDoor &&
+  element("angle").textContent === "69°" &&
+  element("bolt").textContent === "0 mm";
+checks.motion_plot_tracks_recent_readings =
+  element("trace-path").getAttribute("d").includes("L") && element("motion").textContent === "14.3 m/s²";
+w.renderStatus({ ...dualView, time: s.time + 7 });
+checks.motion_plot_discards_old_readings = !element("trace-path").getAttribute("d").includes("L");
+d.querySelector('[data-action="freeze_overhead"]').click();
+checks.overhead_freeze_requests_fixture =
+  messages.at(-1).action === "sensor_fault" && messages.at(-1).mode === "frozen_overhead";
+const conflict = {
+  ...dualView,
+  parcel: "unknown",
+  parcel_check: "disagree",
+  phase: "FAULT",
+  fault: true,
+  secured: false,
+  fault_reason: "sensor",
+  door: "closed",
+  latch: "locked",
+  overhead_frozen: true,
+  overhead_present: false,
+  parcel_distances_m: Array(25).fill(0.6),
+};
+w.renderStatus(conflict);
+checks.conflict_reports_unknown_parcel_with_measured_bolt =
+  element("latch").textContent === "locked" &&
+  element("parcel").textContent === "Unknown" &&
+  element("headline").textContent === "Parcel sensors disagree." &&
+  element("unlock").disabled;
+checks.conflict_keeps_side_evidence_without_inventing_floor_extent =
+  element("parcel-surface").children.length === 0 &&
+  element("beam-count").textContent === "2/5" &&
+  element("overhead-count").textContent === "0/25";
+checks.frozen_sensor_recovery_instructions =
+  element("summary").textContent.includes("Restore sensor") &&
+  d.querySelector('[data-action="freeze_overhead"]').disabled;
+d.querySelector('[data-action="sensor_restore"]').click();
+checks.restore_sensor_releases_freeze = messages.at(-1).action === "sensor_restore";
+w.renderStatus({ ...dualView, parcel_check: "checking", parcel: "unknown", secured: false });
+checks.new_entry_waits_for_stable_confirmation =
+  element("unlock").disabled && element("scan-state").textContent === "CHECKING";
+w.renderStatus({ ...dualView, side_distances_m: [null, 0.6, 0.6, 0.6, 0.6], parcel_check: "unavailable" });
+checks.invalid_beam_not_reported_as_clear =
+  element("beam-count").textContent === "—" &&
+  element("unlock").disabled &&
+  d.querySelector(".beam.invalid").textContent === "N/A";
+w.renderStatus(dualView);
+checks.agreement_restores_parcel_and_entry =
+  !element("unlock").disabled &&
+  element("parcel-surface").children.length > 0 &&
+  element("scan-state").textContent === "MATCH";
+Object.assign(checks, require("./receipts.cjs")(html));
 const result = {
   passed: Object.values(checks).every(Boolean),
   method: "DOM integration with recorded Webots status and injected fault states",

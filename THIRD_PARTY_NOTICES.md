@@ -16,4 +16,4 @@ The dashboard test uses jsdom under the MIT license. The paper uses the IEEEtran
 
 ## Slides
 
-The final slides retain the earlier Slidesgo template, with artwork credited to Freepik and Flaticon on slide 21. The Webots images, Robot Window views and project footage come from this simulation.
+The final presentation uses images and footage from the Webots model and the Parcel Guard Robot Window. The earlier progress slides retain their original template credits.

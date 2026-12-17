@@ -1,5 +1,444 @@
 {
   "passed": true,
+  "parcel_evidence": {
+    "frozen_empty": {
+      "session": "640ff4a8c30d",
+      "time": 33.312,
+      "phase": "ACCESS",
+      "secured": false,
+      "fault": false,
+      "fault_reason": null,
+      "door": "open",
+      "latch": "unlocked",
+      "parcel": "empty",
+      "parcel_check": "agree",
+      "link": "online",
+      "grant": "courier",
+      "entry_paused_s": 0,
+      "access_remaining_s": 18.6,
+      "courier_code_used": true,
+      "owner_code_used": false,
+      "delivery_pending": false,
+      "pending": 0,
+      "storage": "saved",
+      "recovered": false,
+      "recovery_count": 0,
+      "sensor_detail": "",
+      "security": {
+        "enabled": false,
+        "lockdown": false,
+        "incident": "",
+        "owner_paused_s": 0,
+        "credentials": []
+      },
+      "events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        }
+      ],
+      "event_kinds": [
+        "access_granted"
+      ],
+      "all_events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        }
+      ],
+      "delivered_ids": [
+        1
+      ],
+      "pending_ids": [],
+      "latch_target": "unlocked",
+      "door_angle_rad": 1.179,
+      "latch_position_m": 0.0002,
+      "parcel_distances_m": [
+        0.5997,
+        0.5967,
+        0.5973,
+        0.6016,
+        0.6014,
+        0.5997,
+        0.5993,
+        0.6041,
+        0.5956,
+        0.6011,
+        0.6014,
+        0.6009,
+        0.5978,
+        0.6003,
+        0.6031,
+        0.6014,
+        0.5973,
+        0.5944,
+        0.6008,
+        0.6,
+        0.5989,
+        0.6008,
+        0.599,
+        0.6001,
+        0.5989
+      ],
+      "side_distances_m": [
+        0.5997,
+        0.6009,
+        0.5993,
+        0.6006,
+        0.6025
+      ],
+      "overhead_present": false,
+      "side_present": false,
+      "overhead_frozen": true,
+      "door_accel_m_s2": [
+        -0.04,
+        1.6,
+        9.81
+      ],
+      "last_access_result": true,
+      "malformed_commands": 0,
+      "motion_peak_m_s2": 9.810001267755647,
+      "endpoint_ids": [
+        1
+      ],
+      "endpoint_duplicate_packets": 4,
+      "endpoint_instance": "7dfecdb192324605a1eefb8073d26ba1",
+      "endpoint_dropped_acks": 4,
+      "endpoint_storage_fault": false
+    },
+    "hidden_parcel": {
+      "session": "640ff4a8c30d",
+      "time": 36.672,
+      "phase": "FAULT",
+      "secured": false,
+      "fault": true,
+      "fault_reason": "sensor",
+      "door": "closed",
+      "latch": "locked",
+      "parcel": "unknown",
+      "parcel_check": "disagree",
+      "link": "online",
+      "grant": "none",
+      "entry_paused_s": 0,
+      "access_remaining_s": 0,
+      "courier_code_used": true,
+      "owner_code_used": false,
+      "delivery_pending": false,
+      "pending": 1,
+      "storage": "saved",
+      "recovered": false,
+      "recovery_count": 0,
+      "sensor_detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors.",
+      "security": {
+        "enabled": false,
+        "lockdown": false,
+        "incident": "",
+        "owner_paused_s": 0,
+        "credentials": []
+      },
+      "events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 2,
+          "time": 35.264,
+          "kind": "sensor_fault",
+          "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 3,
+          "time": 36.64,
+          "kind": "access_denied",
+          "detail": "waiting for consistent parcel readings"
+        }
+      ],
+      "event_kinds": [
+        "access_granted",
+        "sensor_fault",
+        "access_denied"
+      ],
+      "all_events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 2,
+          "time": 35.264,
+          "kind": "sensor_fault",
+          "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 3,
+          "time": 36.64,
+          "kind": "access_denied",
+          "detail": "waiting for consistent parcel readings"
+        }
+      ],
+      "delivered_ids": [
+        1,
+        2
+      ],
+      "pending_ids": [
+        3
+      ],
+      "latch_target": "locked",
+      "door_angle_rad": 0.0,
+      "latch_position_m": 0.0787,
+      "parcel_distances_m": [
+        0.5997,
+        0.5967,
+        0.5973,
+        0.6016,
+        0.6014,
+        0.5997,
+        0.5993,
+        0.6041,
+        0.5956,
+        0.6011,
+        0.6014,
+        0.6009,
+        0.5978,
+        0.6003,
+        0.6031,
+        0.6014,
+        0.5973,
+        0.5944,
+        0.6008,
+        0.6,
+        0.5989,
+        0.6008,
+        0.599,
+        0.6001,
+        0.5989
+      ],
+      "side_distances_m": [
+        0.5988,
+        0.1641,
+        0.1641,
+        0.1653,
+        0.5949
+      ],
+      "overhead_present": false,
+      "side_present": true,
+      "overhead_frozen": true,
+      "door_accel_m_s2": [
+        0.001,
+        -0.003,
+        9.81
+      ],
+      "last_access_result": false,
+      "malformed_commands": 0,
+      "motion_peak_m_s2": 9.8100004495272,
+      "endpoint_ids": [
+        1,
+        2
+      ],
+      "endpoint_duplicate_packets": 4,
+      "endpoint_instance": "7dfecdb192324605a1eefb8073d26ba1",
+      "endpoint_dropped_acks": 4,
+      "endpoint_storage_fault": false
+    },
+    "restored": {
+      "session": "640ff4a8c30d",
+      "time": 36.96,
+      "phase": "SECURED",
+      "secured": true,
+      "fault": false,
+      "fault_reason": null,
+      "door": "closed",
+      "latch": "locked",
+      "parcel": "present",
+      "parcel_check": "agree",
+      "link": "online",
+      "grant": "none",
+      "entry_paused_s": 0,
+      "access_remaining_s": 0,
+      "courier_code_used": true,
+      "owner_code_used": false,
+      "delivery_pending": false,
+      "pending": 0,
+      "storage": "saved",
+      "recovered": false,
+      "recovery_count": 0,
+      "sensor_detail": "",
+      "security": {
+        "enabled": false,
+        "lockdown": false,
+        "incident": "",
+        "owner_paused_s": 0,
+        "credentials": []
+      },
+      "events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 2,
+          "time": 35.264,
+          "kind": "sensor_fault",
+          "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 3,
+          "time": 36.64,
+          "kind": "access_denied",
+          "detail": "waiting for consistent parcel readings"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 4,
+          "time": 36.896,
+          "kind": "sensor_recovered",
+          "detail": "stable device feedback restored"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 5,
+          "time": 36.896,
+          "kind": "tamper",
+          "detail": "unapproved parcel movement",
+          "sensor_time": 36.896,
+          "queue_latency_s": 0.0
+        }
+      ],
+      "event_kinds": [
+        "access_granted",
+        "sensor_fault",
+        "access_denied",
+        "sensor_recovered",
+        "tamper"
+      ],
+      "all_events": [
+        {
+          "session": "640ff4a8c30d",
+          "id": 1,
+          "time": 31.936,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 2,
+          "time": 35.264,
+          "kind": "sensor_fault",
+          "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 3,
+          "time": 36.64,
+          "kind": "access_denied",
+          "detail": "waiting for consistent parcel readings"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 4,
+          "time": 36.896,
+          "kind": "sensor_recovered",
+          "detail": "stable device feedback restored"
+        },
+        {
+          "session": "640ff4a8c30d",
+          "id": 5,
+          "time": 36.896,
+          "kind": "tamper",
+          "detail": "unapproved parcel movement",
+          "sensor_time": 36.896,
+          "queue_latency_s": 0.0
+        }
+      ],
+      "delivered_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pending_ids": [],
+      "latch_target": "locked",
+      "door_angle_rad": -0.0,
+      "latch_position_m": 0.08,
+      "parcel_distances_m": [
+        0.5992,
+        0.5949,
+        0.6018,
+        0.5994,
+        0.6037,
+        0.6006,
+        0.2882,
+        0.2814,
+        0.2891,
+        0.6048,
+        0.5968,
+        0.2838,
+        0.286,
+        0.2824,
+        0.6024,
+        0.6018,
+        0.286,
+        0.2849,
+        0.2848,
+        0.6053,
+        0.6027,
+        0.6012,
+        0.601,
+        0.5976,
+        0.6001
+      ],
+      "side_distances_m": [
+        0.5999,
+        0.1654,
+        0.1657,
+        0.1642,
+        0.5984
+      ],
+      "overhead_present": true,
+      "side_present": true,
+      "overhead_frozen": false,
+      "door_accel_m_s2": [
+        0.0,
+        0.001,
+        9.81
+      ],
+      "last_access_result": false,
+      "malformed_commands": 0,
+      "motion_peak_m_s2": 9.810000117296756,
+      "endpoint_ids": [
+        1,
+        2,
+        3
+      ],
+      "endpoint_duplicate_packets": 4,
+      "endpoint_instance": "7dfecdb192324605a1eefb8073d26ba1",
+      "endpoint_dropped_acks": 4,
+      "endpoint_storage_fault": false
+    }
+  },
   "checks": {
     "offline_restart": {
       "ten_impacts_recorded": true,
@@ -40,12 +479,23 @@
       "authorization_revoked": true,
       "access_code_stays_used": true,
       "measured_secure_recovery": true
+    },
+    "frozen_overhead": {
+      "unchanged_valid_overhead": true,
+      "independent_side_detection": true,
+      "unknown_occupancy": true,
+      "access_cancelled_and_denied": true,
+      "bolt_engaged_during_fault": true,
+      "no_delivery": true,
+      "stable_recovery": true,
+      "unverified_transfer_flagged": true,
+      "owner_collection_after_recovery": true
     }
   },
   "runner_error": null,
   "final_status": {
-    "session": "cdc293634bdd",
-    "time": 31.104,
+    "session": "640ff4a8c30d",
+    "time": 40.704,
     "phase": "SECURED",
     "secured": true,
     "fault": false,
@@ -53,11 +503,12 @@
     "door": "closed",
     "latch": "locked",
     "parcel": "empty",
+    "parcel_check": "agree",
     "link": "online",
     "grant": "none",
     "entry_paused_s": 0,
     "access_remaining_s": 0,
-    "courier_code_used": false,
+    "courier_code_used": true,
     "owner_code_used": true,
     "delivery_pending": false,
     "pending": 0,
@@ -74,93 +525,192 @@
     },
     "events": [
       {
-        "session": "cdc293634bdd",
+        "session": "640ff4a8c30d",
         "id": 1,
-        "time": 27.616,
+        "time": 31.936,
+        "kind": "access_granted",
+        "detail": "courier"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 2,
+        "time": 35.264,
+        "kind": "sensor_fault",
+        "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 3,
+        "time": 36.64,
+        "kind": "access_denied",
+        "detail": "waiting for consistent parcel readings"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 4,
+        "time": 36.896,
+        "kind": "sensor_recovered",
+        "detail": "stable device feedback restored"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 5,
+        "time": 36.896,
+        "kind": "tamper",
+        "detail": "unapproved parcel movement",
+        "sensor_time": 36.896,
+        "queue_latency_s": 0.0
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 6,
+        "time": 37.408,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "cdc293634bdd",
-        "id": 2,
-        "time": 29.76,
-        "kind": "tamper",
-        "detail": "severe impact detected",
-        "sensor_time": 29.76,
+        "session": "640ff4a8c30d",
+        "id": 7,
+        "time": 39.136,
+        "kind": "retrieval",
+        "detail": "parcel removed",
+        "sensor_time": 39.136,
         "queue_latency_s": 0.0
       }
     ],
     "event_kinds": [
       "access_granted",
-      "tamper"
+      "sensor_fault",
+      "access_denied",
+      "sensor_recovered",
+      "tamper",
+      "access_granted",
+      "retrieval"
     ],
     "all_events": [
       {
-        "session": "cdc293634bdd",
+        "session": "640ff4a8c30d",
         "id": 1,
-        "time": 27.616,
+        "time": 31.936,
+        "kind": "access_granted",
+        "detail": "courier"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 2,
+        "time": 35.264,
+        "kind": "sensor_fault",
+        "detail": "Overhead and side sensors disagree. Check the parcel and restore the sensors."
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 3,
+        "time": 36.64,
+        "kind": "access_denied",
+        "detail": "waiting for consistent parcel readings"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 4,
+        "time": 36.896,
+        "kind": "sensor_recovered",
+        "detail": "stable device feedback restored"
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 5,
+        "time": 36.896,
+        "kind": "tamper",
+        "detail": "unapproved parcel movement",
+        "sensor_time": 36.896,
+        "queue_latency_s": 0.0
+      },
+      {
+        "session": "640ff4a8c30d",
+        "id": 6,
+        "time": 37.408,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "cdc293634bdd",
-        "id": 2,
-        "time": 29.76,
-        "kind": "tamper",
-        "detail": "severe impact detected",
-        "sensor_time": 29.76,
+        "session": "640ff4a8c30d",
+        "id": 7,
+        "time": 39.136,
+        "kind": "retrieval",
+        "detail": "parcel removed",
+        "sensor_time": 39.136,
         "queue_latency_s": 0.0
       }
     ],
     "delivered_ids": [
       1,
-      2
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
     ],
     "pending_ids": [],
     "latch_target": "locked",
-    "door_angle_rad": 0.0001,
-    "latch_position_m": 0.0759,
+    "door_angle_rad": 0.0,
+    "latch_position_m": 0.0787,
     "parcel_distances_m": [
-      0.5936,
-      0.6011,
-      0.6044,
-      0.5996,
-      0.5998,
-      0.5996,
-      0.6011,
-      0.6003,
-      0.5957,
-      0.6042,
+      0.6004,
       0.6018,
+      0.6058,
       0.5979,
-      0.6018,
+      0.5996,
+      0.5997,
+      0.6,
+      0.598,
       0.5991,
-      0.5986,
-      0.5962,
-      0.6012,
-      0.6006,
-      0.6022,
+      0.6019,
+      0.6009,
+      0.5979,
       0.6007,
-      0.5971,
-      0.5943,
-      0.6008,
-      0.602,
-      0.5998
+      0.5961,
+      0.6013,
+      0.6011,
+      0.6011,
+      0.5993,
+      0.6002,
+      0.6039,
+      0.5981,
+      0.5998,
+      0.6052,
+      0.6003,
+      0.6027
     ],
+    "side_distances_m": [
+      0.5966,
+      0.5977,
+      0.5996,
+      0.6038,
+      0.595
+    ],
+    "overhead_present": false,
+    "side_present": false,
+    "overhead_frozen": false,
     "door_accel_m_s2": [
-      0.003,
-      -0.008,
+      0.001,
+      -0.003,
       9.81
     ],
     "last_access_result": true,
     "malformed_commands": 0,
-    "motion_peak_m_s2": 9.810000446785846,
+    "motion_peak_m_s2": 9.810000452029625,
     "endpoint_ids": [
       1,
-      2
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
     ],
     "endpoint_duplicate_packets": 4,
-    "endpoint_instance": "42236089e91e4ee2a42f4b4dbdda11d8",
+    "endpoint_instance": "7dfecdb192324605a1eefb8073d26ba1",
     "endpoint_dropped_acks": 4,
     "endpoint_storage_fault": false
   },

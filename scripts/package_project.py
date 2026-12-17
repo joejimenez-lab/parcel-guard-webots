@@ -12,7 +12,8 @@ BASE = 'Parcel Guard'
 EXTRAS = (
     'README.md', 'SUBMISSION.md', 'DESIGN.md', 'REQUIREMENTS.md', 'THIRD_PARTY_NOTICES.md',
     '.gitignore', '.gitattributes', 'scripts/check_submission.py', 'scripts/package_project.py',
-    'scripts/build_final_paper.py', 'docs/USER_GUIDE.md', 'docs/FINAL_PRESENTATION_GUIDE.md',
+    'scripts/build_final_paper.py', 'scripts/build_walkthrough.py',
+    'docs/USER_GUIDE.md', 'docs/FINAL_PRESENTATION_GUIDE.md',
     'docs/SOFTWARE_REQUIREMENTS.md', 'docs/parcel_guard_final.tex',
     'docs/proposal/Package Delivery Security Box - Written Proposal.pdf',
     'docs/assets/final-lockdown.png', 'docs/assets/recovery-preview.jpg',

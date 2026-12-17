@@ -25,6 +25,15 @@
       "same_policy_session": true,
       "second_delivery_confirmed": true
     },
+    "owner_receipts": {
+      "two_distinct_deliveries": true,
+      "measured_timestamps": true,
+      "collection_attached_to_first_only": true,
+      "received_by_endpoint": true,
+      "receipt_has_no_secrets": true,
+      "signed_out_denied": true,
+      "survived_restart": true
+    },
     "expiry": {
       "expired_code_denied": true
     },
@@ -52,9 +61,9 @@
   },
   "runner_error": null,
   "snapshots": {
-    "protected": {
-      "session": "847c7dfd27cd",
-      "time": 44.16,
+    "deliveries": {
+      "session": "0d80bb85656a",
+      "time": 12.96,
       "phase": "SECURED",
       "secured": true,
       "fault": false,
@@ -62,6 +71,502 @@
       "door": "closed",
       "latch": "locked",
       "parcel": "present",
+      "parcel_check": "agree",
+      "link": "online",
+      "grant": "none",
+      "entry_paused_s": 0,
+      "access_remaining_s": 0,
+      "courier_code_used": true,
+      "owner_code_used": true,
+      "delivery_pending": false,
+      "pending": 0,
+      "storage": "saved",
+      "recovered": false,
+      "recovery_count": 0,
+      "sensor_detail": "",
+      "security": {
+        "enabled": true,
+        "lockdown": false,
+        "incident": "",
+        "owner_paused_s": 0,
+        "credentials": [
+          {
+            "id": "efc7887271ee",
+            "role": "courier",
+            "expires": 301.792,
+            "used": false,
+            "revoked": true
+          },
+          {
+            "id": "94f8121478a7",
+            "role": "courier",
+            "expires": 302.304,
+            "used": true,
+            "revoked": false
+          },
+          {
+            "id": "67538a02a7f9",
+            "role": "owner",
+            "expires": 302.368,
+            "used": true,
+            "revoked": false
+          },
+          {
+            "id": "958575bf6345",
+            "role": "courier",
+            "expires": 309.536,
+            "used": true,
+            "revoked": false
+          }
+        ]
+      },
+      "events": [
+        {
+          "session": "0d80bb85656a",
+          "id": 9,
+          "time": 1.728,
+          "kind": "owner_action_denied",
+          "detail": "issue_code: denied"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 10,
+          "time": 1.792,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 11,
+          "time": 1.856,
+          "kind": "owner_action",
+          "detail": "revoke_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 12,
+          "time": 1.92,
+          "kind": "access_denied",
+          "detail": "code revoked"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 13,
+          "time": 2.304,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 14,
+          "time": 2.368,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 15,
+          "time": 2.432,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 16,
+          "time": 3.84,
+          "kind": "parcel_detected",
+          "detail": "parcel placed; awaiting closure and locking",
+          "sensor_time": 3.84,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 17,
+          "time": 5.504,
+          "kind": "delivery",
+          "detail": "parcel inside; door closed and bolt confirmed locked",
+          "sensor_time": 5.504,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 18,
+          "time": 5.792,
+          "kind": "access_denied",
+          "detail": "code already used"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 19,
+          "time": 6.176,
+          "kind": "access_granted",
+          "detail": "owner"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 20,
+          "time": 7.584,
+          "kind": "retrieval",
+          "detail": "parcel removed",
+          "sensor_time": 7.584,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 21,
+          "time": 9.536,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 22,
+          "time": 9.6,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 23,
+          "time": 11.04,
+          "kind": "parcel_detected",
+          "detail": "parcel placed; awaiting closure and locking",
+          "sensor_time": 11.04,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 24,
+          "time": 12.704,
+          "kind": "delivery",
+          "detail": "parcel inside; door closed and bolt confirmed locked",
+          "sensor_time": 12.704,
+          "queue_latency_s": 0.0
+        }
+      ],
+      "event_kinds": [
+        "sensor_fault",
+        "sensor_recovered",
+        "access_denied",
+        "access_denied",
+        "owner_action_denied",
+        "owner_action_denied",
+        "owner_action",
+        "owner_action",
+        "owner_action_denied",
+        "owner_action",
+        "owner_action",
+        "access_denied",
+        "owner_action",
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery",
+        "access_denied",
+        "access_granted",
+        "retrieval",
+        "owner_action",
+        "access_granted",
+        "parcel_detected",
+        "delivery"
+      ],
+      "all_events": [
+        {
+          "session": "0d80bb85656a",
+          "id": 1,
+          "time": 0.032,
+          "kind": "sensor_fault",
+          "detail": "device feedback unavailable or not yet stable"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 2,
+          "time": 0.096,
+          "kind": "sensor_recovered",
+          "detail": "stable device feedback restored"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 3,
+          "time": 0.704,
+          "kind": "access_denied",
+          "detail": "invalid code"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 4,
+          "time": 1.088,
+          "kind": "access_denied",
+          "detail": "invalid code"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 5,
+          "time": 1.472,
+          "kind": "owner_action_denied",
+          "detail": "owner_login: denied"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 6,
+          "time": 1.536,
+          "kind": "owner_action_denied",
+          "detail": "owner_login: denied"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 7,
+          "time": 1.6,
+          "kind": "owner_action",
+          "detail": "owner_login: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 8,
+          "time": 1.664,
+          "kind": "owner_action",
+          "detail": "owner_login: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 9,
+          "time": 1.728,
+          "kind": "owner_action_denied",
+          "detail": "issue_code: denied"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 10,
+          "time": 1.792,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 11,
+          "time": 1.856,
+          "kind": "owner_action",
+          "detail": "revoke_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 12,
+          "time": 1.92,
+          "kind": "access_denied",
+          "detail": "code revoked"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 13,
+          "time": 2.304,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 14,
+          "time": 2.368,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 15,
+          "time": 2.432,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 16,
+          "time": 3.84,
+          "kind": "parcel_detected",
+          "detail": "parcel placed; awaiting closure and locking",
+          "sensor_time": 3.84,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 17,
+          "time": 5.504,
+          "kind": "delivery",
+          "detail": "parcel inside; door closed and bolt confirmed locked",
+          "sensor_time": 5.504,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 18,
+          "time": 5.792,
+          "kind": "access_denied",
+          "detail": "code already used"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 19,
+          "time": 6.176,
+          "kind": "access_granted",
+          "detail": "owner"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 20,
+          "time": 7.584,
+          "kind": "retrieval",
+          "detail": "parcel removed",
+          "sensor_time": 7.584,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 21,
+          "time": 9.536,
+          "kind": "owner_action",
+          "detail": "issue_code: approved"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 22,
+          "time": 9.6,
+          "kind": "access_granted",
+          "detail": "courier"
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 23,
+          "time": 11.04,
+          "kind": "parcel_detected",
+          "detail": "parcel placed; awaiting closure and locking",
+          "sensor_time": 11.04,
+          "queue_latency_s": 0.0
+        },
+        {
+          "session": "0d80bb85656a",
+          "id": 24,
+          "time": 12.704,
+          "kind": "delivery",
+          "detail": "parcel inside; door closed and bolt confirmed locked",
+          "sensor_time": 12.704,
+          "queue_latency_s": 0.0
+        }
+      ],
+      "delivered_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "pending_ids": [],
+      "latch_target": "locked",
+      "door_angle_rad": 0.0,
+      "latch_position_m": 0.0798,
+      "parcel_distances_m": [
+        0.5963,
+        0.6001,
+        0.5979,
+        0.602,
+        0.6012,
+        0.5978,
+        0.2866,
+        0.2851,
+        0.2857,
+        0.5954,
+        0.5993,
+        0.2828,
+        0.2851,
+        0.2854,
+        0.6011,
+        0.6064,
+        0.2835,
+        0.283,
+        0.2841,
+        0.5997,
+        0.5981,
+        0.6074,
+        0.5961,
+        0.601,
+        0.5994
+      ],
+      "side_distances_m": [
+        0.6039,
+        0.1642,
+        0.1651,
+        0.1655,
+        0.6011
+      ],
+      "overhead_present": true,
+      "side_present": true,
+      "overhead_frozen": false,
+      "door_accel_m_s2": [
+        0.0,
+        -0.0,
+        9.81
+      ],
+      "last_access_result": true,
+      "malformed_commands": 0,
+      "motion_peak_m_s2": 9.810000248126272,
+      "endpoint_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "endpoint_duplicate_packets": 0,
+      "endpoint_instance": "e41cd5ea87a7420f8af791a02a8da359",
+      "endpoint_dropped_acks": 0,
+      "endpoint_storage_fault": false
+    },
+    "protected": {
+      "session": "0d80bb85656a",
+      "time": 44.256,
+      "phase": "SECURED",
+      "secured": true,
+      "fault": false,
+      "fault_reason": null,
+      "door": "closed",
+      "latch": "locked",
+      "parcel": "present",
+      "parcel_check": "agree",
       "link": "online",
       "grant": "none",
       "entry_paused_s": 0,
@@ -81,44 +586,44 @@
         "owner_paused_s": 0,
         "credentials": [
           {
-            "id": "85be31461c8f",
+            "id": "efc7887271ee",
             "role": "courier",
             "expires": 301.792,
             "used": false,
             "revoked": true
           },
           {
-            "id": "efb651a35662",
+            "id": "94f8121478a7",
             "role": "courier",
             "expires": 302.304,
             "used": true,
             "revoked": false
           },
           {
-            "id": "892a828aeb53",
+            "id": "67538a02a7f9",
             "role": "owner",
             "expires": 302.368,
             "used": true,
             "revoked": false
           },
           {
-            "id": "dba8d0ddc626",
+            "id": "958575bf6345",
             "role": "courier",
             "expires": 309.536,
             "used": true,
             "revoked": false
           },
           {
-            "id": "c78027ef5345",
+            "id": "091e5d4158b0",
             "role": "owner",
-            "expires": 42.992000000000004,
+            "expires": 43.088,
             "used": false,
             "revoked": false
           },
           {
-            "id": "53f003444e19",
+            "id": "22548d181d59",
             "role": "owner",
-            "expires": 344.16,
+            "expires": 344.256,
             "used": false,
             "revoked": false
           }
@@ -126,35 +631,35 @@
       },
       "events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 12,
           "time": 1.92,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 13,
           "time": 2.304,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 14,
           "time": 2.368,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 15,
           "time": 2.432,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 16,
           "time": 3.84,
           "kind": "parcel_detected",
@@ -163,7 +668,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 17,
           "time": 5.504,
           "kind": "delivery",
@@ -172,21 +677,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 18,
           "time": 5.792,
           "kind": "access_denied",
           "detail": "code already used"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 19,
           "time": 6.176,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 20,
           "time": 7.584,
           "kind": "retrieval",
@@ -195,21 +700,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 21,
           "time": 9.536,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 22,
           "time": 9.6,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 23,
           "time": 11.04,
           "kind": "parcel_detected",
@@ -218,7 +723,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 24,
           "time": 12.704,
           "kind": "delivery",
@@ -227,23 +732,23 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         }
@@ -279,112 +784,112 @@
       ],
       "all_events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 1,
           "time": 0.032,
           "kind": "sensor_fault",
           "detail": "device feedback unavailable or not yet stable"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 2,
           "time": 0.096,
           "kind": "sensor_recovered",
           "detail": "stable device feedback restored"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 3,
           "time": 0.704,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 4,
           "time": 1.088,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 5,
           "time": 1.472,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 6,
           "time": 1.536,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 7,
           "time": 1.6,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 8,
           "time": 1.664,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 9,
           "time": 1.728,
           "kind": "owner_action_denied",
           "detail": "issue_code: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 10,
           "time": 1.792,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 11,
           "time": 1.856,
           "kind": "owner_action",
           "detail": "revoke_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 12,
           "time": 1.92,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 13,
           "time": 2.304,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 14,
           "time": 2.368,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 15,
           "time": 2.432,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 16,
           "time": 3.84,
           "kind": "parcel_detected",
@@ -393,7 +898,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 17,
           "time": 5.504,
           "kind": "delivery",
@@ -402,21 +907,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 18,
           "time": 5.792,
           "kind": "access_denied",
           "detail": "code already used"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 19,
           "time": 6.176,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 20,
           "time": 7.584,
           "kind": "retrieval",
@@ -425,21 +930,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 21,
           "time": 9.536,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 22,
           "time": 9.6,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 23,
           "time": 11.04,
           "kind": "parcel_detected",
@@ -448,7 +953,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 24,
           "time": 12.704,
           "kind": "delivery",
@@ -457,23 +962,23 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         }
@@ -510,38 +1015,48 @@
         27
       ],
       "latch_target": "locked",
-      "door_angle_rad": 0.0,
+      "door_angle_rad": -0.0,
       "latch_position_m": 0.08,
       "parcel_distances_m": [
-        0.5962,
-        0.6002,
-        0.5961,
-        0.6033,
-        0.6064,
-        0.608,
-        0.2855,
-        0.2843,
-        0.282,
-        0.5985,
-        0.5982,
-        0.2884,
-        0.2842,
-        0.2851,
-        0.6051,
+        0.6018,
+        0.6017,
+        0.5976,
+        0.5978,
+        0.6057,
         0.5983,
-        0.2846,
-        0.2847,
-        0.2839,
-        0.5998,
-        0.5998,
-        0.5934,
-        0.599,
-        0.5962,
-        0.6
+        0.2844,
+        0.2842,
+        0.2833,
+        0.601,
+        0.6038,
+        0.2834,
+        0.2853,
+        0.2851,
+        0.5995,
+        0.602,
+        0.2851,
+        0.2889,
+        0.2828,
+        0.6039,
+        0.6047,
+        0.5986,
+        0.5986,
+        0.5986,
+        0.6044
       ],
+      "side_distances_m": [
+        0.598,
+        0.1649,
+        0.1654,
+        0.1649,
+        0.5944
+      ],
+      "overhead_present": true,
+      "side_present": true,
+      "overhead_frozen": false,
       "door_accel_m_s2": [
         -0.0,
-        -0.001,
+        0.001,
         9.81
       ],
       "last_access_result": false,
@@ -576,13 +1091,13 @@
         26
       ],
       "endpoint_duplicate_packets": 0,
-      "endpoint_instance": "eab7eeb7c85f460085f532f533c034c2",
+      "endpoint_instance": "e41cd5ea87a7420f8af791a02a8da359",
       "endpoint_dropped_acks": 0,
       "endpoint_storage_fault": false
     },
     "lockdown": {
-      "session": "847c7dfd27cd",
-      "time": 44.352,
+      "session": "0d80bb85656a",
+      "time": 44.448,
       "phase": "LOCKDOWN",
       "secured": true,
       "fault": false,
@@ -590,6 +1105,7 @@
       "door": "closed",
       "latch": "locked",
       "parcel": "present",
+      "parcel_check": "agree",
       "link": "online",
       "grant": "none",
       "entry_paused_s": 0,
@@ -609,44 +1125,44 @@
         "owner_paused_s": 0,
         "credentials": [
           {
-            "id": "85be31461c8f",
+            "id": "efc7887271ee",
             "role": "courier",
             "expires": 301.792,
             "used": false,
             "revoked": true
           },
           {
-            "id": "efb651a35662",
+            "id": "94f8121478a7",
             "role": "courier",
             "expires": 302.304,
             "used": true,
             "revoked": true
           },
           {
-            "id": "892a828aeb53",
+            "id": "67538a02a7f9",
             "role": "owner",
             "expires": 302.368,
             "used": true,
             "revoked": true
           },
           {
-            "id": "dba8d0ddc626",
+            "id": "958575bf6345",
             "role": "courier",
             "expires": 309.536,
             "used": true,
             "revoked": true
           },
           {
-            "id": "c78027ef5345",
+            "id": "091e5d4158b0",
             "role": "owner",
-            "expires": 42.992000000000004,
+            "expires": 43.088,
             "used": false,
             "revoked": true
           },
           {
-            "id": "53f003444e19",
+            "id": "22548d181d59",
             "role": "owner",
-            "expires": 344.16,
+            "expires": 344.256,
             "used": false,
             "revoked": true
           }
@@ -654,28 +1170,28 @@
       },
       "events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 13,
           "time": 2.304,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 14,
           "time": 2.368,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 15,
           "time": 2.432,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 16,
           "time": 3.84,
           "kind": "parcel_detected",
@@ -684,7 +1200,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 17,
           "time": 5.504,
           "kind": "delivery",
@@ -693,21 +1209,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 18,
           "time": 5.792,
           "kind": "access_denied",
           "detail": "code already used"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 19,
           "time": 6.176,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 20,
           "time": 7.584,
           "kind": "retrieval",
@@ -716,21 +1232,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 21,
           "time": 9.536,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 22,
           "time": 9.6,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 23,
           "time": 11.04,
           "kind": "parcel_detected",
@@ -739,7 +1255,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 24,
           "time": 12.704,
           "kind": "delivery",
@@ -748,33 +1264,33 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 28,
-          "time": 44.32,
+          "time": 44.416,
           "kind": "tamper",
           "detail": "impact detected",
-          "sensor_time": 44.32,
+          "sensor_time": 44.416,
           "queue_latency_s": 0.0
         }
       ],
@@ -810,112 +1326,112 @@
       ],
       "all_events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 1,
           "time": 0.032,
           "kind": "sensor_fault",
           "detail": "device feedback unavailable or not yet stable"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 2,
           "time": 0.096,
           "kind": "sensor_recovered",
           "detail": "stable device feedback restored"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 3,
           "time": 0.704,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 4,
           "time": 1.088,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 5,
           "time": 1.472,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 6,
           "time": 1.536,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 7,
           "time": 1.6,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 8,
           "time": 1.664,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 9,
           "time": 1.728,
           "kind": "owner_action_denied",
           "detail": "issue_code: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 10,
           "time": 1.792,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 11,
           "time": 1.856,
           "kind": "owner_action",
           "detail": "revoke_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 12,
           "time": 1.92,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 13,
           "time": 2.304,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 14,
           "time": 2.368,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 15,
           "time": 2.432,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 16,
           "time": 3.84,
           "kind": "parcel_detected",
@@ -924,7 +1440,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 17,
           "time": 5.504,
           "kind": "delivery",
@@ -933,21 +1449,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 18,
           "time": 5.792,
           "kind": "access_denied",
           "detail": "code already used"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 19,
           "time": 6.176,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 20,
           "time": 7.584,
           "kind": "retrieval",
@@ -956,21 +1472,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 21,
           "time": 9.536,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 22,
           "time": 9.6,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 23,
           "time": 11.04,
           "kind": "parcel_detected",
@@ -979,7 +1495,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 24,
           "time": 12.704,
           "kind": "delivery",
@@ -988,33 +1504,33 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 28,
-          "time": 44.32,
+          "time": 44.416,
           "kind": "tamper",
           "detail": "impact detected",
-          "sensor_time": 44.32,
+          "sensor_time": 44.416,
           "queue_latency_s": 0.0
         }
       ],
@@ -1054,32 +1570,42 @@
       "door_angle_rad": 0.0146,
       "latch_position_m": 0.0801,
       "parcel_distances_m": [
-        0.6037,
-        0.601,
-        0.6032,
-        0.602,
-        0.6029,
         0.6018,
-        0.2859,
-        0.2841,
+        0.6016,
+        0.6001,
+        0.6001,
+        0.5949,
+        0.6019,
         0.2866,
-        0.6031,
-        0.6026,
-        0.2856,
-        0.2837,
-        0.2877,
-        0.5988,
-        0.5988,
+        0.2873,
+        0.2875,
+        0.5969,
+        0.6015,
+        0.2851,
+        0.2839,
+        0.2848,
+        0.5993,
+        0.5991,
+        0.2851,
+        0.2855,
         0.2844,
-        0.2831,
-        0.2842,
+        0.5935,
+        0.5966,
+        0.6026,
+        0.604,
         0.6023,
-        0.598,
-        0.5986,
-        0.5991,
-        0.5991,
-        0.5997
+        0.5951
       ],
+      "side_distances_m": [
+        0.5944,
+        0.1653,
+        0.1653,
+        0.1644,
+        0.6031
+      ],
+      "overhead_present": true,
+      "side_present": true,
+      "overhead_frozen": false,
       "door_accel_m_s2": [
         -0.039,
         -1.101,
@@ -1087,7 +1613,7 @@
       ],
       "last_access_result": false,
       "malformed_commands": 0,
-      "motion_peak_m_s2": 14.30439921420278,
+      "motion_peak_m_s2": 14.30647162059739,
       "endpoint_ids": [
         1,
         2,
@@ -1114,16 +1640,17 @@
         23,
         24,
         25,
-        26
+        26,
+        27
       ],
       "endpoint_duplicate_packets": 0,
-      "endpoint_instance": "eab7eeb7c85f460085f532f533c034c2",
+      "endpoint_instance": "e41cd5ea87a7420f8af791a02a8da359",
       "endpoint_dropped_acks": 0,
       "endpoint_storage_fault": false
     },
     "recovered": {
-      "session": "847c7dfd27cd",
-      "time": 49.664,
+      "session": "0d80bb85656a",
+      "time": 49.92,
       "phase": "SECURED",
       "secured": true,
       "fault": false,
@@ -1131,6 +1658,7 @@
       "door": "closed",
       "latch": "locked",
       "parcel": "empty",
+      "parcel_check": "agree",
       "link": "online",
       "grant": "none",
       "entry_paused_s": 0,
@@ -1150,51 +1678,51 @@
         "owner_paused_s": 0,
         "credentials": [
           {
-            "id": "85be31461c8f",
+            "id": "efc7887271ee",
             "role": "courier",
             "expires": 301.792,
             "used": false,
             "revoked": true
           },
           {
-            "id": "efb651a35662",
+            "id": "94f8121478a7",
             "role": "courier",
             "expires": 302.304,
             "used": true,
             "revoked": true
           },
           {
-            "id": "892a828aeb53",
+            "id": "67538a02a7f9",
             "role": "owner",
             "expires": 302.368,
             "used": true,
             "revoked": true
           },
           {
-            "id": "dba8d0ddc626",
+            "id": "958575bf6345",
             "role": "courier",
             "expires": 309.536,
             "used": true,
             "revoked": true
           },
           {
-            "id": "c78027ef5345",
+            "id": "091e5d4158b0",
             "role": "owner",
-            "expires": 42.992000000000004,
+            "expires": 43.088,
             "used": false,
             "revoked": true
           },
           {
-            "id": "53f003444e19",
+            "id": "22548d181d59",
             "role": "owner",
-            "expires": 344.16,
+            "expires": 344.256,
             "used": false,
             "revoked": true
           },
           {
-            "id": "18ea4ae30258",
+            "id": "52fec24b9e63",
             "role": "owner",
-            "expires": 346.4,
+            "expires": 346.624,
             "used": true,
             "revoked": false
           }
@@ -1202,119 +1730,119 @@
       },
       "events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 28,
-          "time": 44.32,
+          "time": 44.416,
           "kind": "tamper",
           "detail": "impact detected",
-          "sensor_time": 44.32,
+          "sensor_time": 44.416,
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 29,
-          "time": 44.448,
+          "time": 44.544,
           "kind": "owner_action_denied",
           "detail": "clear_lockdown: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 30,
-          "time": 44.512,
+          "time": 44.672,
           "kind": "access_denied",
           "detail": "security lockdown; owner verification required"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 31,
-          "time": 44.896,
+          "time": 45.056,
           "kind": "reset_denied",
           "detail": "security mode uses owner-issued codes; reset cannot clear lockdown or credentials"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 32,
-          "time": 45.344,
+          "time": 45.504,
           "kind": "controller_recovered",
           "detail": "saved queue and access state restored; active access cancelled"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 33,
-          "time": 45.376,
+          "time": 45.536,
           "kind": "sensor_fault",
           "detail": "device feedback unavailable or not yet stable"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 34,
-          "time": 45.44,
+          "time": 45.6,
           "kind": "sensor_recovered",
           "detail": "stable device feedback restored"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 35,
-          "time": 45.6,
+          "time": 45.76,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 36,
-          "time": 45.664,
+          "time": 45.824,
           "kind": "owner_action",
           "detail": "clear_lockdown: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 37,
-          "time": 46.016,
+          "time": 46.24,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 38,
-          "time": 46.4,
+          "time": 46.624,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 39,
-          "time": 46.464,
+          "time": 46.688,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 40,
-          "time": 47.84,
+          "time": 48.096,
           "kind": "retrieval",
           "detail": "parcel removed",
-          "sensor_time": 47.84,
+          "sensor_time": 48.096,
           "queue_latency_s": 0.0
         }
       ],
@@ -1362,112 +1890,112 @@
       ],
       "all_events": [
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 1,
           "time": 0.032,
           "kind": "sensor_fault",
           "detail": "device feedback unavailable or not yet stable"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 2,
           "time": 0.096,
           "kind": "sensor_recovered",
           "detail": "stable device feedback restored"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 3,
           "time": 0.704,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 4,
           "time": 1.088,
           "kind": "access_denied",
           "detail": "invalid code"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 5,
           "time": 1.472,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 6,
           "time": 1.536,
           "kind": "owner_action_denied",
           "detail": "owner_login: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 7,
           "time": 1.6,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 8,
           "time": 1.664,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 9,
           "time": 1.728,
           "kind": "owner_action_denied",
           "detail": "issue_code: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 10,
           "time": 1.792,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 11,
           "time": 1.856,
           "kind": "owner_action",
           "detail": "revoke_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 12,
           "time": 1.92,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 13,
           "time": 2.304,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 14,
           "time": 2.368,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 15,
           "time": 2.432,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 16,
           "time": 3.84,
           "kind": "parcel_detected",
@@ -1476,7 +2004,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 17,
           "time": 5.504,
           "kind": "delivery",
@@ -1485,21 +2013,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 18,
           "time": 5.792,
           "kind": "access_denied",
           "detail": "code already used"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 19,
           "time": 6.176,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 20,
           "time": 7.584,
           "kind": "retrieval",
@@ -1508,21 +2036,21 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 21,
           "time": 9.536,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 22,
           "time": 9.6,
           "kind": "access_granted",
           "detail": "courier"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 23,
           "time": 11.04,
           "kind": "parcel_detected",
@@ -1531,7 +2059,7 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 24,
           "time": 12.704,
           "kind": "delivery",
@@ -1540,119 +2068,119 @@
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 25,
-          "time": 12.992,
+          "time": 13.088,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 26,
-          "time": 43.776,
+          "time": 43.872,
           "kind": "access_denied",
           "detail": "code expired"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 27,
-          "time": 44.16,
+          "time": 44.256,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 28,
-          "time": 44.32,
+          "time": 44.416,
           "kind": "tamper",
           "detail": "impact detected",
-          "sensor_time": 44.32,
+          "sensor_time": 44.416,
           "queue_latency_s": 0.0
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 29,
-          "time": 44.448,
+          "time": 44.544,
           "kind": "owner_action_denied",
           "detail": "clear_lockdown: denied"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 30,
-          "time": 44.512,
+          "time": 44.672,
           "kind": "access_denied",
           "detail": "security lockdown; owner verification required"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 31,
-          "time": 44.896,
+          "time": 45.056,
           "kind": "reset_denied",
           "detail": "security mode uses owner-issued codes; reset cannot clear lockdown or credentials"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 32,
-          "time": 45.344,
+          "time": 45.504,
           "kind": "controller_recovered",
           "detail": "saved queue and access state restored; active access cancelled"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 33,
-          "time": 45.376,
+          "time": 45.536,
           "kind": "sensor_fault",
           "detail": "device feedback unavailable or not yet stable"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 34,
-          "time": 45.44,
+          "time": 45.6,
           "kind": "sensor_recovered",
           "detail": "stable device feedback restored"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 35,
-          "time": 45.6,
+          "time": 45.76,
           "kind": "owner_action",
           "detail": "owner_login: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 36,
-          "time": 45.664,
+          "time": 45.824,
           "kind": "owner_action",
           "detail": "clear_lockdown: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 37,
-          "time": 46.016,
+          "time": 46.24,
           "kind": "access_denied",
           "detail": "code revoked"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 38,
-          "time": 46.4,
+          "time": 46.624,
           "kind": "owner_action",
           "detail": "issue_code: approved"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 39,
-          "time": 46.464,
+          "time": 46.688,
           "kind": "access_granted",
           "detail": "owner"
         },
         {
-          "session": "847c7dfd27cd",
+          "session": "0d80bb85656a",
           "id": 40,
-          "time": 47.84,
+          "time": 48.096,
           "kind": "retrieval",
           "detail": "parcel removed",
-          "sensor_time": 47.84,
+          "sensor_time": 48.096,
           "queue_latency_s": 0.0
         }
       ],
@@ -1703,32 +2231,42 @@
       "door_angle_rad": 0.0,
       "latch_position_m": 0.0794,
       "parcel_distances_m": [
-        0.594,
-        0.5991,
-        0.5985,
-        0.5943,
-        0.5971,
-        0.595,
-        0.591,
-        0.5999,
-        0.5999,
-        0.6,
-        0.6017,
-        0.5994,
-        0.5996,
-        0.604,
-        0.6025,
-        0.5946,
-        0.5923,
-        0.601,
-        0.6007,
-        0.5942,
-        0.6056,
         0.5974,
-        0.5986,
-        0.6009,
-        0.6009
+        0.6039,
+        0.6015,
+        0.6014,
+        0.6041,
+        0.5982,
+        0.59,
+        0.5967,
+        0.5983,
+        0.6033,
+        0.6001,
+        0.5999,
+        0.5987,
+        0.599,
+        0.5989,
+        0.6003,
+        0.5938,
+        0.5999,
+        0.5999,
+        0.597,
+        0.5993,
+        0.6017,
+        0.6032,
+        0.6005,
+        0.6007
       ],
+      "side_distances_m": [
+        0.6023,
+        0.6043,
+        0.6075,
+        0.6001,
+        0.6064
+      ],
+      "overhead_present": false,
+      "side_present": false,
+      "overhead_frozen": false,
       "door_accel_m_s2": [
         0.001,
         -0.001,
@@ -1736,7 +2274,7 @@
       ],
       "last_access_result": true,
       "malformed_commands": 0,
-      "motion_peak_m_s2": 9.810000385826921,
+      "motion_peak_m_s2": 9.810000385904802,
       "endpoint_ids": [
         1,
         2,
@@ -1780,14 +2318,34 @@
         40
       ],
       "endpoint_duplicate_packets": 0,
-      "endpoint_instance": "eab7eeb7c85f460085f532f533c034c2",
+      "endpoint_instance": "e41cd5ea87a7420f8af791a02a8da359",
       "endpoint_dropped_acks": 0,
       "endpoint_storage_fault": false
     }
   },
+  "owner_receipts": [
+    {
+      "session": "0d80bb85656a",
+      "event_id": 24,
+      "detected_s": 11.04,
+      "secured_s": 12.704,
+      "collected_s": null,
+      "tracking_ended": null,
+      "acknowledged": true
+    },
+    {
+      "session": "0d80bb85656a",
+      "event_id": 17,
+      "detected_s": 3.84,
+      "secured_s": 5.504,
+      "collected_s": 7.584,
+      "tracking_ended": null,
+      "acknowledged": true
+    }
+  ],
   "final_status": {
-    "session": "847c7dfd27cd",
-    "time": 49.664,
+    "session": "0d80bb85656a",
+    "time": 49.92,
     "phase": "SECURED",
     "secured": true,
     "fault": false,
@@ -1795,6 +2353,7 @@
     "door": "closed",
     "latch": "locked",
     "parcel": "empty",
+    "parcel_check": "agree",
     "link": "online",
     "grant": "none",
     "entry_paused_s": 0,
@@ -1814,51 +2373,51 @@
       "owner_paused_s": 0,
       "credentials": [
         {
-          "id": "85be31461c8f",
+          "id": "efc7887271ee",
           "role": "courier",
           "expires": 301.792,
           "used": false,
           "revoked": true
         },
         {
-          "id": "efb651a35662",
+          "id": "94f8121478a7",
           "role": "courier",
           "expires": 302.304,
           "used": true,
           "revoked": true
         },
         {
-          "id": "892a828aeb53",
+          "id": "67538a02a7f9",
           "role": "owner",
           "expires": 302.368,
           "used": true,
           "revoked": true
         },
         {
-          "id": "dba8d0ddc626",
+          "id": "958575bf6345",
           "role": "courier",
           "expires": 309.536,
           "used": true,
           "revoked": true
         },
         {
-          "id": "c78027ef5345",
+          "id": "091e5d4158b0",
           "role": "owner",
-          "expires": 42.992000000000004,
+          "expires": 43.088,
           "used": false,
           "revoked": true
         },
         {
-          "id": "53f003444e19",
+          "id": "22548d181d59",
           "role": "owner",
-          "expires": 344.16,
+          "expires": 344.256,
           "used": false,
           "revoked": true
         },
         {
-          "id": "18ea4ae30258",
+          "id": "52fec24b9e63",
           "role": "owner",
-          "expires": 346.4,
+          "expires": 346.624,
           "used": true,
           "revoked": false
         }
@@ -1866,119 +2425,119 @@
     },
     "events": [
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 25,
-        "time": 12.992,
+        "time": 13.088,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 26,
-        "time": 43.776,
+        "time": 43.872,
         "kind": "access_denied",
         "detail": "code expired"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 27,
-        "time": 44.16,
+        "time": 44.256,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 28,
-        "time": 44.32,
+        "time": 44.416,
         "kind": "tamper",
         "detail": "impact detected",
-        "sensor_time": 44.32,
+        "sensor_time": 44.416,
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 29,
-        "time": 44.448,
+        "time": 44.544,
         "kind": "owner_action_denied",
         "detail": "clear_lockdown: denied"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 30,
-        "time": 44.512,
+        "time": 44.672,
         "kind": "access_denied",
         "detail": "security lockdown; owner verification required"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 31,
-        "time": 44.896,
+        "time": 45.056,
         "kind": "reset_denied",
         "detail": "security mode uses owner-issued codes; reset cannot clear lockdown or credentials"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 32,
-        "time": 45.344,
+        "time": 45.504,
         "kind": "controller_recovered",
         "detail": "saved queue and access state restored; active access cancelled"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 33,
-        "time": 45.376,
+        "time": 45.536,
         "kind": "sensor_fault",
         "detail": "device feedback unavailable or not yet stable"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 34,
-        "time": 45.44,
+        "time": 45.6,
         "kind": "sensor_recovered",
         "detail": "stable device feedback restored"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 35,
-        "time": 45.6,
+        "time": 45.76,
         "kind": "owner_action",
         "detail": "owner_login: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 36,
-        "time": 45.664,
+        "time": 45.824,
         "kind": "owner_action",
         "detail": "clear_lockdown: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 37,
-        "time": 46.016,
+        "time": 46.24,
         "kind": "access_denied",
         "detail": "code revoked"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 38,
-        "time": 46.4,
+        "time": 46.624,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 39,
-        "time": 46.464,
+        "time": 46.688,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 40,
-        "time": 47.84,
+        "time": 48.096,
         "kind": "retrieval",
         "detail": "parcel removed",
-        "sensor_time": 47.84,
+        "sensor_time": 48.096,
         "queue_latency_s": 0.0
       }
     ],
@@ -2026,112 +2585,112 @@
     ],
     "all_events": [
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 1,
         "time": 0.032,
         "kind": "sensor_fault",
         "detail": "device feedback unavailable or not yet stable"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 2,
         "time": 0.096,
         "kind": "sensor_recovered",
         "detail": "stable device feedback restored"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 3,
         "time": 0.704,
         "kind": "access_denied",
         "detail": "invalid code"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 4,
         "time": 1.088,
         "kind": "access_denied",
         "detail": "invalid code"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 5,
         "time": 1.472,
         "kind": "owner_action_denied",
         "detail": "owner_login: denied"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 6,
         "time": 1.536,
         "kind": "owner_action_denied",
         "detail": "owner_login: denied"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 7,
         "time": 1.6,
         "kind": "owner_action",
         "detail": "owner_login: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 8,
         "time": 1.664,
         "kind": "owner_action",
         "detail": "owner_login: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 9,
         "time": 1.728,
         "kind": "owner_action_denied",
         "detail": "issue_code: denied"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 10,
         "time": 1.792,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 11,
         "time": 1.856,
         "kind": "owner_action",
         "detail": "revoke_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 12,
         "time": 1.92,
         "kind": "access_denied",
         "detail": "code revoked"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 13,
         "time": 2.304,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 14,
         "time": 2.368,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 15,
         "time": 2.432,
         "kind": "access_granted",
         "detail": "courier"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 16,
         "time": 3.84,
         "kind": "parcel_detected",
@@ -2140,7 +2699,7 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 17,
         "time": 5.504,
         "kind": "delivery",
@@ -2149,21 +2708,21 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 18,
         "time": 5.792,
         "kind": "access_denied",
         "detail": "code already used"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 19,
         "time": 6.176,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 20,
         "time": 7.584,
         "kind": "retrieval",
@@ -2172,21 +2731,21 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 21,
         "time": 9.536,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 22,
         "time": 9.6,
         "kind": "access_granted",
         "detail": "courier"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 23,
         "time": 11.04,
         "kind": "parcel_detected",
@@ -2195,7 +2754,7 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 24,
         "time": 12.704,
         "kind": "delivery",
@@ -2204,119 +2763,119 @@
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 25,
-        "time": 12.992,
+        "time": 13.088,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 26,
-        "time": 43.776,
+        "time": 43.872,
         "kind": "access_denied",
         "detail": "code expired"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 27,
-        "time": 44.16,
+        "time": 44.256,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 28,
-        "time": 44.32,
+        "time": 44.416,
         "kind": "tamper",
         "detail": "impact detected",
-        "sensor_time": 44.32,
+        "sensor_time": 44.416,
         "queue_latency_s": 0.0
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 29,
-        "time": 44.448,
+        "time": 44.544,
         "kind": "owner_action_denied",
         "detail": "clear_lockdown: denied"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 30,
-        "time": 44.512,
+        "time": 44.672,
         "kind": "access_denied",
         "detail": "security lockdown; owner verification required"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 31,
-        "time": 44.896,
+        "time": 45.056,
         "kind": "reset_denied",
         "detail": "security mode uses owner-issued codes; reset cannot clear lockdown or credentials"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 32,
-        "time": 45.344,
+        "time": 45.504,
         "kind": "controller_recovered",
         "detail": "saved queue and access state restored; active access cancelled"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 33,
-        "time": 45.376,
+        "time": 45.536,
         "kind": "sensor_fault",
         "detail": "device feedback unavailable or not yet stable"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 34,
-        "time": 45.44,
+        "time": 45.6,
         "kind": "sensor_recovered",
         "detail": "stable device feedback restored"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 35,
-        "time": 45.6,
+        "time": 45.76,
         "kind": "owner_action",
         "detail": "owner_login: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 36,
-        "time": 45.664,
+        "time": 45.824,
         "kind": "owner_action",
         "detail": "clear_lockdown: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 37,
-        "time": 46.016,
+        "time": 46.24,
         "kind": "access_denied",
         "detail": "code revoked"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 38,
-        "time": 46.4,
+        "time": 46.624,
         "kind": "owner_action",
         "detail": "issue_code: approved"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 39,
-        "time": 46.464,
+        "time": 46.688,
         "kind": "access_granted",
         "detail": "owner"
       },
       {
-        "session": "847c7dfd27cd",
+        "session": "0d80bb85656a",
         "id": 40,
-        "time": 47.84,
+        "time": 48.096,
         "kind": "retrieval",
         "detail": "parcel removed",
-        "sensor_time": 47.84,
+        "sensor_time": 48.096,
         "queue_latency_s": 0.0
       }
     ],
@@ -2367,32 +2926,42 @@
     "door_angle_rad": 0.0,
     "latch_position_m": 0.0794,
     "parcel_distances_m": [
-      0.594,
-      0.5991,
-      0.5985,
-      0.5943,
-      0.5971,
-      0.595,
-      0.591,
-      0.5999,
-      0.5999,
-      0.6,
-      0.6017,
-      0.5994,
-      0.5996,
-      0.604,
-      0.6025,
-      0.5946,
-      0.5923,
-      0.601,
-      0.6007,
-      0.5942,
-      0.6056,
       0.5974,
-      0.5986,
-      0.6009,
-      0.6009
+      0.6039,
+      0.6015,
+      0.6014,
+      0.6041,
+      0.5982,
+      0.59,
+      0.5967,
+      0.5983,
+      0.6033,
+      0.6001,
+      0.5999,
+      0.5987,
+      0.599,
+      0.5989,
+      0.6003,
+      0.5938,
+      0.5999,
+      0.5999,
+      0.597,
+      0.5993,
+      0.6017,
+      0.6032,
+      0.6005,
+      0.6007
     ],
+    "side_distances_m": [
+      0.6023,
+      0.6043,
+      0.6075,
+      0.6001,
+      0.6064
+    ],
+    "overhead_present": false,
+    "side_present": false,
+    "overhead_frozen": false,
     "door_accel_m_s2": [
       0.001,
       -0.001,
@@ -2400,7 +2969,7 @@
     ],
     "last_access_result": true,
     "malformed_commands": 0,
-    "motion_peak_m_s2": 9.810000385826921,
+    "motion_peak_m_s2": 9.810000385904802,
     "endpoint_ids": [
       1,
       2,
@@ -2444,7 +3013,7 @@
       40
     ],
     "endpoint_duplicate_packets": 0,
-    "endpoint_instance": "eab7eeb7c85f460085f532f533c034c2",
+    "endpoint_instance": "e41cd5ea87a7420f8af791a02a8da359",
     "endpoint_dropped_acks": 0,
     "endpoint_storage_fault": false
   }

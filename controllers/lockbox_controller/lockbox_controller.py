@@ -27,7 +27,8 @@ led = robot.getDevice('status_led')
 for device in (door_position, latch_position, door_accel, receiver):
     device.enable(step_ms)
 parcel_sensors = [robot.getDevice(f'parcel_{ix}_{iy}') for ix in range(CONFIG['sensor_grid']) for iy in range(CONFIG['sensor_grid'])]
-for sensor in parcel_sensors:
+side_sensors = [robot.getDevice(f'side_{i}') for i in range(CONFIG['sensor_grid'])]
+for sensor in parcel_sensors + side_sensors:
     sensor.enable(step_ms)
 root = Path(__file__).resolve().parents[2]
 # Only the interactive world saves across launches by default. Evaluation worlds
@@ -54,13 +55,17 @@ sensor_override = None
 
 def read_sensors():
     distances = [s.getValue() for s in parcel_sensors]
+    side = [s.getValue() for s in side_sensors]
     bolt = latch_position.getValue()
     if sensor_override:
         if sensor_override['mode'] == 'range':
             distances[0] = -1.0
         elif sensor_override['mode'] == 'frozen_bolt':
             bolt = sensor_override['value']
-    return filtering.read(door_position.getValue(), bolt, distances, door_accel.getValues())
+        elif sensor_override['mode'] == 'frozen_overhead':
+            distances = sensor_override['value']
+    sample = filtering.read(door_position.getValue(), bolt, distances, door_accel.getValues(), side)
+    return sample, distances, side
 
 
 def execute(command, now, trusted=False):
@@ -72,7 +77,7 @@ def execute(command, now, trusted=False):
         logic.acknowledge(command.get('session'), command.get('id'))
     elif action == 'endpoint_status' and trusted:
         endpoint = command
-    elif action in ('owner_login', 'owner_logout', 'issue_code', 'revoke_code', 'clear_lockdown'):
+    elif action in ('owner_login', 'owner_logout', 'issue_code', 'revoke_code', 'clear_lockdown', 'delivery_receipts'):
         result = logic.security_command(command, now, sensors)
         reply = json.dumps({'type': 'security_reply', 'action': action, 'session': logic.session, **result})
         if trusted:
@@ -101,9 +106,10 @@ def execute(command, now, trusted=False):
         door_motor.setAvailableTorque(0 if command.get('jammed') else 20)
     elif action == 'sensor_override' and trusted:
         mode = command.get('mode')
-        if mode not in ('range', 'frozen_bolt', None):
+        if mode not in ('range', 'frozen_bolt', 'frozen_overhead', None):
             raise ValueError('Unknown sensor fixture')
-        sensor_override = {'mode': mode, 'value': latch_position.getValue()} if mode else None
+        value = [s.getValue() for s in parcel_sensors] if mode == 'frozen_overhead' else latch_position.getValue()
+        sensor_override = {'mode': mode, 'value': value} if mode else None
     elif action == 'reset_logic':
         if logic.security.enabled:
             logic._event('reset_denied', now, 'security mode uses owner-issued codes; reset cannot clear lockdown or credentials')
@@ -137,7 +143,8 @@ motion_peak = 0
 while robot.step(step_ms) != -1:
     now = robot.getTime()
     frame += 1
-    sensors = read_sensors()
+    sensors, overhead, side = read_sensors()
+    frozen = bool(sensor_override and sensor_override['mode'] == 'frozen_overhead')
     motion_peak = max(motion_peak, max(abs(x) for x in door_accel.getValues()))
     message = robot.wwiReceiveText()
     while message is not None:
@@ -176,7 +183,10 @@ while robot.step(step_ms) != -1:
                       latch_target='locked' if logic.latch_target else 'unlocked',
                       door_angle_rad=round(door_position.getValue(), 4),
                       latch_position_m=round(latch_position.getValue(), 4),
-                      parcel_distances_m=[round(s.getValue(), 4) for s in parcel_sensors],
+                      parcel_distances_m=[round(v, 4) for v in overhead],
+                      side_distances_m=[round(v, 4) for v in side],
+                      overhead_present=filtering.overhead_present, side_present=filtering.side_present,
+                      overhead_frozen=frozen,
                       door_accel_m_s2=[round(x, 3) for x in door_accel.getValues()],
                       last_access_result=last_access_result, malformed_commands=malformed_count, motion_peak_m_s2=motion_peak,
                       endpoint_ids=endpoint.get('sessions', {}).get(logic.session, []),

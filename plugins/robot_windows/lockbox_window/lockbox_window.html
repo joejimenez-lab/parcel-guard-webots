@@ -6,15 +6,16 @@
     <title>Parcel Guard · Delivery box controls</title>
     <style>
       :root {
-        color-scheme: light;
-        --navy: #092439;
-        --ink: #142f42;
-        --muted: #496275;
-        --line: #d3dfe7;
-        --teal: #006c62;
-        --red: #a02c37;
-        --amber: #884c00;
+        --navy: #081e32;
+        --ink: #0d2b40;
+        --muted: #465e6e;
+        --line: #cfdee4;
+        --teal: #006c64;
+        --red: #a32d33;
+        --amber: #8e4d00;
         --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        --aqua: #60ecda;
+        --gold: #ffcc65;
       }
       * {
         box-sizing: border-box;
@@ -24,10 +25,10 @@
       }
       body {
         margin: 0;
-        background: #eff4f7;
+        background: #eef3f5;
         color: var(--ink);
         font:
-          15px/1.45 -apple-system,
+          16px/1.45 -apple-system,
           BlinkMacSystemFont,
           "Segoe UI",
           Arial,
@@ -36,129 +37,330 @@
         overflow-wrap: anywhere;
       }
       main {
-        max-width: 1120px;
+        max-width: 1220px;
         margin: auto;
-        padding: 0 22px 24px;
+        padding: 0 26px 24px;
       }
       header,
       .brand,
       .row,
       .credential-row,
-      footer {
+      footer,
+      .head-info,
+      #confirmation,
+      #phase,
+      figcaption,
+      figcaption span,
+      .heads {
         display: flex;
         gap: 10px;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
       }
-      header {
-        padding: 18px 0;
+      p,
+      figure {
+        margin: 0;
+      }
+      .instrument header {
+        padding: 15px 0;
+        border-bottom: 1px solid #345168;
       }
       .brand {
-        gap: 9px;
-        font-size: 21px;
-        font-weight: 750;
-        letter-spacing: -0.7px;
+        gap: 11px;
+        font-size: 23px;
+        font-weight: 740;
+        letter-spacing: -0.85px;
       }
       .brand svg {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
+      }
+      .head-info {
+        gap: 18px;
       }
       .tag {
-        font: 600 12px/1.35 var(--mono);
+        font: 600 13px/1.35 var(--mono);
         color: var(--muted);
       }
-      p {
-        margin: 0;
+      #clock {
+        color: #bed1dc;
+        font-weight: 450;
+      }
+      #link,
+      #phase {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 650;
+      }
+      #link {
+        text-transform: capitalize;
+        color: var(--aqua);
+        font-size: 15px;
+      }
+      #link.offline {
+        color: var(--gold);
+      }
+      #link::before,
+      #scan-light {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        flex: none;
       }
       h1,
       h2,
       summary {
         margin: 0;
-        font-weight: 650;
-        line-height: 1.2;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        font-weight: 660;
       }
       h1 {
-        font-size: clamp(24px, 3.5vw, 34px);
-        letter-spacing: -0.03em;
-        margin: 6px 0;
+        font-size: clamp(32px, 4.25vw, 54px);
+        letter-spacing: -0.037em;
+        margin: 10px 0;
+        max-width: 15ch;
+        text-wrap: balance;
       }
       h2,
       summary {
-        font-size: 18px;
-        letter-spacing: -0.3px;
+        font-size: 21px;
       }
-      .hero {
+      .instrument {
+        position: relative;
+        isolation: isolate;
+        color: #f7fcff;
+        --accent: var(--aqua);
+      }
+      .instrument::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
         background: var(--navy);
-        color: white;
-        border-radius: 12px;
-        padding: 22px 26px;
-        --accent: #69edce;
+        box-shadow: 0 0 0 100vmax var(--navy);
+        clip-path: inset(0 -100vmax);
       }
-      .hero.state-fault {
-        --accent: #ffaba6;
+      .instrument.state-fault {
+        --accent: #ffaaa1;
       }
-      .hero.state-moving {
-        --accent: #ffd38b;
+      .instrument.state-moving {
+        --accent: var(--gold);
       }
-      #summary {
-        color: #d3e1eb;
+      .deck {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 0 22px;
+      }
+      .status-copy {
+        padding: 12px 0;
       }
       #phase {
-        display: flex;
-        align-items: center;
-        gap: 9px;
         color: var(--accent);
-        font: 600 12px var(--mono);
-        letter-spacing: 1.35px;
+        font: 700 13px var(--mono);
+        letter-spacing: 1.8px;
+        justify-content: flex-start;
       }
       #phase::before {
         content: "";
-        display: block;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: currentColor;
+        height: 12px;
+        width: 24px;
+        background: repeating-linear-gradient(110deg, currentColor 0 4px, transparent 4px 8px);
+      }
+      #summary {
+        font-size: clamp(16px, 1.6vw, 19px);
+        color: #c3d7e4;
+        max-width: 43ch;
+        text-wrap: pretty;
       }
       .cards {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        color: #c2d4e3;
-        font-size: 13px;
-        border-top: 1px solid #345366;
-        margin-top: 18px;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 23px;
+        border-top: 1px solid #345168;
         padding-top: 16px;
       }
-      .metric:nth-child(n + 2) {
-        border-left: 1px solid #345366;
-        padding-left: 22px;
+      .metric,
+      .gauge span {
+        font-size: 14px;
+        color: #bfd4e2;
       }
       .metric strong {
         display: block;
         color: white;
-        font-size: 18px;
+        font-size: clamp(18px, 2vw, 23px);
+        line-height: 1.25;
         text-transform: capitalize;
-        font-weight: 600;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+        margin-top: 2px;
       }
-      #link.offline {
-        color: #ffd38b;
+      #confirmation {
+        color: var(--aqua);
+        justify-content: flex-start;
+        align-items: baseline;
+        flex-wrap: nowrap;
+        margin-top: 17px;
+        font-size: 15px;
+        font-weight: 560;
+      }
+      #confirmation.warning {
+        color: var(--gold);
+      }
+      #confirmation.conflict {
+        color: #ffaaa1;
+      }
+      .scene {
+        width: 100%;
+        max-width: 515px;
+        justify-self: center;
+      }
+      #cutaway {
+        display: block;
+        width: 100%;
+      }
+      figcaption {
+        justify-content: center;
+        gap: 10px 25px;
+        color: #c6d8e5;
+        margin-top: 5px;
+        font-size: 14px;
+      }
+      figcaption b {
+        color: white;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      figcaption span {
+        gap: 7px;
+      }
+      .sample,
+      .beam-swatch {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--aqua);
+      }
+      .beam-swatch {
+        width: 18px;
+        height: 3px;
+        background: var(--gold);
+        border-radius: 0;
+      }
+      .gauges {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr;
+        gap: 4vw;
+        padding: 17px 0 22px;
+        border-top: 1px solid #345168;
+      }
+      .gauge {
+        position: relative;
+      }
+      .gauge strong {
+        float: right;
+        color: white;
+        font: 650 17px var(--mono);
+      }
+      .gauge small {
+        font-size: 13px;
+        display: block;
+        color: #aac1d0;
+      }
+      .track {
+        background: #345168;
+        height: 5px;
+        margin: 11px 0;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        background: var(--aqua);
+        height: 100%;
+        width: 0;
+      }
+      #bolt-track {
+        background: var(--gold);
+      }
+      #trace {
+        display: block;
+        width: 44%;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        height: 36px;
+      }
+      .motion small {
+        margin-top: 17px;
       }
       .columns {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 16px;
+        gap: 18px;
+        margin-top: 22px;
         align-items: start;
       }
       .panel {
-        padding: 20px 22px;
+        padding: 22px 24px;
         background: white;
         border: 1px solid var(--line);
-        border-radius: 10px;
+        border-radius: 9px;
+        min-width: 0;
       }
       #owner-security,
       #access-panel {
         align-self: stretch;
+      }
+      #owner-history,
+      details,
+      .telemetry {
+        grid-column: 1/-1;
+      }
+      #owner-security[hidden] + #access-panel {
+        grid-column: 1/-1;
+      }
+      #owner-login-form {
+        margin-top: 20px;
+      }
+      #unlock {
+        min-width: 32%;
+      }
+      #access-form .secondary {
+        flex: 1;
+      }
+
+      nav {
+        display: flex;
+        gap: 24px;
+      }
+      nav a {
+        color: #d9e6ed;
+        font-size: 15px;
+        text-decoration: none;
+        padding: 7px 2px;
+        font-weight: 520;
+      }
+      nav a:hover {
+        color: var(--aqua);
+        text-decoration: underline;
+      }
+      :target {
+        scroll-margin-top: 22px;
+      }
+      .motion small {
+        line-height: 1.25;
+      }
+      .panel h2 {
+        font-weight: 660;
+        letter-spacing: -0.025em;
       }
       .hint,
       .result,
@@ -316,54 +518,6 @@
       #courier-ttl {
         width: 130px;
       }
-      .sensorgrid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 4px;
-        margin: 15px 0;
-      }
-      .sensor {
-        padding: 9px 0;
-        background: #edf3f6;
-        color: #405b70;
-        border-radius: 4px;
-        text-align: center;
-        font: 13px var(--mono);
-      }
-      .sensor.hit {
-        background: #bbede0;
-        color: #03594e;
-        font-weight: 700;
-      }
-      .sensor.invalid {
-        background: #ffe6e2;
-        color: var(--red);
-      }
-      .track {
-        background: #dce7ec;
-        height: 4px;
-        margin-top: 6px;
-        border-radius: 4px;
-        overflow: hidden;
-      }
-      .track i {
-        display: block;
-        background: var(--teal);
-        height: 100%;
-      }
-      .telemetry {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 20px;
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .telemetry strong {
-        display: block;
-        color: var(--ink);
-        font-weight: 600;
-        font-size: 15px;
-      }
       .events {
         list-style: none;
         padding: 0;
@@ -405,45 +559,250 @@
         font-size: 12px;
         color: var(--muted);
       }
+      .telemetry {
+        display: flex;
+        gap: 20px 34px;
+        flex-wrap: wrap;
+        padding: 3px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .telemetry strong {
+        margin-left: 8px;
+        color: var(--ink);
+      }
+      .heads,
+      .map {
+        display: grid;
+        grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .heads {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 15px 0 6px;
+      }
+      .map + .heads {
+        margin: 5px 0 12px;
+        font-size: 12px;
+      }
+      .map + .heads span:first-child {
+        text-align: center;
+      }
+      .sensorgrid,
+      #beams {
+        display: grid;
+        grid-template-rows: repeat(5, 38px);
+        gap: 4px;
+      }
+      .sensorgrid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .sensor,
+      .beam {
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        background: #e8f0f3;
+        color: #3d5b70;
+        border-radius: 4px;
+        font: 500 14px var(--mono);
+      }
+      .sensor.hit {
+        background: #0d786f;
+        color: white;
+        font-weight: 700;
+      }
+      .beam {
+        position: relative;
+        color: #5c4422;
+        background: #ffefd0;
+        overflow: hidden;
+      }
+      .beam span {
+        position: relative;
+      }
+      .beam i {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 5px;
+        background: #c98c2f;
+      }
+      .beam.hit {
+        background: #ffd47a;
+        color: #462a0a;
+        font-weight: 700;
+      }
+      .beam.hit i {
+        background: #8b4900;
+      }
+      .sensor.invalid,
+      .beam.invalid {
+        background: #ffe6e2;
+        color: var(--red);
+      }
+      .sensing,
+      .event-panel {
+        align-self: stretch;
+      }
+      .event-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .events {
+        flex: 1;
+      }
+      #access-panel {
+        position: relative;
+      }
+      .instrument .tag {
+        white-space: nowrap;
+      }
+      @media (max-width: 1000px) {
+        .panel {
+          padding: 19px;
+        }
+        .deck {
+          gap: 12px;
+        }
+        .motion small {
+          width: 49%;
+        }
+        .sensor,
+        .beam {
+          font-size: 12px;
+        }
+        .form-line.issuance {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+      }
       @media (max-width: 800px) {
+        main {
+          padding: 0 18px 16px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+        }
+        nav a {
+          font-size: 14px;
+          padding: 2px 0;
+        }
         .columns {
           grid-template-columns: 1fr;
           gap: 12px;
-          margin-top: 12px;
+          margin-top: 14px;
         }
         .lab {
           grid-template-columns: repeat(2, 1fr);
         }
+        .sensor,
+        .beam {
+          font-size: 14px;
+        }
+        .form-line.issuance {
+          grid-template-columns: 1fr 1fr;
+        }
+        .deck {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .gauges {
+          gap: 18px;
+        }
+        .gauge strong {
+          float: none;
+          display: block;
+        }
+        .motion small {
+          width: auto;
+          margin-top: 27px;
+        }
+        .motion span {
+          white-space: nowrap;
+        }
+        #trace {
+          height: 23px;
+          width: 100%;
+          bottom: auto;
+          top: 48px;
+        }
+        .cards {
+          margin-top: 14px;
+          padding-top: 12px;
+        }
+        .metric strong {
+          font-size: 17px;
+        }
+        #confirmation {
+          margin-top: 12px;
+          font-size: 14px;
+        }
+        figcaption {
+          gap: 6px 12px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 650px) {
+        .deck {
+          grid-template-columns: 1fr;
+          padding: 9px 0 16px;
+        }
+        .scene {
+          max-width: 395px;
+        }
+        .status-copy {
+          padding: 8px 0 0;
+        }
+        h1 {
+          max-width: none;
+          font-size: clamp(26px, 6.5vw, 36px);
+        }
+        .gauges {
+          gap: 12px;
+          grid-template-columns: 1fr 1fr 1.15fr;
+        }
+        .gauge strong {
+          font-size: 16px;
+        }
+        .gauge small {
+          font-size: 12px;
+        }
+        .gauge span {
+          font-size: 13px;
+        }
+
+        .head-info {
+          gap: 12px;
+        }
+        .brand {
+          font-size: 20px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 28px;
+          height: 28px;
+        }
+        #link {
+          font-size: 14px;
+          gap: 5px;
+        }
       }
       @media (max-width: 540px) {
         main {
-          padding: 0 12px 16px;
+          padding: 0 14px 16px;
         }
-        header {
-          padding: 13px 0;
+        .instrument header {
+          padding: 12px 0;
         }
-        .brand {
-          font-size: 18px;
-          gap: 6px;
+        .tag {
+          font-size: 12px;
         }
-        .brand svg {
-          width: 26px;
-          height: 26px;
-        }
-        .hero,
         .panel {
           padding: 16px;
-        }
-        .cards {
-          grid-template-columns: repeat(2, 1fr);
-          row-gap: 12px;
-        }
-        .metric:nth-child(3) {
-          padding-left: 0;
-          border-left: 0;
-        }
-        .metric strong {
-          font-size: 16px;
         }
         input,
         select,
@@ -455,13 +814,85 @@
           display: grid;
           grid-template-columns: 1fr;
         }
+        .sensor,
+        .beam {
+          font-size: 12px;
+        }
+        .heads,
+        .map {
+          gap: 9px;
+        }
+        .sensorgrid,
+        #beams {
+          gap: 3px;
+        }
+        .sensorgrid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .telemetry {
+          gap: 10px 20px;
+        }
+        #trace {
+          top: 47px;
+        }
       }
-      @media (max-width: 360px) {
+      @media (max-width: 390px) {
         .form-line {
           display: grid;
           grid-template-columns: 1fr;
         }
-        .sensor {
+        #owner-login-form {
+          display: flex;
+        }
+        .sensor,
+        .beam {
+          font-size: 11px;
+        }
+        .gauge span {
+          font-size: 12px;
+        }
+        .gauge strong {
+          font-size: 14px;
+        }
+        .heads {
+          font-size: 12px;
+        }
+        .scene figcaption {
+          gap: 5px 10px;
+          font-size: 12px;
+        }
+        .scene figcaption b {
+          font-size: 12px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand svg {
+          width: 24px;
+          height: 24px;
+        }
+        .head-info {
+          gap: 6px;
+        }
+        .gauges {
+          gap: 8px;
+        }
+        .gauge strong {
+          font-size: 13px;
+        }
+        .gauge small {
+          font-size: 12px;
+        }
+        .motion span {
+          font-size: 12px;
+        }
+        .panel {
+          padding: 13px;
+        }
+        #clock {
+          font-size: 11px;
+        }
+        #link {
           font-size: 12px;
         }
       }
@@ -469,27 +900,122 @@
   </head>
   <body>
     <main>
-      <header>
-        <div class="brand">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke-linejoin="round" stroke-width="2">
-            <path d="M16 2 29 9v14l-13 7L3 23V9Z" stroke="#092439" fill="#092439" />
-            <path d="M3 9 16 16 29 9M16 16v14M9.5 5.5 22.5 12.5v6" stroke="#69edce" />
-          </svg>
-          Parcel Guard
+      <div class="instrument" id="hero">
+        <header>
+          <div class="brand">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 36 36"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            >
+              <path d="M18 2 33 10v16l-15 8-15-8V10Z M3 10l15 8 15-8 M18 18v16" stroke="#60ebdc" />
+              <path d="M10.5 6 25.5 14v7" stroke="#ffca5a" />
+            </svg>
+            Parcel Guard
+          </div>
+          <nav aria-label="Jump to controls">
+            <a href="#access-panel">Access</a>
+            <a href="#testing" id="open-controls">Test controls</a>
+            <a href="#sensor-title">Readings</a>
+          </nav>
+          <div class="head-info">
+            <span class="tag" id="clock">Waiting for Webots</span><span id="link">Connecting</span>
+          </div>
+        </header>
+        <section class="deck" aria-labelledby="headline">
+          <div class="status-copy">
+            <div id="phase">CONNECTING</div>
+            <h1 id="headline" role="status">Waiting for the lockbox.</h1>
+            <p id="summary">Door, bolt and parcel readings will appear when the simulation starts.</p>
+            <div class="cards">
+              <div class="metric">Door<strong id="door">—</strong></div>
+              <div class="metric">Bolt<strong id="latch">—</strong></div>
+              <div class="metric">Parcel<strong id="parcel">—</strong></div>
+            </div>
+            <div id="confirmation">
+              <span id="scan-light"></span><span id="scan-result">Waiting for both parcel sensors</span>
+            </div>
+          </div>
+          <figure class="scene">
+            <svg
+              id="cutaway"
+              viewBox="0 0 500 344"
+              role="img"
+              aria-labelledby="model-title model-description"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="model-title">Live sensor cutaway</title>
+              <desc id="model-description">
+                Door and bolt positions follow their sensors. The measured grid and side beams show where
+                objects interrupt the light paths.
+              </desc>
+              <defs>
+                <pattern id="crosses" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M9 12h6 M12 9v6" stroke="#86b6d2" opacity=".2" stroke-width=".85" />
+                </pattern>
+                <linearGradient id="floor" x2="0" y2="1">
+                  <stop stop-color="#18394c" />
+                  <stop offset="1" stop-color="#204b5c" />
+                </linearGradient>
+                <linearGradient id="steel" x2=".15" y2="1">
+                  <stop stop-color="#cae9f0" />
+                  <stop offset=".3" stop-color="#6893a9" />
+                  <stop offset="1" stop-color="#234960" />
+                </linearGradient>
+              </defs>
+              <rect width="500" height="344" fill="url(#crosses)" />
+              <g id="chassis"></g>
+              <g id="parcel-surface"></g>
+              <g id="measurements"></g>
+              <g id="rails"></g>
+              <g id="moving-door"></g>
+            </svg>
+            <figcaption>
+              <span><i class="sample"></i>Grid hits <b id="overhead-count">—</b></span>
+              <span><i class="beam-swatch"></i>Side hits <b id="beam-count">—</b></span>
+            </figcaption>
+          </figure>
+        </section>
+        <div class="gauges">
+          <div class="gauge">
+            <span>Door hinge</span>
+            <strong id="angle">—</strong>
+            <div class="track"><i id="door-track"></i></div>
+            <small>Angle from closed</small>
+          </div>
+          <div class="gauge">
+            <span>Lock bolt</span>
+            <strong id="bolt">—</strong>
+            <div class="track"><i id="bolt-track"></i></div>
+            <small>Travel from retracted</small>
+          </div>
+          <div class="gauge motion">
+            <span>Acceleration</span>
+            <strong id="motion">—</strong>
+            <svg
+              viewBox="0 0 160 36"
+              id="trace"
+              aria-label="Peak acceleration over the last six simulated seconds"
+              role="img"
+              preserveAspectRatio="none"
+            >
+              <path stroke="#99bbc9" opacity=".65" stroke-dasharray="3 3" d="M0 24.95H160" />
+              <path
+                id="trace-path"
+                fill="none"
+                stroke="#ffcb64"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle id="trace-now" cx="158" cy="34" r="2.6" fill="#ffcb64" />
+            </svg>
+            <small>Door motion · Last 6 s</small>
+          </div>
         </div>
-        <span class="tag" id="clock">Waiting for Webots</span>
-      </header>
-      <section class="hero" id="hero" aria-labelledby="headline">
-        <div id="phase">CONNECTING</div>
-        <h1 id="headline" role="status">Waiting for the lockbox.</h1>
-        <p id="summary">Door, bolt and parcel readings will appear when the simulation starts.</p>
-        <div class="cards">
-          <div class="metric">Door<strong id="door">—</strong></div>
-          <div class="metric">Bolt<strong id="latch">—</strong></div>
-          <div class="metric">Parcel<strong id="parcel">—</strong></div>
-          <div class="metric">Message link<strong id="link">—</strong></div>
-        </div>
-      </section>
+      </div>
       <div class="columns">
         <section id="owner-security" class="panel" hidden>
           <div class="row">
@@ -565,7 +1091,8 @@
           </form>
           <div class="result" id="access-result" role="status"></div>
         </section>
-        <details class="panel">
+        <section class="panel" id="owner-history" hidden></section>
+        <details class="panel" id="testing">
           <summary>Test controls</summary>
           <p class="hint">
             Use these controls to move a parcel, interrupt the link or test fault recovery.
@@ -581,6 +1108,7 @@
             <button class="secondary" data-action="release_door">Release door</button>
             <button class="danger" data-action="impact">Impact</button>
             <button class="danger" data-action="severe_impact">Strong impact</button>
+            <button class="danger" data-action="freeze_overhead">Freeze overhead</button>
             <button class="danger" data-action="sensor_fault">Invalid sensor</button>
             <button class="secondary" data-action="sensor_restore">Restore sensor</button>
             <button class="danger" data-action="force_open">Force door</button>
@@ -593,26 +1121,27 @@
             <button class="secondary" data-action="reset_logic">New session</button>
           </div>
         </details>
-        <section class="panel">
-          <h2>Sensor feedback</h2>
-          <p class="hint">25 distances in meters. Teal cells mark nearby surfaces.</p>
-          <div class="sensorgrid" id="sensors" aria-label="Distance array in meters"></div>
-          <div class="telemetry">
-            <div>
-              Door angle <strong id="angle">—</strong>
-              <div class="track"><i id="door-track"></i></div>
-            </div>
-            <div>
-              Bolt travel <strong id="bolt">—</strong>
-              <div class="track"><i id="bolt-track"></i></div>
-            </div>
-            <div>Motion peak <strong id="motion">—</strong></div>
-            <div>Access window <strong id="window">—</strong></div>
-            <div>Saved state <strong id="storage">—</strong></div>
-            <div>Restarts recovered <strong id="recoveries">—</strong></div>
+        <section class="panel sensing" aria-labelledby="sensor-title">
+          <div class="row">
+            <h2 id="sensor-title">Inside the box</h2>
+            <span class="tag" id="scan-state">Waiting</span>
           </div>
+          <p class="hint" id="sensor-description">
+            The overhead grid looks down. Five beams look across the floor, 8 cm above it.
+          </p>
+          <div class="heads"><b>Overhead</b><b>Side beams</b></div>
+          <div class="map">
+            <div
+              class="sensorgrid"
+              id="sensors"
+              aria-label="5 by 5 distance array in meters, back to front"
+            ></div>
+            <div id="beams" aria-label="Five side distances in meters, back to front"></div>
+          </div>
+          <div class="heads"><span>Front door</span><span>Meters</span></div>
+          <p id="map-description" class="hint"></p>
         </section>
-        <section class="panel">
+        <section class="panel event-panel">
           <div class="row">
             <h2>Event delivery</h2>
             <span class="tag" id="queue">—</span>
@@ -624,6 +1153,11 @@
           </ul>
           <button class="secondary full" id="export">Export event log</button>
         </section>
+        <div class="telemetry">
+          <div>Access remaining <strong id="window">—</strong></div>
+          <div>Saved state <strong id="storage">—</strong></div>
+          <div>Restarts recovered <strong id="recoveries">—</strong></div>
+        </div>
       </div>
       <footer>
         <span>CS 5650 · Webots R2025a</span>
@@ -693,6 +1227,10 @@
           return;
         }
         if (!lastStatus?.security?.enabled || lastStatus.session !== packet.session) return;
+        if (packet.action === "delivery_receipts") {
+          window.receiveReceipts?.(packet);
+          return;
+        }
         if (packet.ok && packet.action === "owner_login") {
           forgetOwner();
           ownerToken = packet.token;
@@ -729,20 +1267,16 @@
         });
         $("code").value = "";
       });
-      document
-        .querySelectorAll("[data-action]")
-        .forEach((b) =>
-          b.addEventListener("click", () =>
-            send(
-              b.dataset.action === "severe_impact" ? "impact" : b.dataset.action,
-              b.dataset.action === "reset_logic"
-                ? { courier_ttl_s: Number($("courier-ttl").value) }
-                : b.dataset.action === "severe_impact"
-                  ? { severe: true }
-                  : { animate: true },
-            ),
-          ),
-        );
+      document.querySelectorAll("[data-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const { action } = button.dataset;
+          if (action === "freeze_overhead") send("sensor_fault", { mode: "frozen_overhead" });
+          else if (action === "severe_impact") send("impact", { severe: true });
+          else if (action === "reset_logic")
+            send(action, { courier_ttl_s: Number($("courier-ttl").value) });
+          else send(action, { animate: true });
+        });
+      });
       $("export").addEventListener("click", () => {
         if (!lastStatus) return;
         const a = document.createElement("a");
@@ -806,6 +1340,7 @@
             latestTamper(s) > ownerTamperId)
         )
           forgetOwner();
+        window.renderOwnerHistory?.(s, ownerToken, send);
         $("owner-security").hidden = !security.enabled;
         $("fixture-ttl").hidden = security.enabled;
         $("owner-login-form").hidden = !!ownerToken;
@@ -849,12 +1384,423 @@
           clearIssuedCode();
       }
 
+      // Axonometric cutaway in Webots coordinates (meters). Origin on the floor.
+      // Nothing here reads the supervisor's parcel location or commanded joint targets.
+      const ns = "http://www.w3.org/2000/svg";
+      function svg(parent, type, attrs) {
+        const node = document.createElementNS(ns, type);
+        for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+        parent.append(node);
+        return node;
+      }
+      const project = ([x, y, z]) => [265 + x * 320 + y * 192, 242 + x * 95 - y * 114 - z * 289];
+      const points = (vertices) => vertices.map((v) => project(v).join(",")).join(" ");
+      const coords = [-0.22, -0.11, 0, 0.11, 0.22];
+      const clip = (v, max) => Math.max(0, Math.min(max, v));
+      const readingOK = (d) => Number.isFinite(d) && d >= 0 && d <= 0.65;
+      const floorHeight = 0.485; // overhead sensor to floor
+      function poly(group, vertices, fill, stroke = "#8db5c7", width = 1.1) {
+        return svg(group, "polygon", {
+          points: points(vertices),
+          fill,
+          stroke,
+          "stroke-width": width,
+          "stroke-linejoin": "round",
+        });
+      }
+      function line(group, from, to, stroke, width = 1.2) {
+        return svg(group, "polyline", {
+          points: points([from, to]),
+          fill: "none",
+          stroke,
+          "stroke-width": width,
+          "stroke-linecap": "round",
+        });
+      }
+      function disc(group, pos, r, fill, stroke = "none") {
+        const [cx, cy] = project(pos);
+        return svg(group, "circle", { cx, cy, r, fill, stroke });
+      }
+      function prism(group, lo, hi, colors, outline, transform = (p) => p) {
+        const [x, y, z] = lo,
+          [X, Y, Z] = hi;
+        const face = (vertices, c) => poly(group, vertices.map(transform), c, outline, 0.85);
+        face(
+          [
+            [x, y, z],
+            [X, y, z],
+            [X, y, Z],
+            [x, y, Z],
+          ],
+          colors[0],
+        );
+        face(
+          [
+            [X, y, z],
+            [X, Y, z],
+            [X, Y, Z],
+            [X, y, Z],
+          ],
+          colors[1],
+        );
+        face(
+          [
+            [x, y, Z],
+            [X, y, Z],
+            [X, Y, Z],
+            [x, Y, Z],
+          ],
+          colors[2],
+        );
+      }
+
+      function buildCutaway() {
+        const frame = $("chassis"),
+          rails = $("rails"),
+          sensorLayer = $("measurements");
+        const metal = ["#376174", "#28465b", "#9bbecd"];
+        for (const x of [-0.29, 0.25])
+          for (const y of [-0.26, 0.21])
+            prism(
+              frame,
+              [x, y, -0.112],
+              [x + 0.055, y + 0.055, -0.04],
+              ["#294657", "#182e3d", "#486c83"],
+              "#678fa3",
+            );
+        prism(
+          frame,
+          [-0.35, -0.32, -0.05],
+          [0.35, 0.32, 0],
+          ["#274558", "#123145", "url(#floor)"],
+          "#8fb3c3",
+        );
+        poly(
+          frame,
+          [
+            [-0.35, -0.32, 0],
+            [-0.35, 0.32, 0],
+            [-0.35, 0.32, 0.52],
+            [-0.35, -0.32, 0.52],
+          ],
+          "#17394f",
+        );
+        poly(
+          frame,
+          [
+            [-0.35, 0.32, 0],
+            [0.35, 0.32, 0],
+            [0.35, 0.32, 0.52],
+            [-0.35, 0.32, 0.52],
+          ],
+          "#122f46",
+        );
+        for (const c of coords) {
+          line(frame, [c, -0.32, 0], [c, 0.32, 0], "#3a6073", 0.75);
+          line(frame, [-0.35, c, 0], [0.35, c, 0], "#3a6073", 0.75);
+        }
+        // The far and near edges keep the sensor heights legible through the enclosure.
+        for (const x of [-0.35, 0.331]) {
+          prism(rails, [x, -0.32, 0.5], [x + 0.019, 0.32, 0.522], metal, "#80a6ba");
+          prism(rails, [x, -0.32, 0], [x + 0.019, -0.307, 0.5], metal, "#80a6ba");
+        }
+        prism(rails, [-0.35, -0.32, 0.5], [0.35, -0.3, 0.522], metal, "#8bb0c2");
+        prism(rails, [-0.35, 0.3, 0.5], [0.35, 0.32, 0.522], metal, "#8bb0c2");
+        line(rails, [0.35, 0.32, 0], [0.35, 0.32, 0.51], "#8db1c6", 2);
+        poly(
+          rails,
+          [
+            [-0.35, -0.32, 0.5],
+            [0.35, -0.32, 0.5],
+            [0.35, 0.32, 0.5],
+            [-0.35, 0.32, 0.5],
+          ],
+          "#83d9ea0b",
+          "#7298a8",
+          0.6,
+        );
+        const beams = coords.map((y, index) => {
+          const start = [-0.305, y, 0.08];
+          const beam = line(sensorLayer, start, [0.3, y, 0.08], "#ffcc65", 2.4);
+          disc(sensorLayer, start, 3.5, "#ffcf64", "#553912");
+          const tip = disc(sensorLayer, start, 3.5, "#ffdb8b");
+          const row = document.createElement("div");
+          row.className = "beam";
+          row.style.gridRow = 5 - index;
+          row.append(document.createElement("i"), document.createElement("span"));
+          $("beams").append(row);
+          return { start, beam, tip, row };
+        });
+        const rays = [];
+        for (const [ix, x] of coords.entries())
+          for (const [iy, y] of coords.entries()) {
+            const start = [x, y, floorHeight];
+            const ray = line(sensorLayer, start, [x, y, 0], "#64f6e4");
+            const tip = disc(sensorLayer, [x, y, 0], 2.5, "#66fbdf");
+            disc(sensorLayer, start, 3.4, "#69ffe6", "#054a4c");
+            const cell = document.createElement("div");
+            cell.className = "sensor";
+            // Input is x-major. Put the open edge of the box at the bottom of the map.
+            cell.style.gridColumn = ix + 1;
+            cell.style.gridRow = 5 - iy;
+            $("sensors").append(cell);
+            rays.push({ start, ray, tip, cell });
+          }
+        return { rays, beams };
+      }
+      const cutaway = buildCutaway();
+      function placeTip(node, p) {
+        const [cx, cy] = project(p);
+        node.setAttribute("cx", cx);
+        node.setAttribute("cy", cy);
+      }
+      let previousDoor = "";
+      function drawDoor(angle, travel) {
+        const key = angle + "/" + travel;
+        if (previousDoor === key) return;
+        previousDoor = key;
+        const group = $("moving-door");
+        group.replaceChildren();
+        if (!Number.isFinite(angle)) return;
+        // Negative Z hinge axis, front-left pivot, sliding bolt on the right.
+        const a = clip(angle, 1.4);
+        const door = ([x, y, z]) => [
+          -0.35 + x * Math.cos(a) + y * Math.sin(a),
+          -0.32 - x * Math.sin(a) + y * Math.cos(a),
+          z,
+        ];
+        const doorFace = (vertices, shade, stroke, width) =>
+          poly(group, vertices.map(door), shade, stroke, width);
+        doorFace(
+          [
+            [0, 0, 0.01],
+            [0.7, 0, 0.01],
+            [0.7, 0, 0.49],
+            [0, 0, 0.49],
+          ],
+          "#4584a020",
+          "#b1cfdd",
+          1.7,
+        );
+        prism(
+          group,
+          [0, -0.01, 0.01],
+          [0.7, 0.01, 0.034],
+          ["#294d67", "#25435e", "#6897aa"],
+          "#76a4b9",
+          door,
+        );
+        for (const h of [0.075, 0.365])
+          prism(
+            group,
+            [-0.008, -0.008, h],
+            [0.015, 0.009, h + 0.06],
+            ["#92bed1", "#365572", "#cbdae2"],
+            "#afcbda",
+            door,
+          );
+        // The keypad and bezel are landmarks on the moving door.
+        doorFace(
+          [
+            [0.09, -0.016, 0.11],
+            [0.18, -0.016, 0.11],
+            [0.18, -0.016, 0.237],
+            [0.09, -0.016, 0.237],
+          ],
+          "#0d2639",
+          "#9dc7d8",
+          1,
+        );
+        for (let i = 0; i < 12; i++)
+          disc(
+            group,
+            door([0.112 + (i % 3) * 0.023, -0.017, 0.212 - Math.floor(i / 3) * 0.026]),
+            1.4,
+            "#a5ccdb",
+          );
+        if (Number.isFinite(travel)) {
+          const extension = clip(travel, 0.09);
+          prism(
+            group,
+            [0.52 + extension, -0.05, 0.217],
+            [0.65 + extension, -0.021, 0.26],
+            ["#f3b342", "#bd761c", "#ffe192"],
+            "#ffdc87",
+            door,
+          );
+        }
+        prism(
+          group,
+          [0.511, -0.06, 0.168],
+          [0.56, -0.047, 0.306],
+          ["url(#steel)", "#456477", "#b5d3df"],
+          "#c9e4f1",
+          door,
+        );
+        disc(group, door([0, 0, 0.49]), 4, "#d2f9ff", "#304e64");
+      }
+
+      // Infer an approximate footprint from occupied cells. This is a schematic,
+      // not a reconstruction of parcel dimensions or a ground-truth overlay.
+      let lastOutline = "";
+      function drawFootprint(hits) {
+        const layer = $("parcel-surface");
+        if (!hits.length) {
+          layer.replaceChildren();
+          lastOutline = "";
+          return;
+        }
+        const xs = hits.map((h) => h[0]),
+          ys = hits.map((h) => h[1]);
+        const z = Math.round(Math.max(...hits.map((h) => h[2])) * 100) / 100;
+        const x = Math.min(...xs) - 0.049,
+          X = Math.max(...xs) + 0.049;
+        const y = Math.min(...ys) - 0.049,
+          Y = Math.max(...ys) + 0.049;
+        const key = [x, X, y, Y, z].join("/");
+        if (key === lastOutline) return;
+        lastOutline = key;
+        layer.replaceChildren();
+        prism(layer, [x, y, 0], [X, Y, z], ["#c58b44", "#9a6332", "#f9c46f"], "#ffe1a4");
+        const mid = (x + X) / 2,
+          w = (X - x) * 0.067;
+        poly(
+          layer,
+          [
+            [mid - w, y, 0],
+            [mid + w, y, 0],
+            [mid + w, y, z],
+            [mid - w, y, z],
+          ],
+          "#dfb479",
+          "none",
+        );
+        poly(
+          layer,
+          [
+            [mid - w, y, z],
+            [mid + w, y, z],
+            [mid + w, Y, z],
+            [mid - w, Y, z],
+          ],
+          "#ffe6b4",
+          "none",
+        );
+      }
+      function renderSensing(s) {
+        const hits = [];
+        let blocked = 0;
+        const overheadLimit = (s.overhead_present ?? s.parcel === "present") ? 0.43 : 0.4;
+        const sideLimit = s.side_present ? 0.55 : 0.52;
+        cutaway.rays.forEach(({ start, ray, tip, cell }, index) => {
+          const d = s.parcel_distances_m?.[index];
+          const valid = readingOK(d),
+            hit = valid && d < overheadLimit;
+          const end = [start[0], start[1], valid ? clip(floorHeight - d, floorHeight) : 0];
+          if (hit) hits.push(end);
+          cell.className = !valid ? "sensor invalid" : hit ? "sensor hit" : "sensor";
+          cell.textContent = valid ? d.toFixed(2) : "N/A";
+          cell.title = "Overhead " + (index + 1) + " · " + (valid ? d.toFixed(3) + " m" : "unavailable");
+          ray.setAttribute("opacity", valid ? (hit ? ".95" : ".3") : "0");
+          tip.setAttribute("opacity", valid ? (hit ? "1" : ".52") : "0");
+          if (!valid) return;
+          ray.setAttribute("points", points([start, end]));
+          ray.setAttribute("stroke-dasharray", hit ? "none" : "3 5");
+          placeTip(tip, end);
+        });
+        cutaway.beams.forEach(({ start, beam, tip, row }, index) => {
+          const d = s.side_distances_m?.[index];
+          const valid = readingOK(d),
+            hit = valid && d < sideLimit;
+          if (hit) blocked++;
+          row.className = !valid ? "beam invalid" : hit ? "beam hit" : "beam";
+          row.lastChild.textContent = valid ? d.toFixed(2) : "N/A";
+          row.firstChild.style.width = valid ? clip(d / 0.6, 1) * 100 + "%" : "0%";
+          row.title = "Side beam " + (index + 1) + " · " + (valid ? d.toFixed(3) + " m" : "unavailable");
+          beam.setAttribute("opacity", valid ? (hit ? "1" : ".65") : "0");
+          tip.setAttribute("opacity", valid ? "1" : "0");
+          if (!valid) return;
+          const end = [start[0] + clip(d, 0.6), start[1], 0.08];
+          beam.setAttribute("points", points([start, end]));
+          beam.setAttribute("stroke-dasharray", hit ? "none" : "7 4");
+          placeTip(tip, end);
+        });
+        drawFootprint(hits);
+        drawDoor(s.door_angle_rad, s.latch_position_m);
+        const hasGrid = s.parcel_distances_m?.length === 25 && s.parcel_distances_m.every(readingOK);
+        const hasSide = s.side_distances_m?.length === 5 && s.side_distances_m.every(readingOK);
+        setText("overhead-count", hasGrid ? hits.length + "/25" : "—");
+        setText("beam-count", hasSide ? blocked + "/5" : "—");
+        const state = s.parcel_check || "unavailable";
+        const frozen = s.overhead_frozen;
+        const outcome = {
+          agree: s.parcel === "present" ? "Both views detect a parcel." : "Both views show an empty box.",
+          checking: "Checking for movement. New access is paused.",
+          disagree: "Access blocked until the readings agree.",
+          unavailable: "Waiting for reliable parcel readings.",
+        };
+        setText(
+          "scan-result",
+          (frozen ? "Overhead grid frozen. " : "") + (outcome[state] || outcome.unavailable),
+        );
+        $("confirmation").className =
+          state === "disagree" ? "conflict" : frozen || state !== "agree" ? "warning" : "";
+        setText(
+          "scan-state",
+          { agree: "MATCH", checking: "CHECKING", disagree: "CONFLICT", unavailable: "UNAVAILABLE" }[state],
+        );
+        $("scan-state").classList.toggle("waiting", state !== "agree" || !!frozen);
+        setText(
+          "map-description",
+          (hasGrid
+            ? hits.length + " of 25 grid points see a nearby surface. "
+            : "Overhead readings unavailable. ") +
+            (hasSide ? blocked + " of 5 side beams are blocked." : "Side readings unavailable."),
+        );
+        document.querySelector('[data-action="freeze_overhead"]').disabled = !!frozen;
+      }
+
+      const samples = [];
+      let sessionKey = "";
+      $("open-controls").addEventListener("click", () => {
+        $("testing").open = true;
+      });
+      function plotMotion(s) {
+        const key = s.session + "/" + (s.recovery_count || 0);
+        if (sessionKey !== key || samples.at(-1)?.t > s.time) samples.length = 0;
+        sessionKey = key;
+        if (samples.at(-1)?.t === s.time) samples.pop();
+        samples.push({ t: s.time, v: s.motion_peak_m_s2 });
+        while (samples[0]?.t < s.time - 6) samples.shift();
+        let path = "",
+          previous;
+        for (const { t, v } of samples) {
+          if (!Number.isFinite(v)) {
+            previous = undefined;
+            continue;
+          }
+          const x = 158 - (s.time - t) * 26,
+            y = 34 - clip(v, 40) * 0.85;
+          path +=
+            (previous === undefined || t - previous > 0.25 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+          previous = t;
+          $("trace-now").setAttribute("cy", y);
+        }
+        $("trace-now").setAttribute("opacity", Number.isFinite(s.motion_peak_m_s2) ? "1" : "0");
+        $("trace-path").setAttribute("d", path);
+      }
+
       window.renderStatus = (s) => {
         lastStatus = s;
         renderOwner(s);
         const security = s.security || { enabled: false, lockdown: false };
+        const conflict = s.parcel_check === "disagree";
+        const checking = s.parcel_check === "checking";
+        const unconfirmed = !!s.parcel_check && s.parcel_check !== "agree";
         for (const key of ["door", "latch", "parcel", "link"]) {
-          const unreliable = s.fault_reason === "sensor" && key !== "link";
+          const unreliable =
+            (s.fault_reason === "sensor" && !conflict && key !== "link") ||
+            (unconfirmed && key === "parcel");
           setText(key, unreliable ? "Unknown" : s[key]);
         }
         $("link").classList.toggle("offline", s.link === "offline");
@@ -879,6 +1825,18 @@
             "The bolt has not reached its target. Release the obstruction and check its position below.",
           ],
         };
+        if (conflict)
+          faultText.sensor = [
+            "Parcel sensors disagree.",
+            (s.overhead_present === s.side_present
+              ? "Waiting for three matching samples."
+              : s.overhead_present
+                ? "The grid sees a parcel, but the side beams are clear."
+                : "The grid looks clear, but the side beams are blocked.") +
+              (s.overhead_frozen
+                ? " Choose Restore sensor in Test controls."
+                : " Check both sensor arrays before retrying."),
+          ];
         const fault = faultText[s.fault_reason] || faultText.bolt;
         setText(
           "headline",
@@ -886,15 +1844,17 @@
             ? "Security lockdown. Owner review required."
             : s.fault
               ? fault[0]
-              : s.secured
-                ? s.parcel === "present"
-                  ? "Parcel inside. Box secured."
-                  : "Empty. Box secured."
-                : s.phase === "ACCESS"
-                  ? "Access approved."
-                  : s.phase === "UNSECURED"
-                    ? "Door is unsecured."
-                    : "Door or bolt moving.",
+              : checking
+                ? "Checking parcel position."
+                : s.secured
+                  ? s.parcel === "present"
+                    ? "Parcel inside. Box secured."
+                    : "Empty. Box secured."
+                  : s.phase === "ACCESS"
+                    ? "Access approved."
+                    : s.phase === "UNSECURED"
+                      ? "Door is unsecured."
+                      : "Door or bolt moving.",
         );
         const incident = security.incident
           ? security.incident[0].toUpperCase() + security.incident.slice(1) + "."
@@ -911,14 +1871,16 @@
                     : "Access blocked. Waiting for the door and bolt to secure.")
             : s.fault
               ? fault[1]
-              : s.secured
-                ? "Position sensors confirm the door is closed and the bolt is locked."
-                : s.delivery_pending
-                  ? "Parcel detected. Delivery will be confirmed after the door closes and the bolt locks."
-                  : s.grant !== "none"
-                    ? (s.grant === "courier" ? "Courier" : "Owner") +
-                      " access is active. Close the door when finished."
-                    : "Waiting for the door to close and the bolt to lock.",
+              : checking
+                ? "Waiting for the overhead grid and side beams to agree."
+                : s.secured
+                  ? "Position sensors confirm the door is closed and the bolt is locked."
+                  : s.delivery_pending
+                    ? "Parcel detected. Delivery will be confirmed after the door closes and the bolt locks."
+                    : s.grant !== "none"
+                      ? (s.grant === "courier" ? "Courier" : "Owner") +
+                        " access is active. Close the door when finished."
+                      : "Waiting for the door to close and the bolt to lock.",
         );
         setText("clock", displayNumber(s.time) + " s SIM");
         setText("queue", s.pending + " PENDING");
@@ -944,7 +1906,7 @@
             : "";
         setText("delivery-warning", warning);
         $("delivery-warning").hidden = !warning;
-        const blocked = security.lockdown || s.fault || s.entry_paused_s > 0;
+        const blocked = security.lockdown || s.fault || s.entry_paused_s > 0 || unconfirmed;
         $("unlock").disabled = blocked;
         $("code").disabled = blocked;
         $("role").disabled = blocked;
@@ -968,21 +1930,23 @@
             ? "Access is disabled until the owner clears lockdown."
             : s.fault
               ? "Resolve the fault before requesting access."
-              : s.entry_paused_s > 0
-                ? "Entry paused for " + Math.ceil(s.entry_paused_s) + " simulated seconds."
-                : s.grant !== "none"
-                  ? "Access approved. " + Math.ceil(s.access_remaining_s) + "s remaining."
-                  : denied
-                    ? lastDenial?.detail
-                      ? "Last attempt denied (" + lastDenial.detail + ")."
-                      : "Last attempt denied. Check the event log."
-                    : security.enabled
-                      ? ""
-                      : s.owner_code_used
-                        ? "Owner code used. Start a new session for another access cycle."
-                        : s.courier_code_used
-                          ? "Courier code used. Start a new session for another delivery."
-                          : "",
+              : unconfirmed
+                ? "Waiting for consistent parcel readings."
+                : s.entry_paused_s > 0
+                  ? "Entry paused for " + Math.ceil(s.entry_paused_s) + " simulated seconds."
+                  : s.grant !== "none"
+                    ? "Access approved. " + Math.ceil(s.access_remaining_s) + "s remaining."
+                    : denied
+                      ? lastDenial?.detail
+                        ? "Last attempt denied (" + lastDenial.detail + ")."
+                        : "Last attempt denied. Check the event log."
+                      : security.enabled
+                        ? ""
+                        : s.owner_code_used
+                          ? "Owner code used. Start a new session for another access cycle."
+                          : s.courier_code_used
+                            ? "Courier code used. Start a new session for another delivery."
+                            : "",
         );
         $("access-result").className = blocked || denied ? "result failure" : "result success";
         $("angle").textContent = Number.isFinite(s.door_angle_rad)
@@ -991,7 +1955,9 @@
         $("bolt").textContent = Number.isFinite(s.latch_position_m)
           ? `${Math.round(s.latch_position_m * 1000)} mm`
           : "unavailable";
-        $("motion").textContent = `${displayNumber(s.motion_peak_m_s2)} m/s²`;
+        $("motion").textContent = Number.isFinite(s.motion_peak_m_s2)
+          ? displayNumber(s.motion_peak_m_s2) + " m/s²"
+          : "unavailable";
         $("window").textContent = `${s.access_remaining_s} s`;
         $("storage").textContent =
           s.storage === "saved" ? "Saved locally" : s.storage === "fault" ? "Storage fault" : "Memory only";
@@ -1006,17 +1972,8 @@
           `${Math.max(0, Math.min(100, ((s.door_angle_rad || 0) / 1.2) * 100))}%`;
         $("bolt-track").style.width =
           `${Math.max(0, Math.min(100, ((s.latch_position_m || 0) / 0.08) * 100))}%`;
-        $("sensors").replaceChildren(
-          ...s.parcel_distances_m.map((d, i) => {
-            const el = document.createElement("div");
-            const threshold = s.parcel === "present" ? 0.43 : 0.4;
-            const valid = Number.isFinite(d) && d >= 0 && d <= 0.65;
-            el.className = !valid ? "sensor invalid" : d < threshold ? "sensor hit" : "sensor";
-            el.textContent = valid ? d.toFixed(2) : "N/A";
-            el.title = `Ray ${i + 1}: ${displayNumber(d, 3)} m`;
-            return el;
-          }),
-        );
+        renderSensing(s);
+        plotMotion(s);
         // The controller publishes an append-only history per session.
         const lastId = s.events[s.events.length - 1]?.id || 0;
         const historyKey = s.session + "/" + lastId;
@@ -1052,6 +2009,9 @@
     </script>
     <script type="module">
       import RobotWindow from "./RobotWindow.js";
+      import { renderOwnerHistory, receiveReceipts } from "./receipts.js";
+      window.renderOwnerHistory = renderOwnerHistory;
+      window.receiveReceipts = receiveReceipts;
       const captureToken = new URLSearchParams(location.search).get("capture");
       if (captureToken) {
         const headers = { "X-Capture-Token": captureToken, "Content-Type": "application/json" };

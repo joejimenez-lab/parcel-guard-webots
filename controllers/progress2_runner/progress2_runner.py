@@ -7,6 +7,12 @@ from lockbox.webots_harness import Harness
 h = Harness()
 checks = {}
 error = None
+parcel_evidence = {}
+
+def capture_parcel(stage):
+    # Capture the full public status so that the Robot Window can replay each
+    # measurement, including the actual hinge angle, bolt travel and event log.
+    parcel_evidence[stage] = dict(h.latest)
 
 def restart():
     count = h.latest['recovery_count']
@@ -89,9 +95,50 @@ try:
     }
     h.require(lambda s: s['secured'], 'Strong-impact recovery did not secure')
     checks['impact_during_access']['measured_secure_recovery'] = True
+    h.advance(15); h.reset()
+    # Freeze real, in-range empty readings while a courier opens the box.
+    # Only the independent side view can now observe the arriving parcel.
+    h.access('courier', 'freeze-empty')
+    h.send('sensor_fault', mode='frozen_overhead')
+    h.require(lambda s: s['overhead_frozen'] and s['parcel_check'] == 'agree',
+              'Overhead array did not freeze while empty')
+    capture_parcel('frozen_empty')
+    h.send('parcel_in', animate=True)
+    h.require(lambda s: s['parcel_check'] == 'disagree' and s['fault_reason'] == 'sensor',
+              'Side beams missed parcel behind frozen overhead readings')
+    h.require(lambda s: s['door'] == 'closed' and s['latch'] == 'locked',
+              'Box failed to close and relock during parcel disagreement')
+    h.send('access', role='owner', code='1357', request_id='conflict-denial')
+    h.require(lambda s: s['last_access_result'] is False, 'Access granted with conflicting parcel views')
+    capture_parcel('hidden_parcel')
+    conflict = h.latest
+    h.send('sensor_restore')
+    h.require(lambda s: s['secured'] and s['parcel'] == 'present' and not s['overhead_frozen'],
+              'Stable sensor agreement did not restore measured occupancy')
+    capture_parcel('restored')
+    checks['frozen_overhead'] = {
+        'unchanged_valid_overhead': (conflict['parcel_distances_m'] == parcel_evidence['frozen_empty']['parcel_distances_m']
+                                     and not conflict['overhead_present']),
+        'independent_side_detection': conflict['side_present'] and not parcel_evidence['frozen_empty']['side_present'],
+        'unknown_occupancy': conflict['parcel'] == 'unknown' and not conflict['secured'],
+        'access_cancelled_and_denied': conflict['grant'] == 'none' and not conflict['owner_code_used'],
+        'bolt_engaged_during_fault': conflict['latch'] == 'locked' and conflict['door'] == 'closed',
+        'no_delivery': 'delivery' not in h.latest['event_kinds'] and not h.latest['delivery_pending'],
+        'stable_recovery': (h.latest['overhead_present'] and h.latest['side_present']
+                            and h.latest['parcel_check'] == 'agree' and 'sensor_recovered' in h.latest['event_kinds']),
+        'unverified_transfer_flagged': 'tamper' in h.latest['event_kinds'],
+    }
+    h.advance(12)
+    h.access('owner', 'recover-collection')
+    h.send('parcel_out', animate=True)
+    h.require(lambda s: s['parcel'] == 'empty', 'Unable to collect after recovery')
+    h.close()
+    checks['frozen_overhead']['owner_collection_after_recovery'] = (
+        'retrieval' in h.latest['event_kinds'] and h.latest['event_kinds'].count('sensor_fault') == 1)
 except Exception as exc:
     error = str(exc)
 
-h.finish({'passed': error is None and len(checks) == 7 and all(all(group.values()) for group in checks.values()),
+h.finish({'passed': error is None and len(checks) == 8 and all(all(group.values()) for group in checks.values()),
+          'parcel_evidence': parcel_evidence,
           'checks': checks, 'runner_error': error, 'final_status': h.latest,
           'observed_peak_m_s2': max((s.get('motion_peak_m_s2', 0) for s in h.trace), default=0)}, 'webots_progress2.json')

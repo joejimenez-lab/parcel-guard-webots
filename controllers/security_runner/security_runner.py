@@ -9,6 +9,7 @@ from lockbox.webots_harness import Harness
 h=Harness()
 replies=h.robot.getDevice('security_rx');replies.enable(h.dt)
 checks={};snapshots={};error=None
+receipts = []
 password=os.environ.get('PARCEL_GUARD_OWNER_PASSWORD','owner-5650')
 private_values=[]
 
@@ -67,6 +68,21 @@ try:
     access(second['code'],'courier','delivery-two');h.send('parcel_in');h.advance(15);h.close()
     checks['repeat_delivery_without_reset']={'same_policy_session':h.latest['session']==original_session,
         'second_delivery_confirmed':h.latest['event_kinds'].count('delivery')==2}
+    h.require(lambda s: s['pending'] == 0, 'Delivery confirmations did not arrive')
+    snapshots['deliveries'] = h.latest
+    reply = require_owner(owner('delivery_receipts', token=token, request_id='history-1'))
+    receipts = reply['receipts']
+    events = h.latest['all_events']
+    secured = [e for e in events if e['kind'] == 'delivery']
+    checks['owner_receipts'] = {
+        'two_distinct_deliveries': [r['event_id'] for r in receipts] == [e['id'] for e in reversed(secured)],
+        'measured_timestamps': [r['secured_s'] for r in receipts] == [e['time'] for e in reversed(secured)]
+            and all(r['detected_s'] < r['secured_s'] for r in receipts),
+        'collection_attached_to_first_only': receipts[0]['collected_s'] is None
+            and receipts[1]['collected_s'] == next(e['time'] for e in events if e['kind'] == 'retrieval'),
+        'received_by_endpoint': all(r['acknowledged'] for r in receipts),
+        'receipt_has_no_secrets': all(value not in json.dumps(receipts) for value in private_values + [password]),
+    }
     expiring=require_owner(owner('issue_code',token=token,role='owner',ttl_s=30))
     h.advance(960)
     checks['expiry']={'expired_code_denied':denied(expiring['code'],'owner','expired-code')}
@@ -77,6 +93,8 @@ try:
     h.require(lambda s:s['secured'],'Lockdown did not reach measured closure')
     snapshots['lockdown']=h.latest
     old_owner_denied=not owner('clear_lockdown',token=token)['ok']
+    rejected = owner('delivery_receipts', token=token, request_id='history-2')
+    checks['owner_receipts']['signed_out_denied'] = not rejected['ok'] and 'receipts' not in rejected
     checks['incident_lockdown']={'all_codes_revoked':all(c['revoked'] for c in h.latest['security']['credentials']),
         'old_owner_session_invalidated':old_owner_denied,
         'previously_valid_code_blocked':denied(live['code'],'owner','lockdown-code'),
@@ -92,6 +110,9 @@ try:
     login=require_owner(owner('owner_login',password=password))
     token=login['token']
     clear=require_owner(owner('clear_lockdown',token=token));h.advance(9)
+    restored = require_owner(owner('delivery_receipts', token=token, request_id='history-3'))['receipts']
+    checks['owner_receipts']['survived_restart'] = (
+        restored == [{**receipts[0], 'tracking_ended': 'tamper'}, receipts[1]])
     old_still_revoked=denied(live['code'],'owner','after-clear-old-code')
     fresh=require_owner(owner('issue_code',token=token,role='owner',ttl_s=300))
     access(fresh['code'],'owner','after-clear-owner');h.send('parcel_out');h.advance(15);h.close()
@@ -104,5 +125,6 @@ try:
 except Exception as exc:
     error=str(exc)
 
-h.finish({'passed':error is None and len(checks)==10 and all(all(group.values()) for group in checks.values()),
-          'checks':checks,'runner_error':error,'snapshots':snapshots,'final_status':h.latest},'webots_security.json')
+h.finish({'passed':error is None and len(checks)==11 and all(all(group.values()) for group in checks.values()),
+          'checks':checks,'runner_error':error,'snapshots':snapshots,'owner_receipts':receipts,
+          'final_status':h.latest},'webots_security.json')

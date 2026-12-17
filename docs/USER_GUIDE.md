@@ -1,42 +1,74 @@
-# Parcel Guard User Guide
+# Parcel Guard user guide
 
-## Current interactive workflow
+## Start the simulator
 
-Open `worlds/delivery_box.wbt` in Webots R2025a, select real-time speed and open its Robot Window. The interactive controller enables layered security and local checkpoints by default. The Owner console and Request access controls serve different purposes. Sign in to manage codes, then use a code to open the box.
+Use Webots R2025a with Python 3.10 or newer. Open [delivery_box.wbt](../worlds/delivery_box.wbt), select real-time speed, and open the **Robot Window** for Parcel Guard. Let the simulation run until the box has stable readings. A fresh project starts with an empty, secured box.
 
-1. Enter the local demo owner password **owner-5650** in the owner console and sign in. No authenticator, second device or timed code is needed.
-2. Create a courier code and choose a lifetime of 1, 5 or 15 simulated minutes. Copy the generated eight-digit value; it is returned once and is absent from event exports. Select Courier delivery under Request access, enter the code and unlock.
-3. Wait for the door to open, then use Test controls to place the parcel. Close and secure. Delivery is recorded after measured door closure and bolt locking.
-4. Create an Owner collection code, select Owner collection under Request access and use it to retrieve the parcel. Create a new courier code for another delivery; a policy reset is unnecessary.
-5. Revoke an unused code from its credential row when access should be cancelled. Codes also stop working after one use or expiry.
+Choose **Verify owner** after entering the local demo password **owner-5650**. Signing in lets you manage codes and see delivery receipts. Opening the door requires a separate one-use code.
 
-Owner sessions last five simulated minutes. You can sign in again immediately using the same password; a new sign-in invalidates the old session. Five incorrect passwords trigger a 60-simulated-second pause. `PARCEL_GUARD_OWNER_PASSWORD` can configure the password at first initialization; saved state retains its verifier. Existing checkpoints upgrade automatically without resetting issued codes or incidents.
+## Make a delivery
 
-## Security incidents
+1. In the owner console, select **Courier delivery**. Choose 1, 5 or 15 simulated minutes. Select **Create one-use code** and copy all eight digits, including any leading zeros.
+2. Under **Request access**, choose **Courier delivery**, enter the code and select **Unlock**. The controller consumes the code at approval. The access window lasts up to 20 simulated seconds.
+3. Wait for the door to open. Under **Test controls**, select **Place parcel**. The overhead grid and the five horizontal beams should both detect the parcel. The delivery is still pending while the door is open.
+4. Choose **Close and secure**. Wait until the door closes and the bolt locks. The controller records a delivery once both views confirm the parcel and the box is secure.
+5. For pickup, issue a fresh **Owner collection** code. Select the matching purpose under **Request access** and unlock. After the door opens, select **Remove parcel**, then **Close and secure**. Issue another courier code for the next delivery.
 
-An unexplained impact, opening or parcel movement triggers lockdown. All issued codes are revoked, the current owner session ends, and active access is cancelled. The controller attempts closure and locks only after measured feedback permits it. A physically secured box can still be in administrative lockdown.
+Use **Revoke** on an unused credential to cancel it. An owner session lasts five simulated minutes. Signing in again invalidates the previous session. Five incorrect password attempts pause sign-in for 60 simulated seconds. Code entry has its own 60-second pause after five failed attempts within five simulated minutes.
 
-To recover, sign in with the owner password again, then clear lockdown after physical security is confirmed. Old credentials remain revoked. Issue a fresh access code afterward. The interactive panel hides the fixture reset. Restarting the controller or world retains lockdown.
+## Read or print a delivery receipt
 
-## Recovery and fault controls
+While signed in, find **Delivery receipts** below the access controls. Choose a delivery number. The newest delivery appears first. Times are in simulated seconds.
 
-- **Restart controller** reloads saved events, credential state and any lockdown. It cancels active access, discards owner sessions and closes before locking. The control is enabled when the panel shows Saved locally.
-- **Impact** creates an ordinary unapproved disturbance. In security mode it can trigger incident lockdown. **Strong impact** is intended to demonstrate detection during approved open-door access; it applies a stronger force relative to the door.
-- **Invalid sensor** injects an impossible distance. Access is disabled until Restore sensor supplies three stable valid readings. Unresolved faults prevent lockdown clearance.
-- **Disconnect link / Restore link** demonstrate the durable sender queue. Events remain pending until acknowledged. The simulated receiver saves each alert before sending an acknowledgment. The saved Webots recovery test shows one alert after a lost acknowledgment and both controllers restarting. See `results/webots_alert_recovery.json`.
-- **Block bolt / Release bolt** and **Block door / Release door** demonstrate measured fault detection and recovery.
-
-Local state is stored in `.runtime/lockbox-state.json` with private file permissions. It includes the private credential digest key and password verifier and is not encrypted or protected against malicious host access. Do not share runtime files. The project ZIP excludes them. A damaged/unwritable checkpoint disables access; preserve it when diagnosing the fault.
-
-## When something looks wrong
-
-| Symptom | Action |
+| Field | Meaning |
 |---|---|
-| The box says it is locked but still refuses access | Review the incident banner. Sign in again and clear lockdown once the door and bolt are secure. |
-| A code no longer works | Check its purpose and expiry. Preserve leading zeros. A successful grant consumes the code even if the door is closed early. |
-| Sign-in or code entry is paused | Let the simulation run until the displayed cooldown ends. A paused simulation does not advance the timer. |
-| The parcel is present but delivery is missing | Wait for closure and measured bolt locking. Check for obstruction, invalid feedback or a restart during placement. |
-| Events stay pending | Restore the message link and inspect the receiver storage warning. The database is in `.runtime/alert-receipts.sqlite3`. Keep the files intact and correct storage permissions before retrying. |
-| The example needs a clean start | Open a fresh copy of the release. Keep the previous copy to preserve the audit and incident state. |
+| Parcel detected | Both sensor views confirmed placement during approved courier access. |
+| Box secured | The parcel remained inside when the door closed and the bolt locked. |
+| Collection | The time of an authorized pickup, **Awaiting pickup** or **Tracking ended**. |
+| Notification | **Receiver confirmed** means the local receiver acknowledged the delivery event. An offline box can show **Awaiting acknowledgment** after a completed delivery. |
 
-The classroom console holds up to 128 issued credentials in a policy session. The original numerical benchmark uses fixed PINs in isolated fixture worlds. They cannot open the interactive box. The [class guide](FINAL_PRESENTATION_GUIDE.md) walks through the current workflow.
+Choose **Save receipt** to download an HTML file. Open it offline in a browser and use Print to make a paper copy or save as PDF. The file captures the status at export. Save a new copy after collection or after a delayed acknowledgment arrives.
+
+Tracking ends if a controller restart, tampering, sensor fault or new parcel detection interrupts an open record. Parcel Guard keeps the original delivery and leaves later pickups unassigned to it. The receipt is a local simulation record. No message goes to a phone or delivery service.
+
+## Demonstrate a frozen overhead array
+
+Start with an empty, secured box. This exercise uses real measured distances and deliberately holds the 25 overhead readings constant.
+
+1. Issue and use a courier delivery code. Wait for the door to open.
+2. In **Test controls**, choose **Freeze overhead**, then **Place parcel**. In **Inside the box**, compare the unchanged overhead distances with the shorter side readings.
+3. The panel briefly checks the two views. Eight consecutive disagreements trigger **Parcel sensors disagree.** Access ends, the door closes and the bolt locks. The panel reports unknown occupancy. No delivery receipt is created.
+4. Select **Restore sensor**. After three matching samples, the controller sees the parcel. Because the grant ended before the placement could be confirmed, the controller reports unapproved movement and enters lockdown.
+5. Sign in again. Once the readings agree and the door and bolt are secure, choose **Clear lockdown**. Generate a new **Owner collection** code to remove the parcel.
+
+A mismatch means the controller cannot confirm occupancy. The test deliberately freezes the overhead array, but a real disagreement alone would not tell you which sensor failed. An object missed by both views can still escape detection.
+
+## Other test controls
+
+| Control | What to watch |
+|---|---|
+| **Disconnect link** and **Restore link** | Local sensing and access continue. Pending events drain after the receiver acknowledges them. |
+| **Drop 3 ACKs** | The sender retries events. A repeated event identity and matching payload leave the original receiver record intact. |
+| **Impact** and **Strong impact** | An unexpected impact can trigger lockdown. A strong impact can also interrupt an approved opening. |
+| **Restart controller** | The box reloads its saved events, credential state and lockdown. Owner sessions end. The controller cancels active grants and unconfirmed deliveries. |
+| **Invalid sensor** and **Restore sensor** | An impossible distance blocks access. Three stable, valid readings allow recovery. |
+| **Block bolt** or **Block door** | Measured motion fails to reach its target. Choose **Release bolt** or **Release door**, then wait for the actual position to recover. |
+
+**Restart controller** restarts the box only. The [two-controller experiment](../results/webots_alert_recovery.json) separately drops an acknowledgment, pauses the link, restarts both controllers and resumes transmission. It ends with one saved tamper record for that event and an empty sender queue.
+
+## Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| The box is physically locked but refuses access | Check for a fault or lockdown. Resolve faults, sign in again, then clear lockdown after measured security returns. Issue fresh codes. |
+| A code fails | Check purpose, expiry and leading zeros. A successful grant consumes the code even if the door closes early. A courier cannot open an occupied box. |
+| The console has paused entry | Let the simulation run. A paused simulation also pauses the cooldown timer. |
+| The parcel is visible but a receipt is missing | Check the two parcel views, door and bolt. A fault, tamper event or restart can cancel a pending delivery. Verify owner sign-in before opening the receipt list. |
+| Events stay pending | Restore the link. Check the receiver storage warning and local file permissions. Keep the database intact. |
+| The saved project starts in lockdown | Recovery preserves incidents. Sign in and clear lockdown after verifying the measured state. Use another extracted project for a clean rehearsal. |
+
+## Local state
+
+The sender saves `.runtime/lockbox-state.json`. The receiver saves `.runtime/alert-receipts.sqlite3`. The sender checkpoint contains a password verifier and the private digest key. Keep both files private. A damaged or unwritable checkpoint blocks access. Preserve it when diagnosing a fault.
+
+The environment variable `PARCEL_GUARD_OWNER_PASSWORD` changes the initial owner password for a fresh project. An existing checkpoint retains its saved verifier. The demonstration supports 128 issued credentials per policy session. Fixed PINs used by the numerical benchmarks cannot open the interactive box. See the [presentation guide](FINAL_PRESENTATION_GUIDE.md) for the class walkthrough.

@@ -37,6 +37,49 @@ class SecurityTests(unittest.TestCase):
     def test_password_only_sign_in_requires_no_other_fields(self):
         self.assertTrue(self.login()['ok'])
 
+    def receipts(self, token, now=8, box=None):
+        return (box or self.box).security_command(
+            {'action': 'delivery_receipts', 'request_id': 'read-1', 'token': token}, now, Sensors())
+
+    def test_receipt_query_is_private_read_only_and_requires_a_live_session(self):
+        token = self.login()['token']
+        before = self.box._state()
+        count = len(self.box.history)
+        self.assertEqual(self.receipts(token), {'ok': True, 'request_id': 'read-1', 'receipts': []})
+        self.assertEqual(self.box._state(), before)
+        self.assertEqual(len(self.box.history), count)
+        for invalid in [None, {}, 'invalid']:
+            self.assertNotIn('receipts', self.receipts(invalid))
+        self.assertNotIn('receipts', self.receipts(token, 302))
+        self.assertNotIn('receipts', self.box.status(302, Sensors()))
+
+    def test_pending_placement_gets_no_receipt_and_ack_changes_only_notification(self):
+        token = self.login()['token']
+        code = self.issue(token)['code']
+        self.assertTrue(self.box.request_access(code, 3, Sensors(), 'first', 'courier'))
+        self.box.tick(4, Sensors(door_open=True, latch_locked=False, parcel_present=True))
+        self.assertEqual(self.receipts(token, 4)['receipts'], [])
+        self.box.request_close(5)
+        self.box.tick(6, Sensors(parcel_present=True))
+        record, = self.receipts(token)['receipts']
+        self.assertEqual((record['detected_s'], record['secured_s']), (4, 6))
+        self.assertFalse(record['acknowledged'])
+        self.assertTrue(self.box.acknowledge(self.box.session, record['event_id']))
+        self.assertEqual(self.receipts(token)['receipts'], [{**record, 'acknowledged': True}])
+
+    def test_interruption_breaks_collection_association_but_keeps_delivery(self):
+        token = self.login()['token']
+        self.box._event('parcel_detected', 2)
+        self.box._event('delivery', 3)
+        recovered = self.restart()
+        self.assertNotIn('receipts', self.receipts(token, 6, recovered))
+        recovered._event('retrieval', 6)
+        fresh = self.login(recovered, 7)['token']
+        record, = self.receipts(fresh, 8, recovered)['receipts']
+        self.assertEqual(record['tracking_ended'], 'controller_recovered')
+        self.assertIsNone(record['collected_s'])
+        self.assertEqual(record['secured_s'], 3)
+
     def test_wrong_password_cannot_sign_in(self):
         result=self.box.security_command({'action':'owner_login','password':'wrong'},1,Sensors())
         self.assertFalse(result['ok'])

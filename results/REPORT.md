@@ -15,6 +15,19 @@ The box classified **60 of 60 scenarios correctly**. It consumed 45 separate cod
 
 Each of 15 rounds shuffled three blocks using seed 20261216. Delivery and collection remained paired. After each incident the owner signed in again to clear lockdown. There were 0 false alarms across 45 non-tamper cases. A separate [security run](webots_security.json) checks denials, revocation, expiry and restart.
 
+The 15 incidents produced 22 distinct tamper events. A forced opening can register both an impact and unauthorized door movement. The receiver deduplicates retries of the same event ID within a session.
+
+## Delivery receipts for the owner
+
+The [security run](webots_security.json) passed 35 assertions in 11 groups. The signed-in owner requested these records after two deliveries and one collection. Times are simulated seconds.
+
+| Delivery event | Detected | Closed and locked | Collected | Receiver acknowledged |
+|---:|---:|---:|---:|---|
+| 24 | 11.040 | 12.704 | Awaiting collection | Yes |
+| 17 | 3.840 | 5.504 | 7.584 | Yes |
+
+The first collection matched the first delivery. After the second delivery, tampering invalidated the owner's session and ended tracking for that parcel. The original records survived a restart. The console offers **Save receipt** as a printable HTML file. A sensor fault, a restart or a new parcel detection also ends tracking so a later collection cannot be assigned to an earlier parcel.
+
 ## Proposal benchmark with fixed test codes
 
 The original benchmark uses fixed fixture PINs for comparison with earlier reports. The managed scenarios above use the interactive access policy. The two sets have different protocols and should be read separately.
@@ -44,20 +57,21 @@ Rows are ground truth, columns are predictions. Every final sequence has recorde
 | Tamper | 0 | 0 | 0 | 15 |
 
 Context-aware controller macro F1: **1.00**. Measured motion-only baseline: **0.10**.
-The baseline predicts tamper if the recorded acceleration peak exceeds 10.2 m/s² or the recorded door angle varies by >0.05 rad. It has no code or parcel context. Its predictions are computed per trial from measured traces; its confusion matrix is saved in JSON. It is a simple reference baseline, not an optimized competing classifier.
+The motion baseline flags tamper when peak acceleration exceeds 10.2 m/s² or door travel exceeds 0.05 rad. It has no code or parcel context. The JSON report includes its confusion matrix.
 
 ## Reproducibility and sensing
 
 - Webots R2025a, 32 ms physics/device timestep, world random seed 42.
 - Separate development set: seed 5650, 60 sequences, macro F1 1.00. Final set: seed 20260930, 60 sequences. Parcel set: seed 20260931.
-- Frozen parameters in `config/evaluation.json`. The manifest checks that code and parameters do not change during evaluation. These are separate generated scenario sets, not independent real-world data.
-- 25 generic distance rays, Gaussian relative standard deviation 0.5%, enter/exit thresholds 0.40/0.43 m, three stable samples. Final trials include boundary placements and dimensions 0.12–0.29 × 0.12–0.25 × 0.10–0.24 m.
+- Frozen parameters in `config/evaluation.json`. The manifest checks that code and parameters do not change during evaluation. The scenario sets come from the same simulator.
+- The 25 overhead rays and five horizontal rays each use 0.5% relative noise. Their respective entry and exit thresholds are 0.40/0.43 m and 0.52/0.55 m. Three matching samples confirm occupancy. Final trials include boundary placements and dimensions 0.12–0.29 × 0.12–0.25 × 0.10–0.24 m.
+- The overhead view scored 50/50 and the side view scored 50/50. The two views agreed in 50/50 placements. [Trial readings](parcel_trials.csv) include all 30 distances.
 - Presence sensitivity 100%; specificity 100%. False negatives 0/25; false positives 0/25.
 - Initial idle acceleration peak 9.811 m/s² (gravity included); impact threshold 13.0 m/s². Gravity is expected in these raw readings. Thresholds are fixed before the reported run.
 
 ## Latency interpretation
 
-The local event queue is filled in the same Python iteration as the first sampled impact threshold crossing, so the measured sensor-to-queue delay is 0 simulated seconds in all 30 trials. This is a discrete-time scheduling result, not a claim of zero physical or network latency. Device sampling is 32 ms; dashboard/status publishing is 96 ms. The independent Supervisor observed the alert within 0.224 simulated seconds of sending each stimulus. Network and video rendering delays are excluded from the proposal latency metric.
+The local event queue is filled in the same Python iteration as the first sampled impact threshold crossing, so the measured sensor-to-queue delay is 0 simulated seconds in all 30 trials. This metric measures the simulator schedule. Devices sample every 32 ms and the panel updates every 96 ms. The independent Supervisor observed the alert within 0.224 simulated seconds of sending each stimulus. Network and video rendering delays are excluded from the proposal latency metric.
 
 ## Additional failure checks
 
@@ -70,13 +84,25 @@ The local event queue is filled in the same Python iteration as the first sample
 
 ## Recovery and fault checks
 
-- 26 additional Python regressions passed, including abrupt child-process exit, persisted code use/replay/cooldown state, clock epochs, corrupted storage and failed writes.
-- 7 Webots scenario groups passed: offline restart with ten impacts, reset protection, recovered ACK/retry delivery, restart during access, invalid sensor range, frozen bolt feedback and strong impact during owner access. Details: `webots_progress2.json`.
-- 48 dashboard checks passed. The panel shows saved state and recovery count, explains storage faults, and exposes restart, strong-impact and sensor-fault fixtures.
+- 31 additional Python regressions passed, including abrupt child-process exit, persisted code use/replay/cooldown state, clock epochs, corrupted storage and failed writes.
+- 8 Webots scenario groups passed: offline restart with ten impacts, reset protection, recovered ACK/retry delivery, restart during access, invalid sensor range, frozen bolt feedback, strong impact during owner access and frozen overhead readings. See [recovery evidence](webots_progress2.json).
+- 69 dashboard checks passed. The panel shows saved state and recovery count, explains storage faults, and exposes restart, strong-impact and sensor-fault fixtures.
 - Interactive `delivery_box.wbt` uses `.runtime/lockbox-state.json`. Checkpoints use a checksum, flushed file data and atomic replacement. A storage fault disables access. The audit JSONL remains separate.
 - Recovery preserves session/event IDs, the unacknowledged outbox, consumed credentials, replay IDs and cooldown. Active access is cancelled and closure is measured before locking. A new world epoch expires old codes. A new session is rejected while events await ACK.
 - A separate 35 m/s² acceleration threshold reports strong impacts even during authorized access, closing or settling. A usable accelerometer remains effective when another device is invalid. This fixed simulation threshold needs hardware calibration.
-- Finite but impossible distance/joint readings now cause sensor faults. Frozen bolt feedback is detected during commanded motion by the existing timeout; plausible frozen parcel readings remain unresolved.
+- Out-of-range readings cause sensor faults. A bolt that fails to reach its target times out during commanded motion.
+
+## Detecting a parcel hidden from the overhead array
+
+The fixture held the 25 overhead readings at their empty values during a courier deposit. Five independent rays crossed the box 8 cm above its floor. Their shortest reading changed when the parcel arrived.
+
+| Stage | Shortest overhead ray (m) | Shortest side ray (m) | Views | Reported occupancy |
+|---|---:|---:|---|---|
+| Empty box | 0.5944 | 0.5993 | agree | empty |
+| Parcel inside, overhead frozen | 0.5944 | 0.1641 | disagree | unknown |
+| Overhead restored | 0.2814 | 0.1642 | agree | present |
+
+The first mismatch blocked new grants and delivery confirmation. Eight consecutive mismatches raised a fault and cancelled active access. The door closed and the bolt locked. The controller denied a new access request and recorded no delivery. Three matching samples restored occupancy sensing. With the grant cancelled, the newly visible parcel triggered a tamper event. The recovery fixture used fixed credentials for the subsequent collection. The interactive policy additionally requires owner review and lockdown clearance.
 
 ## One tamper record after a lost acknowledgment
 
@@ -97,9 +123,9 @@ A blocked commit and a conflicting payload with the same event identity both pre
 
 ## Scope and limitations
 
-The interactive owner workflow adds 31 Python security tests and 10 Webots security groups: secure default, owner password, revocation, delivery/collection, another delivery without reset, expiry, lockdown, restart persistence, fresh owner recovery and redaction. Fixed 2468/1357 codes are disabled in the interactive world. Owner sessions require only the owner password, expire after 300 simulated seconds, and are invalidated by restart or tampering. A tamper event revokes every outstanding code. A new password sign-in and measured closure/locking are required to clear lockdown; reset cannot bypass it. New eight-digit code plaintext is returned privately once; shared status and audit exports contain metadata only. Owner password verifiers use PBKDF2-HMAC-SHA256; issued codes use a keyed digest. Digest keys remain in the local private checkpoint. Owner sessions and delivery-code lifetimes use simulation time. The local UI, fixture and test reply channel are not a secure production transport.
+The interactive owner workflow passed 34 Python security tests. Owner sessions expire after 300 simulated seconds and end at restart or tamper. Lockdown revokes prior codes. Clearance requires a fresh sign-in, consistent parcel readings, measured closure and locking. Shared telemetry excludes the password, session token and plaintext access codes. The host still has access to local secrets and fixture controls.
 
-The tests use one parcel and a simulated notification endpoint. Controller decisions use devices; only the separate Supervisor fixture knows scene coordinates. The baseline suite uses demo PINs; the default interactive workflow uses password sign-in and managed one-use codes. Cryptographic primitives do not establish production security: cloud identity, TLS and tamper-resistant local storage are outside this simulation. Local tests cover controller restarts with both stores intact. Physical power interruption, storage loss and any external notification service are outside the measured scenario. Pending delivery confirmation is cancelled on restart because uninterrupted custody cannot be inferred. Runtime JSONL is an audit export, not the recovery database. The door/bolt model demonstrates motion and feedback; it is not a forced-entry strength test. Fault detection covers non-finite/range feedback and target timeouts; plausible stuck-at parcel readings remain a limitation. No conclusions about real Wi-Fi, TLS, delivery services, outdoor weather or physical security are claimed.
+These experiments cover one simulated parcel box. The controller reads devices while separate Supervisors arrange the scene. Both sensor views can miss the same object, and disagreement alone cannot identify the faulty device. The tests assume both local stores survive a restart. Physical power loss, forced entry, actual networking and delivery to a phone remain untested.
 
 ## Demonstration
 

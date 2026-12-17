@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parcel Guard · Recorded Webots replay</title>
+    <style>
+      :root {
+        --navy: #081e32;
+        --ink: #0d2b40;
+        --muted: #465e6e;
+        --line: #cfdee4;
+        --teal: #006c64;
+        --red: #a32d33;
+        --amber: #8e4d00;
+        --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        --aqua: #60ecda;
+        --gold: #ffcc65;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #eef3f5;
+        color: var(--ink);
+        font:
+          16px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1220px;
+        margin: auto;
+        padding: 0 26px 24px;
+      }
+      header,
+      .brand,
+      .row,
+      .credential-row,
+      footer,
+      .head-info,
+      #confirmation,
+      #phase,
+      figcaption,
+      figcaption span,
+      .heads {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      p,
+      figure {
+        margin: 0;
+      }
+      .instrument header {
+        padding: 15px 0;
+        border-bottom: 1px solid #345168;
+      }
+      .brand {
+        gap: 11px;
+        font-size: 23px;
+        font-weight: 740;
+        letter-spacing: -0.85px;
+      }
+      .brand svg {
+        width: 34px;
+        height: 34px;
+      }
+      .head-info {
+        gap: 18px;
+      }
+      .tag {
+        font: 600 13px/1.35 var(--mono);
+        color: var(--muted);
+      }
+      #clock {
+        color: #bed1dc;
+        font-weight: 450;
+      }
+      #link,
+      #phase {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 650;
+      }
+      #link {
+        text-transform: capitalize;
+        color: var(--aqua);
+        font-size: 15px;
+      }
+      #link.offline {
+        color: var(--gold);
+      }
+      #link::before,
+      #scan-light {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        flex: none;
+      }
+      h1,
+      h2,
+      summary {
+        margin: 0;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        font-weight: 660;
+      }
+      h1 {
+        font-size: clamp(32px, 4.25vw, 54px);
+        letter-spacing: -0.037em;
+        margin: 10px 0;
+        max-width: 15ch;
+        text-wrap: balance;
+      }
+      h2,
+      summary {
+        font-size: 21px;
+      }
+      .instrument {
+        position: relative;
+        isolation: isolate;
+        color: #f7fcff;
+        --accent: var(--aqua);
+      }
+      .instrument::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--navy);
+        box-shadow: 0 0 0 100vmax var(--navy);
+        clip-path: inset(0 -100vmax);
+      }
+      .instrument.state-fault {
+        --accent: #ffaaa1;
+      }
+      .instrument.state-moving {
+        --accent: var(--gold);
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 0 22px;
+      }
+      .status-copy {
+        padding: 12px 0;
+      }
+      #phase {
+        color: var(--accent);
+        font: 700 13px var(--mono);
+        letter-spacing: 1.8px;
+        justify-content: flex-start;
+      }
+      #phase::before {
+        content: "";
+        height: 12px;
+        width: 24px;
+        background: repeating-linear-gradient(110deg, currentColor 0 4px, transparent 4px 8px);
+      }
+      #summary {
+        font-size: clamp(16px, 1.6vw, 19px);
+        color: #c3d7e4;
+        max-width: 43ch;
+        text-wrap: pretty;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 23px;
+        border-top: 1px solid #345168;
+        padding-top: 16px;
+      }
+      .metric,
+      .gauge span {
+        font-size: 14px;
+        color: #bfd4e2;
+      }
+      .metric strong {
+        display: block;
+        color: white;
+        font-size: clamp(18px, 2vw, 23px);
+        line-height: 1.25;
+        text-transform: capitalize;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+      }
+      #confirmation {
+        color: var(--aqua);
+        justify-content: flex-start;
+        align-items: baseline;
+        flex-wrap: nowrap;
+        margin-top: 17px;
+        font-size: 15px;
+        font-weight: 560;
+      }
+      #confirmation.warning {
+        color: var(--gold);
+      }
+      #confirmation.conflict {
+        color: #ffaaa1;
+      }
+      .scene {
+        width: 100%;
+        max-width: 515px;
+        justify-self: center;
+      }
+      #cutaway {
+        display: block;
+        width: 100%;
+      }
+      figcaption {
+        justify-content: center;
+        gap: 10px 25px;
+        color: #c6d8e5;
+        margin-top: 5px;
+        font-size: 14px;
+      }
+      figcaption b {
+        color: white;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      figcaption span {
+        gap: 7px;
+      }
+      .sample,
+      .beam-swatch {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--aqua);
+      }
+      .beam-swatch {
+        width: 18px;
+        height: 3px;
+        background: var(--gold);
+        border-radius: 0;
+      }
+      .gauges {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr;
+        gap: 4vw;
+        padding: 17px 0 22px;
+        border-top: 1px solid #345168;
+      }
+      .gauge {
+        position: relative;
+      }
+      .gauge strong {
+        float: right;
+        color: white;
+        font: 650 17px var(--mono);
+      }
+      .gauge small {
+        font-size: 13px;
+        display: block;
+        color: #aac1d0;
+      }
+      .track {
+        background: #345168;
+        height: 5px;
+        margin: 11px 0;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        background: var(--aqua);
+        height: 100%;
+        width: 0;
+      }
+      #bolt-track {
+        background: var(--gold);
+      }
+      #trace {
+        display: block;
+        width: 44%;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        height: 36px;
+      }
+      .motion small {
+        margin-top: 17px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 22px;
+        align-items: start;
+      }
+      .panel {
+        padding: 22px 24px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        min-width: 0;
+      }
+      #owner-security,
+      #access-panel {
+        align-self: stretch;
+      }
+      #owner-history,
+      details,
+      .telemetry {
+        grid-column: 1/-1;
+      }
+      #owner-security[hidden] + #access-panel {
+        grid-column: 1/-1;
+      }
+      #owner-login-form {
+        margin-top: 20px;
+      }
+      #unlock {
+        min-width: 32%;
+      }
+      #access-form .secondary {
+        flex: 1;
+      }
+
+      nav {
+        display: flex;
+        gap: 24px;
+      }
+      nav a {
+        color: #d9e6ed;
+        font-size: 15px;
+        text-decoration: none;
+        padding: 7px 2px;
+        font-weight: 520;
+      }
+      nav a:hover {
+        color: var(--aqua);
+        text-decoration: underline;
+      }
+      :target {
+        scroll-margin-top: 22px;
+      }
+      .motion small {
+        line-height: 1.25;
+      }
+      .panel h2 {
+        font-weight: 660;
+        letter-spacing: -0.025em;
+      }
+      .hint,
+      .result,
+      #security-description {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      .result:empty {
+        display: none;
+      }
+      .result.failure,
+      .alert,
+      .tag.waiting {
+        color: var(--amber);
+      }
+      .result.success {
+        color: var(--teal);
+      }
+      #security-strip.alert {
+        border-left: 3px solid var(--red);
+        padding-left: 12px;
+        margin-top: 12px;
+      }
+      #security-strip.alert p,
+      #delivery-warning {
+        color: var(--red);
+      }
+      #delivery-warning {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      form,
+      .actions {
+        margin-top: 14px;
+      }
+      .form-line {
+        display: flex;
+        gap: 10px;
+        align-items: end;
+      }
+      .form-line > div {
+        flex: 1;
+        min-width: 0;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: var(--ink);
+        border-radius: 6px;
+        padding: 9px 11px;
+        min-height: 42px;
+      }
+      input,
+      select {
+        width: 100%;
+        background: white;
+        border: 1px solid #9dafbb;
+      }
+      #code {
+        letter-spacing: 2px;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+        background: var(--teal);
+        color: white;
+        border: 1px solid transparent;
+      }
+      button:hover:enabled {
+        filter: brightness(0.92);
+      }
+      button:disabled,
+      input:disabled,
+      select:disabled {
+        cursor: not-allowed;
+        color: #637382;
+        border-color: var(--line);
+        background: #f1f5f7;
+      }
+      :focus-visible {
+        outline: 3px solid #ca7505;
+        outline-offset: 2px;
+      }
+      .secondary {
+        background: #f7fafb;
+        color: var(--ink);
+        border-color: #aec2ce;
+      }
+      .danger {
+        background: #fff9f8;
+        color: var(--red);
+        border-color: #e3b3b3;
+      }
+      .full {
+        width: 100%;
+        margin-top: 12px;
+      }
+      .issued-code {
+        display: block;
+        background: #e1f7f2;
+        color: #005b54;
+        padding: 10px 12px;
+        border-radius: 6px;
+        font: 700 26px var(--mono);
+        letter-spacing: 3px;
+        margin-top: 12px;
+        user-select: all;
+      }
+      .issued-code:empty {
+        display: none;
+      }
+      #credentials {
+        max-height: 185px;
+        overflow: auto;
+      }
+      .credential-row {
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 8px;
+      }
+      .credential-row small {
+        display: block;
+        color: var(--muted);
+      }
+      .credential-row button,
+      .compact {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+      details {
+        grid-column: 1/-1;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .lab {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      #fixture-ttl {
+        margin-top: 12px;
+      }
+      #courier-ttl {
+        width: 130px;
+      }
+      .events {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0;
+        max-height: 254px;
+        overflow: auto;
+      }
+      .events li {
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        gap: 9px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .events time {
+        color: var(--muted);
+        font: 12px/1.7 var(--mono);
+      }
+      .events b {
+        display: block;
+        font-weight: 600;
+      }
+      .events b::first-letter {
+        text-transform: uppercase;
+      }
+      .events .incident b {
+        color: var(--red);
+      }
+      .events small {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .events .empty {
+        display: block;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .telemetry {
+        display: flex;
+        gap: 20px 34px;
+        flex-wrap: wrap;
+        padding: 3px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .telemetry strong {
+        margin-left: 8px;
+        color: var(--ink);
+      }
+      .heads,
+      .map {
+        display: grid;
+        grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .heads {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 15px 0 6px;
+      }
+      .map + .heads {
+        margin: 5px 0 12px;
+        font-size: 12px;
+      }
+      .map + .heads span:first-child {
+        text-align: center;
+      }
+      .sensorgrid,
+      #beams {
+        display: grid;
+        grid-template-rows: repeat(5, 38px);
+        gap: 4px;
+      }
+      .sensorgrid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .sensor,
+      .beam {
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        background: #e8f0f3;
+        color: #3d5b70;
+        border-radius: 4px;
+        font: 500 14px var(--mono);
+      }
+      .sensor.hit {
+        background: #0d786f;
+        color: white;
+        font-weight: 700;
+      }
+      .beam {
+        position: relative;
+        color: #5c4422;
+        background: #ffefd0;
+        overflow: hidden;
+      }
+      .beam span {
+        position: relative;
+      }
+      .beam i {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 5px;
+        background: #c98c2f;
+      }
+      .beam.hit {
+        background: #ffd47a;
+        color: #462a0a;
+        font-weight: 700;
+      }
+      .beam.hit i {
+        background: #8b4900;
+      }
+      .sensor.invalid,
+      .beam.invalid {
+        background: #ffe6e2;
+        color: var(--red);
+      }
+      .sensing,
+      .event-panel {
+        align-self: stretch;
+      }
+      .event-panel {
+        display: flex;
+        flex-direction: column;
+      }
+      .events {
+        flex: 1;
+      }
+      #access-panel {
+        position: relative;
+      }
+      .instrument .tag {
+        white-space: nowrap;
+      }
+      @media (max-width: 1000px) {
+        .panel {
+          padding: 19px;
+        }
+        .deck {
+          gap: 12px;
+        }
+        .motion small {
+          width: 49%;
+        }
+        .sensor,
+        .beam {
+          font-size: 12px;
+        }
+        .form-line.issuance {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 800px) {
+        main {
+          padding: 0 18px 16px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+        }
+        nav a {
+          font-size: 14px;
+          padding: 2px 0;
+        }
+        .columns {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 14px;
+        }
+        .lab {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .sensor,
+        .beam {
+          font-size: 14px;
+        }
+        .form-line.issuance {
+          grid-template-columns: 1fr 1fr;
+        }
+        .deck {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .gauges {
+          gap: 18px;
+        }
+        .gauge strong {
+          float: none;
+          display: block;
+        }
+        .motion small {
+          width: auto;
+          margin-top: 27px;
+        }
+        .motion span {
+          white-space: nowrap;
+        }
+        #trace {
+          height: 23px;
+          width: 100%;
+          bottom: auto;
+          top: 48px;
+        }
+        .cards {
+          margin-top: 14px;
+          padding-top: 12px;
+        }
+        .metric strong {
+          font-size: 17px;
+        }
+        #confirmation {
+          margin-top: 12px;
+          font-size: 14px;
+        }
+        figcaption {
+          gap: 6px 12px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 650px) {
+        .deck {
+          grid-template-columns: 1fr;
+          padding: 9px 0 16px;
+        }
+        .scene {
+          max-width: 395px;
+        }
+        .status-copy {
+          padding: 8px 0 0;
+        }
+        h1 {
+          max-width: none;
+          font-size: clamp(26px, 6.5vw, 36px);
+        }
+        .gauges {
+          gap: 12px;
+          grid-template-columns: 1fr 1fr 1.15fr;
+        }
+        .gauge strong {
+          font-size: 16px;
+        }
+        .gauge small {
+          font-size: 12px;
+        }
+        .gauge span {
+          font-size: 13px;
+        }
+
+        .head-info {
+          gap: 12px;
+        }
+        .brand {
+          font-size: 20px;
+          gap: 8px;
+        }
+        .brand svg {
+          width: 28px;
+          height: 28px;
+        }
+        #link {
+          font-size: 14px;
+          gap: 5px;
+        }
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0 14px 16px;
+        }
+        .instrument header {
+          padding: 12px 0;
+        }
+        .tag {
+          font-size: 12px;
+        }
+        .panel {
+          padding: 16px;
+        }
+        input,
+        select,
+        button {
+          font-size: 16px;
+          min-height: 44px;
+        }
+        .form-line.issuance {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .sensor,
+        .beam {
+          font-size: 12px;
+        }
+        .heads,
+        .map {
+          gap: 9px;
+        }
+        .sensorgrid,
+        #beams {
+          gap: 3px;
+        }
+        .sensorgrid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .telemetry {
+          gap: 10px 20px;
+        }
+        #trace {
+          top: 47px;
+        }
+      }
+      @media (max-width: 390px) {
+        .form-line {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        #owner-login-form {
+          display: flex;
+        }
+        .sensor,
+        .beam {
+          font-size: 11px;
+        }
+        .gauge span {
+          font-size: 12px;
+        }
+        .gauge strong {
+          font-size: 14px;
+        }
+        .heads {
+          font-size: 12px;
+        }
+        .scene figcaption {
+          gap: 5px 10px;
+          font-size: 12px;
+        }
+        .scene figcaption b {
+          font-size: 12px;
+        }
+        .brand {
+          font-size: 18px;
+        }
+        .brand svg {
+          width: 24px;
+          height: 24px;
+        }
+        .head-info {
+          gap: 6px;
+        }
+        .gauges {
+          gap: 8px;
+        }
+        .gauge strong {
+          font-size: 13px;
+        }
+        .gauge small {
+          font-size: 12px;
+        }
+        .motion span {
+          font-size: 12px;
+        }
+        .panel {
+          padding: 13px;
+        }
+        #clock {
+          font-size: 11px;
+        }
+        #link {
+          font-size: 12px;
+        }
+      }
+
+      #replay-label { color:var(--gold); font-size:14px; font-weight:600; }
+      .instrument header { gap:12px; }
+      .instrument nav { order:initial; width:auto; gap:10px; }
+      .instrument button { font:inherit; font-weight:600; border-radius:6px; color:#d2e2ec;
+        border:1px solid #40627a; background:transparent; padding:9px 14px; }
+      .instrument button:hover:enabled { background:#21435a; color:#fff; filter:none; }
+      .instrument button:focus-visible { outline:3px solid #ffca5a; }
+      .instrument button:disabled { color:#809aa9; border-color:#2b485e; }
+      .instrument button[aria-pressed=true] { background:var(--aqua); color:var(--navy); border-color:var(--aqua); }
+      .replay-controls,.walk,.layers { display:flex; align-items:center; gap:12px; }
+      .replay-controls { justify-content:space-between; margin-top:16px; }
+      .walk { gap:7px; }
+      .walk #next { background:#ffca63; color:#162d41; border-color:#ffca63; }
+      .walk #next:hover { background:#ffda87; }
+      #steps { display:flex; margin:17px 0 0; gap:8px; }
+      #steps button { flex:1; text-align:left; color:#a7c1d2; border:none; border-radius:0;
+        border-top:3px solid #304d63; min-height:34px; padding:8px 0 0; font-size:15px; }
+      #steps button[aria-current=step] { color:#fcffff; border-top-color:var(--aqua); }
+      #steps button:hover { color:white; background:none; }
+      #steps b { font:500 13px var(--mono); color:var(--aqua); padding-right:7px; }
+      .deck { padding:6px 0 18px; min-height:400px; }
+      .scene { max-width:450px; }
+      .status-copy { min-width:0; }
+      h1 { font-size:clamp(31px,3.8vw,48px); max-width:19ch; }
+      #summary { min-height:4.2em; max-width:49ch; font-size:clamp(16px,1.6vw,18px); }
+      .cards { margin-top:16px; padding-top:12px; }
+      .layers { justify-content:center; flex-wrap:wrap; gap:6px; }
+      .layers button { padding:6px 12px; min-height:34px; font-size:14px; }
+      .layers button[aria-pressed=true] { background:#325267; color:white; border-color:#7599ae; }
+      figcaption { margin:0 0 10px; }
+      #cutaway[data-view=grid] .side-ray,
+      #cutaway[data-view=side] .grid-ray { display:none; }
+      #cutaway[data-view=side] #parcel-surface { opacity:.23; }
+      .motion small { margin-top:0; width:auto; }
+      #impact-track { background:var(--gold); }
+      .gauges { padding:14px 0 17px; }
+      .jump { display:flex; gap:15px; align-items:center; justify-content:space-between; margin-top:16px; }
+      .jump p { margin:0; max-width:62ch; font-size:15px; color:var(--muted); }
+      #receipts { flex:none; }
+      .columns { margin-top:16px; }
+      #owner-history { border-left:4px solid var(--teal); }
+      #owner-history header { padding:0; border:none; }
+      .events { max-height:270px; }
+      .events li { grid-template-columns:68px 1fr; }
+      #link { text-transform:none; }
+      footer { border-top:1px solid var(--line); padding-top:16px; font-size:13px; }
+      @media(max-width:900px) {
+        .deck { min-height:0; }
+        .replay-controls { margin-top:10px; }
+        .instrument button { font-size:14px; padding:8px 10px; }
+        .layers button { font-size:13px; padding:5px 7px; }
+        #steps button { font-size:13px; }
+        #steps b { display:none; }
+        #summary { min-height:0; }
+        .jump p { font-size:14px; }
+      }
+      @media(max-width:680px) {
+        .instrument header { padding:12px 0; gap:8px; }
+        .instrument .brand { font-size:19px; }
+        #replay-label { font-size:13px; }
+        .head-info { width:100%; }
+        .replay-controls { flex-wrap:wrap; gap:10px; }
+        .instrument nav { width:100%; gap:7px; }
+        .instrument nav button { flex:1; }
+        .deck { grid-template-columns:1fr; }
+        .walk { width:100%; justify-content:space-between; }
+        .walk #next { flex:1; }
+        #steps { margin-top:11px; }
+        #steps button { text-align:center; font-size:13px; line-height:1.2; }
+        .scene { max-width:360px; }
+        h1 { margin:6px 0; font-size:29px; max-width:none; }
+        .jump { align-items:stretch; flex-direction:column; gap:10px; }
+        .jump p { order:1; }
+        .columns { gap:12px; }
+        .gauge span { font-size:13px; }
+        .gauges { grid-template-columns:1fr 1fr 1.22fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="instrument" id="hero">
+        <header>
+          <div class="brand">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 36 36"
+              fill="none"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            >
+              <path d="M18 2 33 10v16l-15 8-15-8V10Z M3 10l15 8 15-8 M18 18v16" stroke="#60ebdc" />
+              <path d="M10.5 6 25.5 14v7" stroke="#ffca5a" />
+            </svg>
+            Parcel Guard
+          </div>
+          <span id="replay-label">Recorded Webots replay</span>
+          <div class="head-info">
+            <span class="tag" id="clock">Waiting for Webots</span><span id="link">Connecting</span>
+          </div>
+        </header>
+
+        <div class="replay-controls">
+          <nav aria-label="Recorded scenarios">
+            <button id="normal">Delivery &amp; security</button>
+            <button id="freeze">Frozen grid</button>
+          </nav>
+          <div class="walk">
+            <button id="prev" aria-label="Previous step">← Back</button>
+            <button id="next">Next →</button>
+          </div>
+        </div>
+        <nav id="steps" aria-label="Steps in this recording"></nav>
+        <section class="deck" aria-labelledby="headline">
+          <div class="status-copy">
+            <div id="phase">CONNECTING</div>
+            <h1 id="headline" role="status">Waiting for the lockbox.</h1>
+            <p id="summary">Door, bolt and parcel readings will appear when the simulation starts.</p>
+            <div class="cards">
+              <div class="metric">Door<strong id="door">—</strong></div>
+              <div class="metric">Bolt<strong id="latch">—</strong></div>
+              <div class="metric">Parcel<strong id="parcel">—</strong></div>
+            </div>
+            <div id="confirmation">
+              <span id="scan-light"></span><span id="scan-result">Waiting for both parcel sensors</span>
+            </div>
+          </div>
+          <figure class="scene">
+            <svg
+              id="cutaway"
+              viewBox="0 0 500 344"
+              role="img"
+              aria-labelledby="model-title model-description"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="model-title">Recorded sensor cutaway</title>
+              <desc id="model-description">
+                Door and bolt positions follow their sensors. The measured grid and side beams show where
+                objects interrupt the light paths.
+              </desc>
+              <defs>
+                <pattern id="crosses" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M9 12h6 M12 9v6" stroke="#86b6d2" opacity=".2" stroke-width=".85" />
+                </pattern>
+                <linearGradient id="floor" x2="0" y2="1">
+                  <stop stop-color="#18394c" />
+                  <stop offset="1" stop-color="#204b5c" />
+                </linearGradient>
+                <linearGradient id="steel" x2=".15" y2="1">
+                  <stop stop-color="#cae9f0" />
+                  <stop offset=".3" stop-color="#6893a9" />
+                  <stop offset="1" stop-color="#234960" />
+                </linearGradient>
+              </defs>
+              <rect width="500" height="344" fill="url(#crosses)" />
+              <g id="chassis"></g>
+              <g id="parcel-surface"></g>
+              <g id="measurements"></g>
+              <g id="rails"></g>
+              <g id="moving-door"></g>
+            </svg>
+            <figcaption>
+              <span><i class="sample"></i>Grid hits <b id="overhead-count">—</b></span>
+              <span><i class="beam-swatch"></i>Side hits <b id="beam-count">—</b></span>
+            </figcaption>
+
+            <div class="layers" role="group" aria-label="Show sensor layers">
+              <button data-view="all" aria-pressed="true">Both views</button>
+              <button data-view="grid" aria-pressed="false">Overhead</button>
+              <button data-view="side" aria-pressed="false">Side beams</button>
+            </div>
+          </figure>
+        </section>
+        <div class="gauges">
+          <div class="gauge">
+            <span>Door hinge</span>
+            <strong id="angle">—</strong>
+            <div class="track"><i id="door-track"></i></div>
+            <small>Angle from closed</small>
+          </div>
+          <div class="gauge">
+            <span>Lock bolt</span>
+            <strong id="bolt">—</strong>
+            <div class="track"><i id="bolt-track"></i></div>
+            <small>Travel from retracted</small>
+          </div>
+          <div class="gauge motion">
+            <span>Acceleration</span>
+            <strong id="motion">—</strong>
+
+            <div class="track"><i id="impact-track"></i></div>
+            <small>Peak on a 0–20 m/s² scale</small>
+          </div>
+        </div>
+      </div>
+      <div class="jump">
+        <p id="hint"></p>
+        <button id="receipts">Review sample receipts ↓</button>
+      </div>
+      <div class="columns">
+        <section class="panel" id="owner-history" hidden></section>
+        <section class="panel sensing" aria-labelledby="sensor-title">
+          <div class="row">
+            <h2 id="sensor-title">Inside the box</h2>
+            <span class="tag" id="scan-state">Waiting</span>
+          </div>
+          <p class="hint" id="sensor-description">
+            The overhead grid looks down. Five beams look across the floor, 8 cm above it.
+          </p>
+          <div class="heads"><b>Overhead</b><b>Side beams</b></div>
+          <div class="map">
+            <div
+              class="sensorgrid"
+              id="sensors"
+              aria-label="5 by 5 distance array in meters, back to front"
+            ></div>
+            <div id="beams" aria-label="Five side distances in meters, back to front"></div>
+          </div>
+          <div class="heads"><span>Front door</span><span>Meters</span></div>
+          <p id="map-description" class="hint"></p>
+        </section>
+        <section class="panel event-panel">
+          <div class="row">
+            <h2>Event delivery</h2>
+            <span class="tag" id="queue">—</span>
+          </div>
+          <p id="delivery-warning" role="alert" hidden></p>
+          <p class="hint" id="delivery">The queue holds events until the receiver acknowledges them.</p>
+          <ul id="events" class="events" aria-label="Recent events" tabindex="0">
+            <li class="empty">Waiting for events.</li>
+          </ul>
+
+        </section>
+      </div>
+      <footer>
+        <span>CS 5650 · Webots R2025a · Two recorded runs, each with its own simulation clock</span>
+        <span>Use ← and → to change steps.</span>
+        <button id="back-top" class="secondary compact">Back to steps ↑</button>
+      </footer>
+      <noscript>Open this file in a browser with JavaScript enabled to explore the recordings.</noscript>
+    </main>
+    <script>
+      const $ = id => document.getElementById(id);
+      const setText = (id,text) => $(id).textContent = text;
+      const displayNumber = n => n.toFixed(3);
+      const states = {"deliveries":{"time":12.96,"session":"0d80bb85656a","phase":"SECURED","door":"closed","latch":"locked","parcel":"present","link":"online","secured":true,"fault":false,"parcel_check":"agree","overhead_frozen":false,"overhead_present":true,"side_present":true,"parcel_distances_m":[0.5963,0.6001,0.5979,0.602,0.6012,0.5978,0.2866,0.2851,0.2857,0.5954,0.5993,0.2828,0.2851,0.2854,0.6011,0.6064,0.2835,0.283,0.2841,0.5997,0.5981,0.6074,0.5961,0.601,0.5994],"side_distances_m":[0.6039,0.1642,0.1651,0.1655,0.6011],"door_angle_rad":0.0,"latch_position_m":0.0798,"motion_peak_m_s2":9.810000248126272,"events":[{"session":"0d80bb85656a","id":9,"time":1.728,"kind":"owner_action_denied","detail":"issue_code: denied"},{"session":"0d80bb85656a","id":10,"time":1.792,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":11,"time":1.856,"kind":"owner_action","detail":"revoke_code: approved"},{"session":"0d80bb85656a","id":12,"time":1.92,"kind":"access_denied","detail":"code revoked"},{"session":"0d80bb85656a","id":13,"time":2.304,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":14,"time":2.368,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":15,"time":2.432,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":16,"time":3.84,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":3.84,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":17,"time":5.504,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":5.504,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":18,"time":5.792,"kind":"access_denied","detail":"code already used"},{"session":"0d80bb85656a","id":19,"time":6.176,"kind":"access_granted","detail":"owner"},{"session":"0d80bb85656a","id":20,"time":7.584,"kind":"retrieval","detail":"parcel removed","sensor_time":7.584,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":21,"time":9.536,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":22,"time":9.6,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":23,"time":11.04,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":11.04,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":24,"time":12.704,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":12.704,"queue_latency_s":0.0}],"pending":0,"delivered_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],"endpoint_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],"endpoint_duplicate_packets":0,"endpoint_storage_fault":false},"protected":{"time":44.256,"session":"0d80bb85656a","phase":"SECURED","door":"closed","latch":"locked","parcel":"present","link":"online","secured":true,"fault":false,"parcel_check":"agree","overhead_frozen":false,"overhead_present":true,"side_present":true,"parcel_distances_m":[0.6018,0.6017,0.5976,0.5978,0.6057,0.5983,0.2844,0.2842,0.2833,0.601,0.6038,0.2834,0.2853,0.2851,0.5995,0.602,0.2851,0.2889,0.2828,0.6039,0.6047,0.5986,0.5986,0.5986,0.6044],"side_distances_m":[0.598,0.1649,0.1654,0.1649,0.5944],"door_angle_rad":-0.0,"latch_position_m":0.08,"motion_peak_m_s2":9.809999999808985,"events":[{"session":"0d80bb85656a","id":12,"time":1.92,"kind":"access_denied","detail":"code revoked"},{"session":"0d80bb85656a","id":13,"time":2.304,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":14,"time":2.368,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":15,"time":2.432,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":16,"time":3.84,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":3.84,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":17,"time":5.504,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":5.504,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":18,"time":5.792,"kind":"access_denied","detail":"code already used"},{"session":"0d80bb85656a","id":19,"time":6.176,"kind":"access_granted","detail":"owner"},{"session":"0d80bb85656a","id":20,"time":7.584,"kind":"retrieval","detail":"parcel removed","sensor_time":7.584,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":21,"time":9.536,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":22,"time":9.6,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":23,"time":11.04,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":11.04,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":24,"time":12.704,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":12.704,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":25,"time":13.088,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":26,"time":43.872,"kind":"access_denied","detail":"code expired"},{"session":"0d80bb85656a","id":27,"time":44.256,"kind":"owner_action","detail":"issue_code: approved"}],"pending":1,"delivered_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],"endpoint_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],"endpoint_duplicate_packets":0,"endpoint_storage_fault":false},"lockdown":{"time":44.448,"session":"0d80bb85656a","phase":"LOCKDOWN","door":"closed","latch":"locked","parcel":"present","link":"online","secured":true,"fault":false,"parcel_check":"agree","overhead_frozen":false,"overhead_present":true,"side_present":true,"parcel_distances_m":[0.6018,0.6016,0.6001,0.6001,0.5949,0.6019,0.2866,0.2873,0.2875,0.5969,0.6015,0.2851,0.2839,0.2848,0.5993,0.5991,0.2851,0.2855,0.2844,0.5935,0.5966,0.6026,0.604,0.6023,0.5951],"side_distances_m":[0.5944,0.1653,0.1653,0.1644,0.6031],"door_angle_rad":0.0146,"latch_position_m":0.0801,"motion_peak_m_s2":14.30647162059739,"events":[{"session":"0d80bb85656a","id":13,"time":2.304,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":14,"time":2.368,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":15,"time":2.432,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":16,"time":3.84,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":3.84,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":17,"time":5.504,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":5.504,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":18,"time":5.792,"kind":"access_denied","detail":"code already used"},{"session":"0d80bb85656a","id":19,"time":6.176,"kind":"access_granted","detail":"owner"},{"session":"0d80bb85656a","id":20,"time":7.584,"kind":"retrieval","detail":"parcel removed","sensor_time":7.584,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":21,"time":9.536,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":22,"time":9.6,"kind":"access_granted","detail":"courier"},{"session":"0d80bb85656a","id":23,"time":11.04,"kind":"parcel_detected","detail":"parcel placed; awaiting closure and locking","sensor_time":11.04,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":24,"time":12.704,"kind":"delivery","detail":"parcel inside; door closed and bolt confirmed locked","sensor_time":12.704,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":25,"time":13.088,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":26,"time":43.872,"kind":"access_denied","detail":"code expired"},{"session":"0d80bb85656a","id":27,"time":44.256,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":28,"time":44.416,"kind":"tamper","detail":"impact detected","sensor_time":44.416,"queue_latency_s":0.0}],"pending":1,"delivered_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],"endpoint_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],"endpoint_duplicate_packets":0,"endpoint_storage_fault":false},"recovered":{"time":49.92,"session":"0d80bb85656a","phase":"SECURED","door":"closed","latch":"locked","parcel":"empty","link":"online","secured":true,"fault":false,"parcel_check":"agree","overhead_frozen":false,"overhead_present":false,"side_present":false,"parcel_distances_m":[0.5974,0.6039,0.6015,0.6014,0.6041,0.5982,0.59,0.5967,0.5983,0.6033,0.6001,0.5999,0.5987,0.599,0.5989,0.6003,0.5938,0.5999,0.5999,0.597,0.5993,0.6017,0.6032,0.6005,0.6007],"side_distances_m":[0.6023,0.6043,0.6075,0.6001,0.6064],"door_angle_rad":0.0,"latch_position_m":0.0794,"motion_peak_m_s2":9.810000385904802,"events":[{"session":"0d80bb85656a","id":25,"time":13.088,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":26,"time":43.872,"kind":"access_denied","detail":"code expired"},{"session":"0d80bb85656a","id":27,"time":44.256,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":28,"time":44.416,"kind":"tamper","detail":"impact detected","sensor_time":44.416,"queue_latency_s":0.0},{"session":"0d80bb85656a","id":29,"time":44.544,"kind":"owner_action_denied","detail":"clear_lockdown: denied"},{"session":"0d80bb85656a","id":30,"time":44.672,"kind":"access_denied","detail":"security lockdown; owner verification required"},{"session":"0d80bb85656a","id":31,"time":45.056,"kind":"reset_denied","detail":"security mode uses owner-issued codes; reset cannot clear lockdown or credentials"},{"session":"0d80bb85656a","id":32,"time":45.504,"kind":"controller_recovered","detail":"saved queue and access state restored; active access cancelled"},{"session":"0d80bb85656a","id":33,"time":45.536,"kind":"sensor_fault","detail":"device feedback unavailable or not yet stable"},{"session":"0d80bb85656a","id":34,"time":45.6,"kind":"sensor_recovered","detail":"stable device feedback restored"},{"session":"0d80bb85656a","id":35,"time":45.76,"kind":"owner_action","detail":"owner_login: approved"},{"session":"0d80bb85656a","id":36,"time":45.824,"kind":"owner_action","detail":"clear_lockdown: approved"},{"session":"0d80bb85656a","id":37,"time":46.24,"kind":"access_denied","detail":"code revoked"},{"session":"0d80bb85656a","id":38,"time":46.624,"kind":"owner_action","detail":"issue_code: approved"},{"session":"0d80bb85656a","id":39,"time":46.688,"kind":"access_granted","detail":"owner"},{"session":"0d80bb85656a","id":40,"time":48.096,"kind":"retrieval","detail":"parcel removed","sensor_time":48.096,"queue_latency_s":0.0}],"pending":0,"delivered_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],"endpoint_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],"endpoint_duplicate_packets":0,"endpoint_storage_fault":false},"frozen_empty":{"time":33.312,"session":"640ff4a8c30d","phase":"ACCESS","door":"open","latch":"unlocked","parcel":"empty","link":"online","secured":false,"fault":false,"parcel_check":"agree","overhead_frozen":true,"overhead_present":false,"side_present":false,"parcel_distances_m":[0.5997,0.5967,0.5973,0.6016,0.6014,0.5997,0.5993,0.6041,0.5956,0.6011,0.6014,0.6009,0.5978,0.6003,0.6031,0.6014,0.5973,0.5944,0.6008,0.6,0.5989,0.6008,0.599,0.6001,0.5989],"side_distances_m":[0.5997,0.6009,0.5993,0.6006,0.6025],"door_angle_rad":1.179,"latch_position_m":0.0002,"motion_peak_m_s2":9.810001267755647,"events":[{"session":"640ff4a8c30d","id":1,"time":31.936,"kind":"access_granted","detail":"courier"}],"pending":0,"delivered_ids":[1],"endpoint_ids":[1],"endpoint_duplicate_packets":4,"endpoint_storage_fault":false},"hidden_parcel":{"time":36.672,"session":"640ff4a8c30d","phase":"FAULT","door":"closed","latch":"locked","parcel":"unknown","link":"online","secured":false,"fault":true,"parcel_check":"disagree","overhead_frozen":true,"overhead_present":false,"side_present":true,"parcel_distances_m":[0.5997,0.5967,0.5973,0.6016,0.6014,0.5997,0.5993,0.6041,0.5956,0.6011,0.6014,0.6009,0.5978,0.6003,0.6031,0.6014,0.5973,0.5944,0.6008,0.6,0.5989,0.6008,0.599,0.6001,0.5989],"side_distances_m":[0.5988,0.1641,0.1641,0.1653,0.5949],"door_angle_rad":0.0,"latch_position_m":0.0787,"motion_peak_m_s2":9.8100004495272,"events":[{"session":"640ff4a8c30d","id":1,"time":31.936,"kind":"access_granted","detail":"courier"},{"session":"640ff4a8c30d","id":2,"time":35.264,"kind":"sensor_fault","detail":"Overhead and side sensors disagree. Check the parcel and restore the sensors."},{"session":"640ff4a8c30d","id":3,"time":36.64,"kind":"access_denied","detail":"waiting for consistent parcel readings"}],"pending":1,"delivered_ids":[1,2],"endpoint_ids":[1,2],"endpoint_duplicate_packets":4,"endpoint_storage_fault":false},"restored":{"time":36.96,"session":"640ff4a8c30d","phase":"SECURED","door":"closed","latch":"locked","parcel":"present","link":"online","secured":true,"fault":false,"parcel_check":"agree","overhead_frozen":false,"overhead_present":true,"side_present":true,"parcel_distances_m":[0.5992,0.5949,0.6018,0.5994,0.6037,0.6006,0.2882,0.2814,0.2891,0.6048,0.5968,0.2838,0.286,0.2824,0.6024,0.6018,0.286,0.2849,0.2848,0.6053,0.6027,0.6012,0.601,0.5976,0.6001],"side_distances_m":[0.5999,0.1654,0.1657,0.1642,0.5984],"door_angle_rad":-0.0,"latch_position_m":0.08,"motion_peak_m_s2":9.810000117296756,"events":[{"session":"640ff4a8c30d","id":1,"time":31.936,"kind":"access_granted","detail":"courier"},{"session":"640ff4a8c30d","id":2,"time":35.264,"kind":"sensor_fault","detail":"Overhead and side sensors disagree. Check the parcel and restore the sensors."},{"session":"640ff4a8c30d","id":3,"time":36.64,"kind":"access_denied","detail":"waiting for consistent parcel readings"},{"session":"640ff4a8c30d","id":4,"time":36.896,"kind":"sensor_recovered","detail":"stable device feedback restored"},{"session":"640ff4a8c30d","id":5,"time":36.896,"kind":"tamper","detail":"unapproved parcel movement","sensor_time":36.896,"queue_latency_s":0.0}],"pending":0,"delivered_ids":[1,2,3,4,5],"endpoint_ids":[1,2,3],"endpoint_duplicate_packets":4,"endpoint_storage_fault":false}};
+      const receipts = [{"session":"0d80bb85656a","event_id":24,"detected_s":11.04,"secured_s":12.704,"collected_s":null,"tracking_ended":null,"acknowledged":true},{"session":"0d80bb85656a","event_id":17,"detected_s":3.84,"secured_s":5.504,"collected_s":7.584,"tracking_ended":null,"acknowledged":true}];
+      // Axonometric cutaway in Webots coordinates (meters). Origin on the floor.
+      // Nothing here reads the supervisor's parcel location or commanded joint targets.
+      const ns = "http://www.w3.org/2000/svg";
+      function svg(parent, type, attrs) {
+        const node = document.createElementNS(ns, type);
+        for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+        parent.append(node);
+        return node;
+      }
+      const project = ([x, y, z]) => [265 + x * 320 + y * 192, 242 + x * 95 - y * 114 - z * 289];
+      const points = (vertices) => vertices.map((v) => project(v).join(",")).join(" ");
+      const coords = [-0.22, -0.11, 0, 0.11, 0.22];
+      const clip = (v, max) => Math.max(0, Math.min(max, v));
+      const readingOK = (d) => Number.isFinite(d) && d >= 0 && d <= 0.65;
+      const floorHeight = 0.485; // overhead sensor to floor
+      function poly(group, vertices, fill, stroke = "#8db5c7", width = 1.1) {
+        return svg(group, "polygon", {
+          points: points(vertices),
+          fill,
+          stroke,
+          "stroke-width": width,
+          "stroke-linejoin": "round",
+        });
+      }
+      function line(group, from, to, stroke, width = 1.2) {
+        return svg(group, "polyline", {
+          points: points([from, to]),
+          fill: "none",
+          stroke,
+          "stroke-width": width,
+          "stroke-linecap": "round",
+        });
+      }
+      function disc(group, pos, r, fill, stroke = "none") {
+        const [cx, cy] = project(pos);
+        return svg(group, "circle", { cx, cy, r, fill, stroke });
+      }
+      function prism(group, lo, hi, colors, outline, transform = (p) => p) {
+        const [x, y, z] = lo,
+          [X, Y, Z] = hi;
+        const face = (vertices, c) => poly(group, vertices.map(transform), c, outline, 0.85);
+        face(
+          [
+            [x, y, z],
+            [X, y, z],
+            [X, y, Z],
+            [x, y, Z],
+          ],
+          colors[0],
+        );
+        face(
+          [
+            [X, y, z],
+            [X, Y, z],
+            [X, Y, Z],
+            [X, y, Z],
+          ],
+          colors[1],
+        );
+        face(
+          [
+            [x, y, Z],
+            [X, y, Z],
+            [X, Y, Z],
+            [x, Y, Z],
+          ],
+          colors[2],
+        );
+      }
+
+      function buildCutaway() {
+        const frame = $("chassis"),
+          rails = $("rails"),
+          sensorLayer = $("measurements");
+        const metal = ["#376174", "#28465b", "#9bbecd"];
+        for (const x of [-0.29, 0.25])
+          for (const y of [-0.26, 0.21])
+            prism(
+              frame,
+              [x, y, -0.112],
+              [x + 0.055, y + 0.055, -0.04],
+              ["#294657", "#182e3d", "#486c83"],
+              "#678fa3",
+            );
+        prism(
+          frame,
+          [-0.35, -0.32, -0.05],
+          [0.35, 0.32, 0],
+          ["#274558", "#123145", "url(#floor)"],
+          "#8fb3c3",
+        );
+        poly(
+          frame,
+          [
+            [-0.35, -0.32, 0],
+            [-0.35, 0.32, 0],
+            [-0.35, 0.32, 0.52],
+            [-0.35, -0.32, 0.52],
+          ],
+          "#17394f",
+        );
+        poly(
+          frame,
+          [
+            [-0.35, 0.32, 0],
+            [0.35, 0.32, 0],
+            [0.35, 0.32, 0.52],
+            [-0.35, 0.32, 0.52],
+          ],
+          "#122f46",
+        );
+        for (const c of coords) {
+          line(frame, [c, -0.32, 0], [c, 0.32, 0], "#3a6073", 0.75);
+          line(frame, [-0.35, c, 0], [0.35, c, 0], "#3a6073", 0.75);
+        }
+        // The far and near edges keep the sensor heights legible through the enclosure.
+        for (const x of [-0.35, 0.331]) {
+          prism(rails, [x, -0.32, 0.5], [x + 0.019, 0.32, 0.522], metal, "#80a6ba");
+          prism(rails, [x, -0.32, 0], [x + 0.019, -0.307, 0.5], metal, "#80a6ba");
+        }
+        prism(rails, [-0.35, -0.32, 0.5], [0.35, -0.3, 0.522], metal, "#8bb0c2");
+        prism(rails, [-0.35, 0.3, 0.5], [0.35, 0.32, 0.522], metal, "#8bb0c2");
+        line(rails, [0.35, 0.32, 0], [0.35, 0.32, 0.51], "#8db1c6", 2);
+        poly(
+          rails,
+          [
+            [-0.35, -0.32, 0.5],
+            [0.35, -0.32, 0.5],
+            [0.35, 0.32, 0.5],
+            [-0.35, 0.32, 0.5],
+          ],
+          "#83d9ea0b",
+          "#7298a8",
+          0.6,
+        );
+        const beams = coords.map((y, index) => {
+          const start = [-0.305, y, 0.08];
+          const beam = line(sensorLayer, start, [0.3, y, 0.08], "#ffcc65", 2.4);
+          disc(sensorLayer, start, 3.5, "#ffcf64", "#553912");
+          const tip = disc(sensorLayer, start, 3.5, "#ffdb8b");
+          const row = document.createElement("div");
+          row.className = "beam";
+          row.style.gridRow = 5 - index;
+          row.append(document.createElement("i"), document.createElement("span"));
+          $("beams").append(row);
+          return { start, beam, tip, row };
+        });
+        const rays = [];
+        for (const [ix, x] of coords.entries())
+          for (const [iy, y] of coords.entries()) {
+            const start = [x, y, floorHeight];
+            const ray = line(sensorLayer, start, [x, y, 0], "#64f6e4");
+            const tip = disc(sensorLayer, [x, y, 0], 2.5, "#66fbdf");
+            disc(sensorLayer, start, 3.4, "#69ffe6", "#054a4c");
+            const cell = document.createElement("div");
+            cell.className = "sensor";
+            // Input is x-major. Put the open edge of the box at the bottom of the map.
+            cell.style.gridColumn = ix + 1;
+            cell.style.gridRow = 5 - iy;
+            $("sensors").append(cell);
+            rays.push({ start, ray, tip, cell });
+          }
+
+        for(const node of sensorLayer.children) {
+          const part = node.compareDocumentPosition(rays[0].ray);
+          node.classList.add(part & Node.DOCUMENT_POSITION_FOLLOWING ? "side-ray" : "grid-ray");
+        }
+        return { rays, beams };
+      }
+      const cutaway = buildCutaway();
+      function placeTip(node, p) {
+        const [cx, cy] = project(p);
+        node.setAttribute("cx", cx);
+        node.setAttribute("cy", cy);
+      }
+      let previousDoor = "";
+      function drawDoor(angle, travel) {
+        const key = angle + "/" + travel;
+        if (previousDoor === key) return;
+        previousDoor = key;
+        const group = $("moving-door");
+        group.replaceChildren();
+        if (!Number.isFinite(angle)) return;
+        // Negative Z hinge axis, front-left pivot, sliding bolt on the right.
+        const a = clip(angle, 1.4);
+        const door = ([x, y, z]) => [
+          -0.35 + x * Math.cos(a) + y * Math.sin(a),
+          -0.32 - x * Math.sin(a) + y * Math.cos(a),
+          z,
+        ];
+        const doorFace = (vertices, shade, stroke, width) =>
+          poly(group, vertices.map(door), shade, stroke, width);
+        doorFace(
+          [
+            [0, 0, 0.01],
+            [0.7, 0, 0.01],
+            [0.7, 0, 0.49],
+            [0, 0, 0.49],
+          ],
+          "#4584a020",
+          "#b1cfdd",
+          1.7,
+        );
+        prism(
+          group,
+          [0, -0.01, 0.01],
+          [0.7, 0.01, 0.034],
+          ["#294d67", "#25435e", "#6897aa"],
+          "#76a4b9",
+          door,
+        );
+        for (const h of [0.075, 0.365])
+          prism(
+            group,
+            [-0.008, -0.008, h],
+            [0.015, 0.009, h + 0.06],
+            ["#92bed1", "#365572", "#cbdae2"],
+            "#afcbda",
+            door,
+          );
+        // The keypad and bezel are landmarks on the moving door.
+        doorFace(
+          [
+            [0.09, -0.016, 0.11],
+            [0.18, -0.016, 0.11],
+            [0.18, -0.016, 0.237],
+            [0.09, -0.016, 0.237],
+          ],
+          "#0d2639",
+          "#9dc7d8",
+          1,
+        );
+        for (let i = 0; i < 12; i++)
+          disc(
+            group,
+            door([0.112 + (i % 3) * 0.023, -0.017, 0.212 - Math.floor(i / 3) * 0.026]),
+            1.4,
+            "#a5ccdb",
+          );
+        if (Number.isFinite(travel)) {
+          const extension = clip(travel, 0.09);
+          prism(
+            group,
+            [0.52 + extension, -0.05, 0.217],
+            [0.65 + extension, -0.021, 0.26],
+            ["#f3b342", "#bd761c", "#ffe192"],
+            "#ffdc87",
+            door,
+          );
+        }
+        prism(
+          group,
+          [0.511, -0.06, 0.168],
+          [0.56, -0.047, 0.306],
+          ["url(#steel)", "#456477", "#b5d3df"],
+          "#c9e4f1",
+          door,
+        );
+        disc(group, door([0, 0, 0.49]), 4, "#d2f9ff", "#304e64");
+      }
+
+      // Infer an approximate footprint from occupied cells. This is a schematic,
+      // not a reconstruction of parcel dimensions or a ground-truth overlay.
+      let lastOutline = "";
+      function drawFootprint(hits) {
+        const layer = $("parcel-surface");
+        if (!hits.length) {
+          layer.replaceChildren();
+          lastOutline = "";
+          return;
+        }
+        const xs = hits.map((h) => h[0]),
+          ys = hits.map((h) => h[1]);
+        const z = Math.round(Math.max(...hits.map((h) => h[2])) * 100) / 100;
+        const x = Math.min(...xs) - 0.049,
+          X = Math.max(...xs) + 0.049;
+        const y = Math.min(...ys) - 0.049,
+          Y = Math.max(...ys) + 0.049;
+        const key = [x, X, y, Y, z].join("/");
+        if (key === lastOutline) return;
+        lastOutline = key;
+        layer.replaceChildren();
+        prism(layer, [x, y, 0], [X, Y, z], ["#c58b44", "#9a6332", "#f9c46f"], "#ffe1a4");
+        const mid = (x + X) / 2,
+          w = (X - x) * 0.067;
+        poly(
+          layer,
+          [
+            [mid - w, y, 0],
+            [mid + w, y, 0],
+            [mid + w, y, z],
+            [mid - w, y, z],
+          ],
+          "#dfb479",
+          "none",
+        );
+        poly(
+          layer,
+          [
+            [mid - w, y, z],
+            [mid + w, y, z],
+            [mid + w, Y, z],
+            [mid - w, Y, z],
+          ],
+          "#ffe6b4",
+          "none",
+        );
+      }
+      function renderSensing(s) {
+        const hits = [];
+        let blocked = 0;
+        const overheadLimit = (s.overhead_present ?? s.parcel === "present") ? 0.43 : 0.4;
+        const sideLimit = s.side_present ? 0.55 : 0.52;
+        cutaway.rays.forEach(({ start, ray, tip, cell }, index) => {
+          const d = s.parcel_distances_m?.[index];
+          const valid = readingOK(d),
+            hit = valid && d < overheadLimit;
+          const end = [start[0], start[1], valid ? clip(floorHeight - d, floorHeight) : 0];
+          if (hit) hits.push(end);
+          cell.className = !valid ? "sensor invalid" : hit ? "sensor hit" : "sensor";
+          cell.textContent = valid ? d.toFixed(2) : "N/A";
+          cell.title = "Overhead " + (index + 1) + " · " + (valid ? d.toFixed(3) + " m" : "unavailable");
+          ray.setAttribute("opacity", valid ? (hit ? ".95" : ".3") : "0");
+          tip.setAttribute("opacity", valid ? (hit ? "1" : ".52") : "0");
+          if (!valid) return;
+          ray.setAttribute("points", points([start, end]));
+          ray.setAttribute("stroke-dasharray", hit ? "none" : "3 5");
+          placeTip(tip, end);
+        });
+        cutaway.beams.forEach(({ start, beam, tip, row }, index) => {
+          const d = s.side_distances_m?.[index];
+          const valid = readingOK(d),
+            hit = valid && d < sideLimit;
+          if (hit) blocked++;
+          row.className = !valid ? "beam invalid" : hit ? "beam hit" : "beam";
+          row.lastChild.textContent = valid ? d.toFixed(2) : "N/A";
+          row.firstChild.style.width = valid ? clip(d / 0.6, 1) * 100 + "%" : "0%";
+          row.title = "Side beam " + (index + 1) + " · " + (valid ? d.toFixed(3) + " m" : "unavailable");
+          beam.setAttribute("opacity", valid ? (hit ? "1" : ".65") : "0");
+          tip.setAttribute("opacity", valid ? "1" : "0");
+          if (!valid) return;
+          const end = [start[0] + clip(d, 0.6), start[1], 0.08];
+          beam.setAttribute("points", points([start, end]));
+          beam.setAttribute("stroke-dasharray", hit ? "none" : "7 4");
+          placeTip(tip, end);
+        });
+        drawFootprint(hits);
+        drawDoor(s.door_angle_rad, s.latch_position_m);
+        const hasGrid = s.parcel_distances_m?.length === 25 && s.parcel_distances_m.every(readingOK);
+        const hasSide = s.side_distances_m?.length === 5 && s.side_distances_m.every(readingOK);
+        setText("overhead-count", hasGrid ? hits.length + "/25" : "—");
+        setText("beam-count", hasSide ? blocked + "/5" : "—");
+        const state = s.parcel_check || "unavailable";
+        const frozen = s.overhead_frozen;
+        const outcome = {
+          agree: s.parcel === "present" ? "Both views detect a parcel." : "Both views show an empty box.",
+          checking: "Checking for movement. New access is paused.",
+          disagree: "Access blocked until the readings agree.",
+          unavailable: "Waiting for reliable parcel readings.",
+        };
+        setText(
+          "scan-result",
+          (frozen ? "Overhead grid frozen. " : "") + (outcome[state] || outcome.unavailable),
+        );
+        $("confirmation").className =
+          state === "disagree" ? "conflict" : frozen || state !== "agree" ? "warning" : "";
+        setText(
+          "scan-state",
+          { agree: "MATCH", checking: "CHECKING", disagree: "CONFLICT", unavailable: "UNAVAILABLE" }[state],
+        );
+        $("scan-state").classList.toggle("waiting", state !== "agree" || !!frozen);
+        setText(
+          "map-description",
+          (hasGrid
+            ? hits.length + " of 25 grid points see a nearby surface. "
+            : "Overhead readings unavailable. ") +
+            (hasSide ? blocked + " of 5 side beams are blocked." : "Side readings unavailable."),
+        );
+
+      }
+
+      function displayEvents(s) {
+        setText("queue", s.pending + " PENDING");
+        $("queue").classList.toggle("waiting", s.pending > 0);
+        // The receiver sends its count separately, so it can briefly lag an ACK.
+        const received =
+          s.endpoint_ids.length < s.delivered_ids.length
+            ? "receiver count updating"
+            : s.endpoint_ids.length + " unique events";
+        setText(
+          "delivery",
+          s.delivered_ids.length +
+            " acknowledged · " +
+            received +
+            " · " +
+            (s.endpoint_duplicate_packets || 0) +
+            " repeated packets",
+        );
+        const warning = s.endpoint_storage_fault
+          ? "Receiver storage unavailable. Events stay queued until acknowledged."
+          : s.link === "offline"
+            ? "Link offline. Restore the link to send queued events."
+            : "";
+        setText("delivery-warning", warning);
+        $("delivery-warning").hidden = !warning;
+        // The controller publishes an append-only history per session.
+        const lastId = s.events[s.events.length - 1]?.id || 0;
+        const historyKey = s.session + "/" + lastId;
+        if ($("events").dataset.key === historyKey) return;
+        $("events").dataset.key = historyKey;
+        if (s.events.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty";
+          empty.textContent = "No events yet.";
+          $("events").replaceChildren(empty);
+          return;
+        }
+        $("events").replaceChildren(
+          ...s.events
+            .slice()
+            .reverse()
+            .map((e) => {
+              const li = document.createElement("li"),
+                time = document.createElement("time"),
+                text = document.createElement("div"),
+                b = document.createElement("b"),
+                small = document.createElement("small");
+              if (e.kind === "tamper" || e.kind.endsWith("_fault")) li.className = "incident";
+              time.textContent = `${displayNumber(e.time)}s`;
+              b.textContent = e.kind.replaceAll("_", " ");
+              small.textContent = `#${e.id} · ${e.detail?.replaceAll("_", " ") || "link status changed"}`;
+              text.append(b, small);
+              li.append(time, text);
+              return li;
+            }),
+        );
+      }
+      (() => {
+// Owner queries use the private reply channel. No owner token goes into the
+// document, the export, persistent browser storage, or the public status.
+let owner, session, request, latest, serial = 0;
+let rows = [];
+const root = () => document.getElementById("owner-history");
+const sec = n => Number.isFinite(n) ? n.toFixed(3) + " s" : "Unavailable";
+const valid = r => r.session === session && Number.isSafeInteger(r.event_id) &&
+  r.event_id > 0 && Number.isFinite(r.secured_s);
+const status = r => r.tracking_ended ? "Tracking ended" :
+  Number.isFinite(r.collected_s) ? sec(r.collected_s) : "Awaiting pickup";
+const link = r => r.acknowledged ? "Receiver confirmed" : "Awaiting acknowledgment";
+const interrupted = {
+  controller_recovered: "The controller restarted.",
+  sensor_fault: "Sensor readings became unreliable.",
+  parcel_detected: "Another parcel was detected.",
+  tamper: "The box detected tampering."
+};
+function note(r) {
+  if (r.tracking_ended)
+    return (interrupted[r.tracking_ended] || "Tracking stopped.") +
+      " Any later pickup cannot be matched to this delivery.";
+  return "The door was closed and the bolt was locked when the delivery was confirmed.";
+}
+
+// The standalone receipt is inert HTML with no external assets or client script.
+// Only typed numbers, a restricted identifier and static labels enter the file.
+function save(r) {
+  const id = String(r.session).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) + "-" + r.event_id;
+  const doc = '<!doctype html><html lang="en"><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Parcel Guard delivery ' + id + '</title>' +
+    '<style>body{max-width:630px;margin:8vh auto;color:#0b293e;padding:0 6%;font:17px/1.5 system-ui}' +
+    'header{color:#006b60;font-weight:750;border-bottom:3px solid;padding-bottom:18px}' +
+    'h1{font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:-.04em;margin:36px 0 6px}' +
+    'table{border-collapse:collapse;margin:32px 0;width:100%;font-variant-numeric:tabular-nums}' +
+    'th,td{border-bottom:1px solid #bacbd4;padding:15px 0;text-align:left}td{text-align:right}' +
+    'footer{font-size:.87rem;margin-top:38px;color:#466475}strong{color:#006b60}</style>' +
+    '<header>Parcel Guard &nbsp; / &nbsp; Webots simulation</header><main><h1>Delivery receipt</h1>' +
+    '<div>Record ' + id + '</div><table><tbody>' +
+    [["Parcel detected", sec(r.detected_s)], ["Door and bolt secured", sec(r.secured_s)],
+     ["Collection", status(r)], ["Delivery notification", link(r)]]
+      .map(([name,value]) => '<tr><th scope="row">' + name + '</th><td>' + value + '</td></tr>').join("") +
+    '</tbody></table><p>' + note(r) + '</p></main><footer>Times are simulation seconds. This snapshot records the state at export. ' +
+    'Receiver confirmation refers to the local alert database.</footer></html>';
+  const anchor = document.createElement("a");
+  anchor.href = URL.createObjectURL(new Blob([doc], {type:"text/html;charset=utf-8"}));
+  anchor.download = "Parcel-Guard-" + id + ".html";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(anchor.href), 15000);
+}
+
+function display(selected) {
+  const panel = root();
+  const r = rows[selected];
+  if (!r) return;
+  const values = [sec(r.detected_s), sec(r.secured_s), status(r), link(r)];
+  panel.querySelectorAll("dd").forEach((dd,i) => dd.textContent = values[i]);
+  panel.querySelector("p").textContent = note(r);
+  panel.querySelector("button").onclick = () => save(r);
+}
+
+function clear() {
+  rows = [];
+  owner = session = latest = request = null;
+  root().replaceChildren();
+  root().hidden = true;
+}
+
+function renderOwnerHistory(s, token, send) {
+  if (!s || !token || !s.security?.enabled || s.storage === "fault") {
+    if (owner) clear();
+    return;
+  }
+  if (owner !== token || s.session !== session) {
+    clear();
+    owner = token;
+    session = s.session;
+  }
+  // No timer or query on every frame. Re-read only on sign-in, a new event
+  // or an acknowledgment. Ignore old responses after sign-out or restart.
+  const key = [s.events?.at(-1)?.id, s.pending, s.recovery_count].join("/");
+  if (latest === key) return;
+  latest = key;
+  request = "receipts-" + (++serial);
+  send("delivery_receipts", {token, request_id:request});
+}
+
+function receiveReceipts(packet) {
+  if (!owner || !request || session !== packet.session || request !== packet.request_id) return;
+  request = null;
+  const panel = root();
+  if (!packet.ok || !Array.isArray(packet.receipts)) {
+    panel.replaceChildren();
+    panel.hidden = true;
+    rows = [];
+    return;
+  }
+  const next = packet.receipts.filter(valid);
+  if (JSON.stringify(rows) === JSON.stringify(next) && !panel.hidden) return;
+  const previous = panel.querySelector("select")?.value;
+  const latestChosen = !previous || Number(previous) === rows[0]?.event_id;
+  rows = next;
+  panel.hidden = false;
+  if (!rows.length) {
+    panel.innerHTML = "<h2>Delivery receipts</h2><p>Your first receipt will appear once a parcel is inside and the box locks.</p>";
+    return;
+  }
+  panel.innerHTML = '<style>' +
+    '#owner-history header{display:flex;align-items:center;flex-wrap:wrap;gap:12px}' +
+    '#owner-history h2{margin:0 auto 0 0}#owner-history select{width:auto;min-width:125px;max-width:100%}' +
+    '#owner-history dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:20px 14px;margin:18px 0 12px;padding:16px 0;border-block:1px solid #bacdd450}' +
+    '#owner-history dt{font-size:.89em;opacity:.85}#owner-history dd{margin:5px 0 0;font-weight:700;letter-spacing:-.02em;font-size:1.09em;font-variant-numeric:tabular-nums}' +
+    '#owner-history p{font-size:.91em;margin:10px 0 0;opacity:.85}</style>' +
+    '<header><h2>Delivery receipts</h2><select aria-label="Choose a delivery"></select>' +
+    '<button type="button">Save receipt</button></header>' +
+    '<dl><div><dt>Parcel detected</dt><dd></dd></div><div><dt>Box secured</dt><dd></dd></div>' +
+    '<div><dt>Collection</dt><dd></dd></div><div><dt>Notification</dt><dd></dd></div></dl><p></p>';
+  const select = panel.querySelector("select");
+  rows.forEach(r => select.add(new Option("Delivery #" + r.event_id, String(r.event_id))));
+  if (!latestChosen && rows.some(r => String(r.event_id) === previous)) select.value = previous;
+  select.onchange = () => display(select.selectedIndex);
+  display(select.selectedIndex);
+}
+
+      const cases = [
+        [
+          ["deliveries","Delivery","Parcel inside. Box secured.",
+            "The box detected the parcel at " + receipts[0].detected_s.toFixed(3) +
+            " s. The box confirmed delivery at " + receipts[0].secured_s.toFixed(3) +
+            " s, once the door closed and the bolt locked."],
+          ["protected","Expired code","An expired code fails.",
+            "The box denied an expired collection code. The owner issued a new one. The door stayed closed and the parcel stayed inside."],
+          ["lockdown","Impact","An impact triggers lockdown.",
+            "Door acceleration reached " + states.lockdown.motion_peak_m_s2.toFixed(1) +
+            " m/s². The controller revoked every code and signed the owner out, even though the bolt was still locked."],
+          ["recovered","Pickup","The owner collects the parcel.",
+            "Lockdown survived a restart. After signing in and clearing it, the owner needed a fresh code to collect the parcel. Both views now show an empty box."]
+        ],
+        [
+          ["frozen_empty","Freeze the grid","The readings freeze.",
+            "A courier has opened the empty box. This test holds all 25 overhead readings at their current values. The five side beams keep measuring."],
+          ["hidden_parcel","Place a parcel","The sensors disagree.",
+            "A parcel blocks three side beams. The grid still shows an empty box. The controller closes and locks the door, denies access and withholds delivery confirmation."],
+          ["restored","Restore the grid","The parcel comes into view.",
+            "After three matching samples, the box confirms a parcel is inside. The transfer happened while the sensors disagreed, so the log flags tampering and records no delivery."]
+        ]
+      ];
+      const order = cases.flat();
+      let scenario = -1, current = 0;
+      const select = (i) => {
+        current = i;
+        const run = i < cases[0].length ? 0 : 1;
+        if (scenario !== run) {
+          scenario = run;
+          $("normal").setAttribute("aria-pressed",run===0);
+          $("freeze").setAttribute("aria-pressed",run===1);
+          $("steps").replaceChildren(...cases[run].map((entry,index) => {
+            const button = document.createElement("button");
+            const num = document.createElement("b");
+            num.textContent = String(index+1).padStart(2,"0");
+            button.append(num,entry[1]);
+            button.addEventListener("click",()=>go(order.indexOf(entry)));
+            return button;
+          }));
+        }
+        const [key,,headline,summary] = order[i];
+        const s = states[key];
+        [...$("steps").children].forEach((button,index) => {
+          if(cases[run][index][0]===key) button.setAttribute("aria-current","step");
+          else button.removeAttribute("aria-current");
+        });
+        $("prev").disabled = i === 0;
+        setText("next", i===order.length-1 ? "Start over ↻" :
+          i===cases[0].length-1 ? "Try frozen grid →" : "Next →");
+        $("hero").classList.toggle("state-fault", s.fault || s.phase==="LOCKDOWN");
+        $("hero").classList.toggle("state-moving", !s.secured && !s.fault);
+        for(const field of ["phase","door","latch","parcel"]) setText(field,s[field]);
+        setText("link","Simulated link " + s.link);
+        setText("headline",headline);
+        setText("summary",summary);
+        setText("clock",s.time.toFixed(3)+" s SIM");
+        setText("angle",Math.round(s.door_angle_rad*180/Math.PI)+"°");
+        setText("bolt",Math.round(s.latch_position_m*1000)+" mm");
+        setText("motion",s.motion_peak_m_s2.toFixed(1)+" m/s²");
+        const meter = (id,value) => $(id).style.width = clip(value,1)*100+"%";
+        meter("door-track",s.door_angle_rad/1.2);
+        meter("bolt-track",s.latch_position_m/.08);
+        meter("impact-track",s.motion_peak_m_s2/20);
+        setText("hint",run===0
+          ? "Select a sensor layer to compare the views. The parcel shape is estimated from the overhead readings."
+          : "Watch the amber beams stop short when the parcel arrives. The frozen grid cannot show its shape until the readings recover.");
+        renderSensing(s);
+        displayEvents(s);
+        $("events").scrollTop=0;
+        $("owner-history").hidden=key!=="deliveries";
+        setText("receipts",i===0 ? "Review sample receipts ↓" : "Return to delivery receipts");
+      };
+      function go(i) {
+        select(i);
+        window.scrollTo(0,0);
+      }
+      $("normal").onclick=()=>go(0);
+      $("freeze").onclick=()=>go(cases[0].length);
+      $("prev").onclick=()=>go(Math.max(0,current-1));
+      $("next").onclick=()=>go((current+1)%order.length);
+      $("receipts").onclick=()=>{
+        if(current!==0) select(0);
+        $("owner-history").scrollIntoView({block:"center"});
+        $("owner-history").querySelector("select").focus({preventScroll:true});
+      };
+      $("back-top").onclick=()=>{window.scrollTo(0,0); $("next").focus({preventScroll:true});};
+      document.querySelectorAll(".layers button").forEach(button=>{
+        button.onclick=()=>{
+          $("cutaway").dataset.view=button.dataset.view;
+          document.querySelectorAll(".layers button").forEach(b=>b.setAttribute("aria-pressed",b===button));
+        };
+      });
+      document.addEventListener("keydown",event=>{
+        if(event.target.closest("select,input,textarea") || event.ctrlKey || event.altKey || event.metaKey) return;
+        if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
+          event.preventDefault();
+          go(event.key==="ArrowRight" ? Math.min(order.length-1,current+1) : Math.max(0,current-1));
+        }
+      });
+      // These are exported samples from the delivery snapshot. The local adapter
+      // answers only this receipt query. There is no connection to a controller.
+      renderOwnerHistory({...states.deliveries, security:{enabled:true}}, "offline-sample", (action,query)=>{
+        if(action==="delivery_receipts") receiveReceipts({
+          session:states.deliveries.session,request_id:query.request_id,ok:true,receipts
+        });
+      });
+      const entry = order.findIndex(([key])=>key===location.hash.slice(1));
+      select(entry<0 ? 0 : entry);
+
+      })();
+    </script>
+  </body>
+</html>

@@ -20,6 +20,7 @@ def persisted_alerts(path, session, event_id):
 def scenario(h, evidence):
     path = Path(os.environ['PARCEL_GUARD_RECEIVER_PATH'])
     h.require(lambda s: s['secured'] and s['endpoint_instance'], 'Both controllers did not start')
+    snapshots = evidence['snapshots'] = {'ready': h.latest}
     h.send('drop_acks', count=100)
     h.advance(8)
     h.send('impact')
@@ -29,6 +30,7 @@ def scenario(h, evidence):
         'The receiver did not record the tamper alert and drop its ACK',
     )
     alert, = [event for event in h.latest['all_events'] if event['kind'] == 'tamper']
+    snapshots['impact'] = h.latest
     session, event_id = alert['session'], alert['id']
     evidence['alert'] = {'session': session, 'id': event_id, 'kind': alert['kind']}
 
@@ -38,6 +40,7 @@ def scenario(h, evidence):
     h.require(lambda s: s['link'] == 'offline', 'Link did not pause')
     h.advance(20)
     before = h.latest
+    snapshots['paused'] = before
     stored_before = persisted_alerts(path, session, event_id)
     evidence['before_restart'] = {
         'receiver_receipts': len(stored_before),
@@ -58,6 +61,7 @@ def scenario(h, evidence):
         limit=500,
     )
     restored = h.latest
+    snapshots['restarted'] = restored
     evidence['after_restart_before_retry'] = {
         'sender_restarted': restored['recovery_count'] > before['recovery_count'],
         'receiver_restarted': restored['endpoint_instance'] != before['endpoint_instance'],
@@ -76,6 +80,7 @@ def scenario(h, evidence):
         'The restarted receiver did not recognize and ACK the retry',
     )
     final = h.latest
+    snapshots['acknowledged'] = final
     stored_after = persisted_alerts(path, session, event_id)
     evidence['after_retry'] = {
         'receiver_receipts': len(stored_after),

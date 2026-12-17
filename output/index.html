@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parcel Guard | CS 5650 final project</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f8f9;margin:0;color:#102c40;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{background:#f5f8f9;margin:0;color:#102c40;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main,footer,header>div{max-width:1160px;margin:auto;padding:36px clamp(22px,4vw,56px)}
-header{background:#092438;color:#fff}header>div{padding-top:50px;padding-bottom:48px}small{font-size:.79rem;letter-spacing:.12em;color:#8ce5d7;font-weight:700}
-h1,h2{letter-spacing:-.035em;line-height:1.1;margin:0 0 18px}h1{font-size:clamp(46px,7vw,82px);margin-top:17px}
+header{background:#081f33;color:#fff}header>div{padding-top:44px;padding-bottom:36px}small{font-size:.79rem;letter-spacing:.12em;color:#8ce5d7;font-weight:700}
+h1,h2{letter-spacing:-.035em;line-height:1.1;margin:0 0 18px}h1{font-size:clamp(54px,7vw,88px);margin-top:17px}
 h2{font-size:clamp(26px,3vw,34px)}p{margin:0 0 16px}
 header p{color:#d9e7ee;font-size:clamp(18px,2.1vw,23px);max-width:730px}
 a{color:#00685e;font-weight:650;text-underline-offset:.23em}a:hover{color:#1643a2}a:focus-visible{outline:3px solid #eea329;outline-offset:4px}
@@ -18,12 +18,22 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{text-align:right}td:last-child{font-weight:700;color:#00685e}
 footer{color:#455f71;padding-top:8px;font-size:.94rem}
 @media(max-width:800px){article{grid-template-columns:1fr;gap:24px}table{font-size:15px}tr>*:nth-child(2){display:none}}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:28px}
+.intro img{width:100%;display:block}
+.intro p{font-size:clamp(18px,1.84vw,22px);max-width:515px}
+.intro .go{display:inline-block;margin-top:8px;background:#60ecda;color:#081f33;padding:13px 18px;border-radius:5px;text-decoration:none}
+.intro .go:hover{background:white}
+header nav{border-top:1px solid #345168;padding-top:23px}
+@media(max-width:750px){.intro{grid-template-columns:1fr;gap:12px}.intro img{max-width:440px;margin:auto}header>div{padding:32px 20px}}
 </style>
 <header><div>
-<small>CS 5650 &nbsp; / &nbsp; FALL 2026 &nbsp; / &nbsp; CAL STATE LA</small>
+<div class="intro"><div><small>CS 5650 &nbsp; / &nbsp; FALL 2026 &nbsp; / &nbsp; CAL STATE LA</small>
 <h1>Parcel Guard</h1>
-<p>A Webots delivery box that checks for a parcel, a closed door and a locked bolt before it confirms a delivery.</p>
-<nav aria-label="Classroom files"><a href="final/Parcel Guard - Final Report.pdf">Read the paper</a><a href="final/Parcel Guard - Final Presentation.pptx">Open PowerPoint</a><a href="final/Parcel Guard - Final Presentation.pdf">View slide PDF</a></nav>
+<p>What happens when a package arrives but the sensors still say the box is empty?</p>
+<p>Switch between 25 overhead sensors and five side beams in this interactive replay of a Webots delivery.</p>
+<a class="go" href="final/Parcel Guard - Interactive Demo.html">Explore the sensors &nbsp; →</a></div>
+<a href="final/Parcel Guard - Interactive Demo.html#hidden_parcel"><img src="../docs/assets/final-sensors.png" alt="Nine overhead rays and three side beams detect the package. See what happens if the overhead sensors freeze."></a></div>
+<nav aria-label="Classroom files"><a href="final/Parcel Guard - Interactive Demo.html#hidden_parcel">Try a frozen sensor</a><a href="final/Parcel Guard - Final Report.pdf">Read the paper</a><a href="final/Parcel Guard - Final Presentation.pptx">Open PowerPoint</a><a href="final/Parcel Guard - Final Presentation.pdf">View slide PDF</a></nav>
 </div></header>
 <main>
 <article>
