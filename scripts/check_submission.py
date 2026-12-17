@@ -51,8 +51,8 @@ def verify_deck(deck, movie):
         text = ' '.join(sensors.itertext()).lower()
         for phrase in ('33 sensors', '25 overhead', '5 side', '2 position', '1 accelerometer'):
             require(phrase in text, f'Missing sensor group on slide 4: {phrase}')
-        titles = ('REMAINING RISKS', 'NEXT STEPS', 'TEAM RESPONSIBILITIES',
-                  'ACCESS AND DELIVERY', 'LOCKDOWN AND RECOVERY', 'TAMPER ALERT RECOVERY')
+        titles = ('Remaining risks', 'Next steps', 'Proposed team roles',
+                  'Access and delivery', 'Lockdown and recovery', 'TAMPER ALERT RECOVERY')
         for index, title in enumerate(titles, 14):
             tree = ET.fromstring(z.read('ppt/slides/' + names[index]))
             require(title in ''.join(tree.itertext()), f'Unexpected slide {index+1} title')
@@ -63,6 +63,9 @@ def verify_deck(deck, movie):
         targets = {r.get('Id'): r.get('Target') for r in rels if r.get('TargetMode') != 'External'}
         require(targets.get(link) == '../media/recovery.mp4', 'Video must be embedded')
         require(z.read('ppt/media/recovery.mp4') == movie.read_bytes(), 'Embedded movie mismatch')
+        closing = ET.fromstring(z.read('ppt/slides/' + names[20]))
+        require(''.join(closing.itertext()).strip() == 'Questions?',
+                'Unexpected closing slide text')
         for name in z.namelist():
             if name.startswith('ppt/notesSlides/notesSlide') and name.endswith('.xml'):
                 notes = ET.fromstring(z.read(name))

@@ -37,7 +37,7 @@ Open the PowerPoint in slideshow mode. Slide 20 contains a 48-second video with 
 
 “So our first hardware test would be to cut power during a write, bring the box back up and see which records survived. Then we’d try different packages on real hardware, freeze one set of readings at a time, and count how often we catch the problem or raise a false alarm. We’d also measure a normal delivery and a hard impact so we could set a threshold that tells them apart. For the class demo, we’ll walk through the owner’s side of that process, from issuing a code to recovering the box.”
 
-### 17. Team responsibilities
+### 17. Proposed team roles
 
 “This is how we split up the project in our proposal. Joshua took the lead on planning, integration, the presentation and the report. My part was the Webots model, including the enclosure, the sensors and the scenarios we used to test them. Brandon’s focus was the Python controller, the interface and the automated tests. You can see how those pieces fit together in the next two diagrams.”
 
