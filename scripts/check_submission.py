@@ -43,7 +43,7 @@ def verify_deck(deck, movie):
         require(z.testzip() is None, 'Damaged PowerPoint archive')
         root = ET.fromstring(z.read('ppt/presentation.xml'))
         ids = root.findall('p:sldIdLst/p:sldId', NS)
-        require(len(ids) == 21, 'Expected 21 slides')
+        require(len(ids) == 22, 'Expected 22 slides')
         rels = ET.fromstring(z.read('ppt/_rels/presentation.xml.rels'))
         targets = {r.get('Id'): r.get('Target').split('/')[-1] for r in rels}
         names = [targets[e.get('{%s}id' % NS['r'])] for e in ids]
@@ -52,18 +52,25 @@ def verify_deck(deck, movie):
         for phrase in ('33 sensors', '25 overhead', '5 side', '2 position', '1 accelerometer'):
             require(phrase in text, f'Missing sensor group on slide 4: {phrase}')
         titles = ('Remaining risks', 'Next steps', 'Proposed team roles',
-                  'Access and delivery', 'Lockdown and recovery', 'TAMPER ALERT RECOVERY')
+                  'Access and delivery', 'Lockdown and recovery', 'Sensors and controls',
+                  'DELIVERY AND TAMPER ALERT RECOVERY')
         for index, title in enumerate(titles, 14):
             tree = ET.fromstring(z.read('ppt/slides/' + names[index]))
             require(title in ''.join(tree.itertext()), f'Unexpected slide {index+1} title')
-        video = tree.find('.//a:videoFile', NS)
-        require(video is not None, 'No native video on slide 20')
-        rels = ET.fromstring(z.read(f'ppt/slides/_rels/{names[19]}.rels'))
+        controls = ET.fromstring(z.read('ppt/slides/' + names[19]))
+        text = ' '.join(' '.join(controls.itertext()).lower().split())
+        for phrase in ('pin pad', 'robot window', 'motor', 'door', 'bolt', 'position',
+                       'overhead', 'side beams', 'accelerometer', 'led'):
+            require(phrase in text, f'Missing control or sensor on slide 20: {phrase}')
+        movie_slide = ET.fromstring(z.read('ppt/slides/' + names[20]))
+        video = movie_slide.find('.//a:videoFile', NS)
+        require(video is not None, 'No native video on slide 21')
+        rels = ET.fromstring(z.read(f'ppt/slides/_rels/{names[20]}.rels'))
         link = video.get('{%s}link' % NS['r'])
         targets = {r.get('Id'): r.get('Target') for r in rels if r.get('TargetMode') != 'External'}
         require(targets.get(link) == '../media/recovery.mp4', 'Video must be embedded')
         require(z.read('ppt/media/recovery.mp4') == movie.read_bytes(), 'Embedded movie mismatch')
-        closing = ET.fromstring(z.read('ppt/slides/' + names[20]))
+        closing = ET.fromstring(z.read('ppt/slides/' + names[21]))
         require(''.join(closing.itertext()).strip() == 'Questions?',
                 'Unexpected closing slide text')
         for name in z.namelist():
@@ -144,7 +151,7 @@ def verify(root=ROOT):
     for name, sha in hashes.items():
         check_item(name, sha)
     verify_deck(root/HANDOFF[2], root/HANDOFF[3])
-    print('PASS  Final files, slide order, no speaker text and matching slide 20 video')
+    print('PASS  22 slides, no speaker text, slide 20 controls and matching slide 21 video')
 
     archive = root/'MANIFEST.json'
     if archive.exists():

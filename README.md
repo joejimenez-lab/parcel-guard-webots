@@ -6,13 +6,15 @@ Parcel Guard checks for a package from above and from the side. It confirms a de
 
 Joshua Guico, Joe Jimenez and Brandon Lopez
 
-[Download the complete project](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/Parcel%20Guard%20-%20Final%20Project.zip) · [Final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) · [PowerPoint](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) · [Slide PDF](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) · [48-second video](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) · [Evaluation](results/REPORT.md)
+[Download the complete project](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/Parcel%20Guard%20-%20Final%20Project.zip) · [Final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) · [PowerPoint](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) · [Slide PDF](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) · [60-second video](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) · [Evaluation](results/REPORT.md)
 
 ## Watch the demo
 
 [![Parcel Guard, a secure delivery box in Webots](docs/assets/recovery-preview.jpg)](https://github.com/joejimenez-lab/parcel-guard-webots/raw/refs/heads/main/output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4)
 
-The 48-second film follows a delivery through the lock check. At 24 seconds the overhead grid freezes. At 29 seconds a separate tamper test begins. Follow alert #3 through a lost reply and two restarts. The [presentation guide](docs/FINAL_PRESENTATION_GUIDE.md#video-on-slide-20) explains the recordings and animations. An [18-second cut](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) covers the alert alone.
+The one-minute demo follows a delivery from code entry to the moment the bolt locks. At 31 seconds the overhead grid freezes. The side beams still detect the parcel, so the box blocks the receipt. At 36 seconds the demo shows how the accelerometer and status light respond to a hard hit. Follow alert #3 through a lost reply and two restarts.
+
+The [presentation guide](docs/FINAL_PRESENTATION_GUIDE.md#video-on-slide-21) explains the recordings and animations. An [18-second clip](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) covers the alert alone.
 
 ## Try it without Webots
 
@@ -82,7 +84,7 @@ The runner finds Webots on the system path or under `/Applications/Webots.app`. 
 | [Sensing](lockbox/sensing.py) and [device adapter](controllers/lockbox_controller/lockbox_controller.py) | Measurements, motor control and panel updates |
 | [Checkpoint](lockbox/storage.py) and [receiver](lockbox/alert_receiver.py) | Sender recovery and SQLite receipt handling |
 | [Managed runner](controllers/managed_runner/managed_runner.py) | Ground truth and assertions for the continuous session |
-| [Robot Window](plugins/robot_windows/lockbox_window/lockbox_window.html) | Owner console, keypad, sensor readings and test controls |
+| [Robot Window](plugins/robot_windows/lockbox_window/lockbox_window.html) | Owner console, code entry, sensor readings and test controls |
 | [Design](DESIGN.md) and [requirements](REQUIREMENTS.md) | Architecture, sensor thresholds and acceptance criteria |
 
-Use [the final handoff](SUBMISSION.md) for packaging and the [class guide](docs/FINAL_PRESENTATION_GUIDE.md) for the walkthrough. The current files are in `output/final/`. The [November progress report](https://github.com/joejimenez-lab/parcel-guard-webots/releases/tag/v2.6.0) and [October demonstrations](https://github.com/joejimenez-lab/parcel-guard-webots/releases/tag/v2.4.0) are historical. The slide 20 clip follows one alert through a lost reply and both controllers restarting.
+Use [the final handoff](SUBMISSION.md) for packaging and the [class guide](docs/FINAL_PRESENTATION_GUIDE.md) for the walkthrough. The current files are in `output/final/`. The [November progress report](https://github.com/joejimenez-lab/parcel-guard-webots/releases/tag/v2.6.0) and [October demonstrations](https://github.com/joejimenez-lab/parcel-guard-webots/releases/tag/v2.4.0) are historical.

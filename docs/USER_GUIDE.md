@@ -6,6 +6,12 @@ Use Webots R2025a with Python 3.10 or newer. Open [delivery_box.wbt](../worlds/d
 
 Choose **Verify owner** after entering the local demo password **owner-5650**. Signing in lets you manage codes and see delivery receipts. Opening the door requires a separate one-use code.
 
+## Reading the box
+
+The PIN pad on the front shows where a courier would enter a code. In Webots, type the eight digits into **Request access** in the Robot Window. One motor slides the bolt back, and another opens the door. When the door closes, a position sensor confirms closure before the bolt moves. A second sensor checks that the bolt has engaged.
+
+The status LED turns green when the box is secure and amber while it is unsecured. A red light takes priority during a fault or lockdown, even if the bolt has locked again. The accelerometer detects hard hits. Check the Robot Window for the reason behind a red light.
+
 ## Make a delivery
 
 1. In the owner console, select **Courier delivery**. Choose 1, 5 or 15 simulated minutes. Select **Create one-use code** and copy all eight digits, including any leading zeros.

@@ -36,7 +36,7 @@ This suite retains fixed fixture credentials for comparison with earlier runs. T
 
 ## Course deliverables
 
-The [final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) includes the team and contents, motivation, related work, data flow, algorithms, evaluation, conclusions and references. The [design](DESIGN.md) explains feedback, motor sequencing, command boundaries and receipt identity. The [user guide](docs/USER_GUIDE.md) covers installation, normal use and fault recovery. The [presentation guide](docs/FINAL_PRESENTATION_GUIDE.md) follows the 21 slides, including the two decision diagrams, a captioned clip and audience questions.
+The [final paper](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) includes the team and contents, motivation, related work, data flow, algorithms, evaluation, conclusions and references. The [design](DESIGN.md) explains feedback, motor sequencing, command boundaries and receipt identity. The [user guide](docs/USER_GUIDE.md) covers installation, normal use and fault recovery. The [presentation guide](docs/FINAL_PRESENTATION_GUIDE.md) follows all 22 slides, including the two decision diagrams, a hardware overview and a one-minute Webots demo.
 
 ## Interpretation
 

@@ -1,10 +1,10 @@
 # Parcel Guard presentation guide
 
-Use the final 21-slide PowerPoint in `output/final/`. The paper and slides use the same two experiments. The original benchmark uses fixed test PINs. The newer continuous run uses owner-issued codes throughout.
+Use the final 22-slide PowerPoint in `output/final/`. The paper and slides use the same two experiments. The original benchmark uses fixed test PINs. The newer continuous run uses owner-issued codes throughout.
 
 ## Before class
 
-Open the PowerPoint in slideshow mode. Slide 20 contains a 48-second video with music and sound effects. All explanations appear on screen. If the video does not start, click it or open `Parcel Guard - Webots Demo.mp4` in the same folder. The PDF is a static backup. Open the [offline demo](../output/final/Parcel%20Guard%20-%20Interactive%20Demo.html) in a separate browser tab. Use the arrow keys to step through the recorded states. The five side beams are gold and the overhead grid is teal.
+Open the PowerPoint in slideshow mode. Slide 21 contains a 60-second video with music and sound effects. All explanations appear on screen. If the video does not start, click it or open `Parcel Guard - Webots Demo.mp4` in the same folder. The PDF is a static backup. Open the [offline demo](../output/final/Parcel%20Guard%20-%20Interactive%20Demo.html) in a separate browser tab. Use the arrow keys to step through the recorded states. The five side beams are gold and the overhead grid is teal.
 
 ## Talk track
 
@@ -18,8 +18,9 @@ Open the PowerPoint in slideshow mode. Slide 20 contains a 48-second video with 
 | 12–13 | Contrast the two test setups. The managed run used 45 codes in 45 authorized cases. The other 15 cases tested tampering. The fixed-code benchmark separately measured occupancy, cycling and denied entry. |
 | 14 | “We stopped the process before the database committed the alert, and again just after it committed. The first retry had to create the record. The second only needed an acknowledgment.” |
 | 15–19 | Joe covers limits, next steps, team roles and the two flowcharts. The script below follows the slide order. |
-| 20 | Let the film play. Watch the side beams when the overhead grid freezes, then follow alert #3 through both restarts. |
-| 21 | Invite questions. Ask what evidence the class would want before using a physical box. |
+| 20 | Point to the PIN pad, then describe how the motors move the door and bolt. Explain what the sensors measure and how to read the status light. |
+| 21 | Let the film play. Watch the side beams when the overhead grid freezes, then follow alert #3 through both restarts. |
+| 22 | Invite questions. Ask what evidence the class would want before using a physical box. |
 
 ## Sensor explanation for slides 4 and 5
 
@@ -49,18 +50,24 @@ Open the PowerPoint in slideshow mode. Slide 20 contains a 48-second video with 
 
 “Now imagine someone hits the box hard while it’s open. The controller keeps watching the sensors even during approved access. If it detects tampering, we move into the red box here. The current access ends, the owner is signed out and all existing codes are revoked. The owner has to sign back in and resolve any faults. That brings us to the decision at the bottom right. If the owner is signed in and the box is secure, they can clear lockdown and issue fresh codes. Otherwise it stays locked down. Restarting the controller won’t clear the incident or bring back an old code.”
 
-## Video on slide 20
+## Sensors and controls on slide 20
 
-**Suggested handoff after slide 19.** “Watch the gold beams when the top sensors stop responding. Then keep an eye on alert number three.”
+“You can see the PIN pad on the front. In Webots, we type the code in the Robot Window. One motor pulls back the bolt, then a second motor opens the door. The beams check for the package from above and from the side. Two position sensors tell us if the door closed and the bolt slid back into place. The light turns green when the box is secure and amber when it’s unsecured. If the accelerometer picks up a hard hit, the box goes into lockdown. That’s why the light can stay red even after the door locks.”
+
+## Video on slide 21
+
+**Suggested handoff after slide 20.** “Watch the bolt as the door opens. Then look at the gold beams when the overhead sensors stop responding.”
 
 | Time | What to watch |
 |---|---|
 | 0–10 s | The owner issues a one-use delivery code. The courier has five minutes to enter it. The eight digits shown are a sample. |
-| 10–19 s | An accepted code grants 20 seconds of access. Nine overhead sensors and three side beams detect the parcel. |
-| 19–24 s | The door shuts and the bolt locks. Sample receipt 24 shows detection at 11.040 s and locking at 12.704 s in simulation time. |
-| 24–29 s | A separate run freezes the overhead readings on “empty.” Three side beams still see the parcel. The box locks and withholds the receipt. |
-| 29–41 s | In the tamper run, a hard hit triggers lockdown. The local receiver records alert #3, but the reply gets lost. Both controllers restart. The box sends the same event ID again. |
-| 41–48 s | The receiver acknowledges the retry, leaving one saved alert and none pending. The owner still has to clear lockdown. |
+| 10–14 s | The PIN pad marks the access point. In Webots the courier enters the code in the Robot Window. The bolt retracts before the door opens. |
+| 14–24 s | An accepted code grants 20 simulated seconds of access. Nine overhead sensors and three side beams detect the parcel. |
+| 24–31 s | Separate motors move the door and bolt. The controller checks both positions. Sample receipt 24 shows detection at 11.040 s and locking at 12.704 s in simulation time. |
+| 31–36 s | A separate run freezes the overhead readings on “empty.” Three side beams still see the parcel. The box locks and withholds the receipt. |
+| 36–41 s | Look for the accelerometer and the status LED. Red warns of a fault or lockdown. |
+| 41–53 s | A hard hit triggers lockdown. The local receiver records alert #3, but the reply gets lost. Both controllers restart. The box sends the same event ID again. |
+| 53–60 s | The receiver acknowledges the retry, leaving one saved alert and none pending. The owner still has to clear lockdown. |
 
 The film combines Webots recordings from separate runs with the owner interface, a 3D rendering of the simulated box and an animated replay of the alert exchange. The door sequence uses a scripted courier code. The cutaway uses the [recorded parcel readings](../results/webots_security.json) and [frozen grid trial](../results/webots_progress2.json). The [alert trace](../results/webots_alert_recovery.json) records the retry. The film compresses the timing for presentation.
 
@@ -68,10 +75,10 @@ The film combines Webots recordings from separate runs with the owner interface,
 
 1. Use a fresh extracted project in Webots R2025a at real-time speed. Open the Robot Window and wait for a secured, empty box.
 2. Enter `owner-5650` and choose **Verify owner**. Select **Courier delivery**, choose **5 minutes**, then **Create one-use code**. Copy the eight digits.
-3. Under **Request access**, match the purpose and choose **Unlock**. Wait for the door to open. Select **Test controls**, **Place parcel**, then **Close and secure**. Point out the difference between parcel detection and delivery. Choose **Save receipt** and compare the two times.
+3. Under **Request access** in the Robot Window, match the purpose, enter the eight digits and choose **Unlock**. Wait for the bolt to retract and the door to open. Select **Test controls**, **Place parcel**, then **Close and secure**. Point out the difference between parcel detection and delivery. Choose **Save receipt** and compare the two times.
 4. Generate an **Owner collection** code and repeat with **Remove parcel**. Close and wait for the bolt to lock.
 5. Let the door settle for a second. Select **Disconnect link**, then **Impact**. Observe the queue and lockdown. **Restart controller** restarts the box only. Restore the link, observe the queue drain and point out that lockdown remains.
-6. Verify the owner again and clear lockdown once feedback is healthy and the door and bolt are secure. The two-controller test on slide 20 uses an automated runner and isolated storage.
+6. Verify the owner again and clear lockdown once feedback is healthy and the door and bolt are secure. The two-controller test on slide 21 uses an automated runner and isolated storage.
 
 ## Questions worth rehearsing
 

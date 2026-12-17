@@ -12,9 +12,9 @@ Open [the project page](output/index.html) offline after extracting the ZIP. Kee
 |---|---|
 | Explore the sensor cutaway and sample receipts | [Interactive demo](output/final/Parcel%20Guard%20-%20Interactive%20Demo.html) |
 | Upload the nine-page paper | [Final report](output/final/Parcel%20Guard%20-%20Final%20Report.pdf) |
-| Present the 21 slides | [PowerPoint with video on slide 20](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) |
+| Present the 22 slides | [PowerPoint with video on slide 21](output/final/Parcel%20Guard%20-%20Final%20Presentation.pptx) |
 | Use a static backup | [Slide PDF with video still](output/final/Parcel%20Guard%20-%20Final%20Presentation.pdf) |
-| Play the slide 20 video separately | [48-second Webots demo](output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) |
+| Play the slide 21 video separately | [60-second Webots demo](output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) |
 | Show only the alert retry | [Tamper alert recovery](output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) |
 | Rehearse and answer questions | [Presentation guide](docs/FINAL_PRESENTATION_GUIDE.md) |
 | Edit the paper | [LaTeX source](docs/parcel_guard_final.tex) and [figures](docs/assets/) |
@@ -22,11 +22,11 @@ Open [the project page](output/index.html) offline after extracting the ZIP. Kee
 
 The interactive demo works offline in a browser. Choose **Frozen grid** to see five side beams check the overhead readings. It replays recorded Webots states. Run the interactive world in Webots for live control.
 
-The PowerPoint has no speaker notes or voice recordings. Slides 15–19 retain the risks, next steps, team roles, delivery and recovery sequence. Slide 20 plays the 48-second film full screen, with instrumental music and sound effects. On-screen text explains the action, so you can also play it muted. If a viewer blocks embedded video, open the standalone MP4. The PDF shows a still image.
+The PowerPoint has no speaker notes or voice recordings. Slides 15–19 cover risks, next steps, team roles, delivery and recovery. Slide 20 explains the PIN pad, door and bolt motors, position sensors, accelerometer and status LED. Slide 21 plays the one-minute film full screen. On-screen text explains the action, so you can mute the music and sound effects. Slide 22 opens the discussion. If a viewer blocks embedded video, open the standalone MP4. The PDF shows a still image.
 
 ## Verify and package
 
-Run `python3 scripts/check_submission.py` from the extracted project root. It checks source and evidence hashes, outcome counts, the classroom files and the video embedded in slide 20. In a packaged copy it also checks the complete file list against the included manifest.
+Run `python3 scripts/check_submission.py` from the extracted project root. It checks source and evidence hashes, outcome counts, the classroom files and the video embedded in slide 21. In a packaged copy it also checks the complete file list against the included manifest.
 
 After a new evaluation, run `python3 scripts/build_walkthrough.py` to update the replay from the two Webots recordings.
 

@@ -129,4 +129,4 @@ These experiments cover one simulated parcel box. The controller reads devices w
 
 ## Demonstration
 
-[Slide 20 video](../output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) shows the lost acknowledgment and recovery in Webots. The console design has since changed. See the separate [class guide](../docs/FINAL_PRESENTATION_GUIDE.md) for the current controls.
+The [one-minute demo on slide 21](../output/final/Parcel%20Guard%20-%20Webots%20Demo.mp4) shows the controls, a sensor disagreement and alert recovery. The earlier [18-second recovery clip](../output/final/Parcel%20Guard%20-%20Tamper%20Alert%20Recovery.mp4) shows just the lost acknowledgment and retry. The [class guide](../docs/FINAL_PRESENTATION_GUIDE.md) explains the footage and the current controls.
